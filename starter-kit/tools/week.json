@@ -1,0 +1,13 @@
+{
+  "note": "For the instructor: put the six real dates in place of those of the year 2099. A date in 2099 counts as not set, and tools/check.py says so and fails nobody. The time is 23:59 on Wednesday, Friday and Sunday of each week, US Eastern: the offset is -05:00 in winter, and -04:00 from 14 March to 6 November 2027.",
+  "course_weeks": "Agentic project management, two weeks",
+  "time_zone": "US Eastern. tools/check.py prints every time with the offset of the due date below it.",
+  "due": {
+    "a1": "2099-01-07T23:59:59-05:00",
+    "a2": "2099-01-09T23:59:59-05:00",
+    "a3": "2099-01-11T23:59:59-05:00",
+    "a4": "2099-01-14T23:59:59-05:00",
+    "a5": "2099-01-16T23:59:59-05:00",
+    "a6": "2099-01-18T23:59:59-05:00"
+  }
+}

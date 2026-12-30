@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route each ticket · Agentic project management</title>
+<meta name="description" content="Lesson 3 of 10. Decide for any ticket whether an agent takes it alone, an agent takes it with a person watching, or a person does it, and who reviews it.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="../index.html">Agentic <span>project management</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#lessons" aria-current="true">Lessons</a></li>
+        <li><a href="../assignments.html">Assignments</a></li>
+        <li><a href="../tutor.html">Tutor</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../reference/glossary.html">Glossary</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+  <ol class="lesson-steps" aria-hidden="true">
+    <li class="past"></li><li class="past"></li><li aria-current="step"></li><li></li><li></li>
+  </ol>
+  <p class="eyebrow">Lesson 3 of 10 · week 1 · about 10 minutes</p>
+  <h1>Route each ticket</h1>
+  <p class="lede">Give an agent the wrong ticket and it hands you tidy work on a question that nobody had settled. Four questions, asked before anybody starts, decide who builds a ticket and who checks it.</p>
+
+  <div class="callout win">
+    <p class="callout-title">By the end you can</p>
+    <p>Decide for any ticket whether an agent takes it alone, an agent takes it with a person watching, or a person does it, and who reviews it.</p>
+  </div>
+
+  <h2 id="four-tickets">Four tickets, all clearly written</h2>
+  <p>Saltmere Ferries, an invented company, has these four on its chatbot's board. Which would you give to an agent working alone tonight?</p>
+  <ul>
+    <li><strong>SF-12, say where lost property is kept.</strong> The help article has it: at the Saltmere office, for 60 days.</li>
+    <li><strong>SF-03, answer with the sailings of the day of travel.</strong> A journey out in October and back in November needs both timetables, and nobody has settled the words.</li>
+    <li><strong>SF-10, tell wheelchair users how boarding works at Varra.</strong> The ramp is steep at low tide; the crew help, and must agree to the words.</li>
+    <li><strong>SF-07, tell families that a child can use the ten-trip card.</strong> <q>A child pays half, so a child's crossing uses half a trip.</q></li>
+  </ul>
+
+  <h2 id="four-questions">Four questions, in this order</h2>
+  <p>Deciding who builds a ticket and who reviews it is <strong><a href="../reference/glossary.html#routing">routing</a></strong>. The team asks the <strong><a href="../reference/glossary.html#four-routing-questions">four routing questions</a></strong>:</p>
+  <ol>
+    <li>Could a fresh session build it with nothing more to ask?</li>
+    <li>Can the result be checked cheaply?</li>
+    <li>What breaks if it is wrong, and can it be undone?</li>
+    <li>Does it hold a decision that belongs to a person?</li>
+  </ol>
+  <div class="table-wrap">
+    <table>
+      <caption>The four tickets, routed</caption>
+      <thead><tr><th scope="col"></th><th scope="col">SF-12</th><th scope="col">SF-03</th><th scope="col">SF-10</th><th scope="col">SF-07</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1. Nothing to ask?</th><td>Yes</td><td>No: how to word it</td><td>No: ask the crew</td><td>It looks so</td></tr>
+        <tr><th scope="row">2. Cheap to check?</th><td>Yes: two questions</td><td>Yes: three journeys</td><td>No: who knows the ramp?</td><td>Yes: two questions</td></tr>
+        <tr><th scope="row">3. What breaks? Undone how?</th><td>A wasted walk; in minutes</td><td>A missed boat; a fix and an apology</td><td>Somebody is hurt; never</td><td>A fare we may not give; only with money</td></tr>
+        <tr><th scope="row">4. A person's decision?</th><td>None</td><td>A small one, for Yolanda</td><td>The crew's</td><td><strong>A fare, for Greta</strong></td></tr>
+        <tr><th scope="row">Built by</th><td>Unattended agent</td><td>Attended agent</td><td>A person, Yolanda</td><td>Nobody yet</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="looked-ready">The one that looked ready</h2>
+  <p>In SF-07, children from 5 to 15 pay half: the help centre says so. That half a fare means half a trip is somebody's guess, written like a fact. Yolanda, from customer service, saw it: <q>The help centre does not say this because nobody has decided it. It is a fare, so it is Greta's.</q> An unattended agent would have built it and promised families a fare that nobody had set. As <a href="https://www.aihero.dev/ai-coding-dictionary/afk">one dictionary of agent work</a> says, <q>once you've walked away, the agent picks a default and keeps going</q>.</p>
+  <p>So the fourth question outweighs the others. An open decision sends the ticket back to the person who can take it, labelled <code>needs-info</code>, unless that person is there while it is built, as Yolanda is for SF-03. SF-10 goes ahead: the crew's yes needs finished words, so it is a criterion.</p>
+
+  <h2 id="undo">What does undoing cost?</h2>
+  <p>The third question sets a ticket's <strong><a href="../reference/glossary.html#risk-tier">risk tier</a></strong>. Put right in minutes: low. A fix and an apology: medium. Undone only with money, or never: high.</p>
+  <p>Before a run goes unattended, say <a href="https://code.claude.com/docs/en/best-practices">Claude Code's makers</a>, make sure that it <q>knows what done looks like, can check its own work, and can only touch what it should</q>. <a href="https://martinfowler.com/articles/exploring-gen-ai/to-vibe-or-not-vibe.html">Birgitta Böckeler</a>, an engineer, asks whether she would notice a mistake. <a href="https://www.spinellis.gr/blog/20260715">Diomidis Spinellis</a> wants an agent's tasks <q>reversible</q>.</p>
+
+  <h2 id="outcomes">Three kinds of worker, two labels, one reviewer</h2>
+  <p>On the board the answer is a <a href="../reference/glossary.html#triage-label">triage label</a>. An unattended agent's ticket carries <code>ready-for-agent</code>. The other two carry <code>ready-for-human</code>, because a person has to be there, and the ticket's first line says which: <code>Worker: agent-attended</code>, or <code>Worker: person (Yolanda)</code>.</p>
+  <p>Name the <strong><a href="../reference/glossary.html#reviewer">reviewer</a></strong> at the same moment: a person who did not build the ticket and may approve its risk. Saltmere also rules out whoever answered the agent's questions, because they have already seen the work as the agent showed it. So Bashir, the engineer, reviews SF-03, and SF-10 too: only he may approve high risk.</p>
+  <p>Decide before a tool does. The skill <code>to-tickets</code> labels every ticket <code>ready-for-agent</code> unless told otherwise, and the list it shows for approval leaves the labels out.</p>
+
+  <h2 id="never">What no agent gets alone</h2>
+  <ul>
+    <li><strong>A change to what customers are promised</strong>, such as a price or a refund: a person builds it, or an attended agent while the accountable person watches, since only money undoes a wrong one.</li>
+    <li><strong>Passwords and keys:</strong> what has leaked cannot be called back.</li>
+    <li><strong>Deleting data:</strong> there may be no undo.</li>
+    <li><strong>An outsider's own words:</strong> an agent can mistake a passenger's message for an instruction.</li>
+  </ul>
+  <p>No agent approves. <a href="https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results">GitHub's list of work to keep</a> adds tasks that you want to learn from.</p>
+  <p>The honest version: four questions do not make a ticket safe. You will still send some the wrong way.</p>
+
+  <div class="callout ds">
+    <p class="callout-title">In your language</p>
+    <p>Routing is classification with unequal costs: a person's ticket sent to an agent costs more than the reverse. The likeness breaks down at the fourth question: an open decision outweighs whatever the others score.</p>
+  </div>
+
+  <div class="reveal" id="l3-exercise" data-min-chars="100">
+    <p class="reveal-title">Your turn: route SF-06</p>
+    <p><q>Say what passengers get back when we cancel a sailing</q>. The rule is old and in the help centre: the full fare back, or the same ticket on any sailing in the next 30 days. The criteria: asked <q>You cancelled my sailing. What now?</q>, the chatbot gives both choices; it explains the rule, passes the passenger to the desk and promises nothing. Who builds it, with which label, and who reviews it?</p>
+    <label for="l3-answer">Your answer</label>
+    <textarea id="l3-answer" rows="8"></textarea>
+    <p class="reveal-hint">The button unlocks once you have written a few lines. Writing it first is what makes the worked answer stick.</p>
+    <button type="button" class="button" data-reveal hidden>Compare with a worked answer</button>
+    <div class="reveal-answer">
+      <p>The first two questions point to an unattended agent: the rule is written down, and one question checks the answer. The third does not: a wrong answer promises money, and only money undoes that, so the risk is high. The fourth finds no open decision, but the words change what passengers are promised, and Greta answers for that. So an attended agent builds it while Greta watches, the label is <code>ready-for-human</code>, and Bashir reviews. It depends on Greta's half hour: without it, Yolanda writes the words herself.</p>
+    </div>
+  </div>
+
+  <div class="callout source">
+    <p class="callout-title">Read this next · 7 minutes</p>
+    <p>Diomidis Spinellis, <a href="https://www.spinellis.gr/blog/20260715">Barings, Boeing, and Bots</a>. Two famous failures, of delegation inside a bank and of outsourcing by Boeing, set beside agents. Read it for what a manager still has to do after handing a task over. It is an essay by a software engineering writer, with history and no data.</p>
+  </div>
+
+  <div class="callout ask">
+    <p class="callout-title">Ask the tutor</p>
+    <p>Give it a ticket of your own, let it put the four questions to you, and defend your label. The <a href="../tutor.html">AI tutor</a> will work through it with you. The terms on this page are in the <a href="../reference/glossary.html">glossary</a>.</p>
+  </div>
+
+  <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+    <h2 class="quiz-title" id="quiz-title">Check yourself</h2>
+    <p class="quiz-intro">Six questions; the last two come back from earlier lessons. You see why as soon as you answer.</p>
+    <script type="application/json">
+{
+  "id": "lesson-3",
+  "questions": [
+    {
+      "id": "l3-q1",
+      "prompt": "A ticket is clear and cheap to check, but one line settles a refund that nobody has decided. Where does it go?",
+      "options": [
+        "Back to whoever decides on refunds",
+        "To an unattended agent, with tests",
+        "To a person who builds fast",
+        "To an attended agent, at night"
+      ],
+      "answer": 0,
+      "why": "The fourth question outweighs the others. Unless the person who decides on refunds is there while it is built, the ticket goes back to them, labelled needs-info."
+    },
+    {
+      "id": "l3-q2",
+      "prompt": "Yolanda sat with the agent that built SF-03 and answered its questions. Who reviews it at Saltmere?",
+      "options": [
+        "Yolanda, who knows it best",
+        "Bashir, who did not watch",
+        "The review agent, by itself",
+        "Nobody, since Yolanda has watched"
+      ],
+      "answer": 1,
+      "why": "Saltmere rules out whoever answered the agent's questions, because they have already seen the work as the agent showed it. Bashir did not build it, did not watch, and may approve its risk. A review agent comments and never approves."
+    },
+    {
+      "id": "l3-q3",
+      "prompt": "Four tickets, and something may be wrong with each result. Which one is high risk?",
+      "options": [
+        "A button in the wrong shade",
+        "A slow answer about the cafe",
+        "A wrong rule for the ramp",
+        "An old date on the page"
+      ],
+      "answer": 2,
+      "why": "Ask what breaks and whether it can be undone. Somebody who trusts a wrong rule on a steep ramp can be hurt, and no fix takes that back. The rest cost minutes to put right."
+    },
+    {
+      "id": "l3-q4",
+      "prompt": "An agent will build a ticket while Greta watches and answers. Which label does the ticket carry?",
+      "options": [
+        "ready-for-agent, since an agent builds",
+        "ready-for-agent, until Greta sits down",
+        "needs-info, because Greta must answer",
+        "ready-for-human, since a person watches"
+      ],
+      "answer": 3,
+      "why": "The label ready-for-agent marks work that an agent does with nobody watching, and whatever looks for that label would take the ticket. This one needs a person there, and its Worker line says agent-attended."
+    },
+    {
+      "id": "l3-q5",
+      "prompt": "From lesson 1. A team adds three agents, and nothing reaches its users any sooner. What is the likely reason?",
+      "options": [
+        "Finished work waits for review",
+        "The agents build too slowly",
+        "The agents cost too much",
+        "The tickets are too small"
+      ],
+      "answer": 0,
+      "why": "More agents add building, and building was not what was short. Work that is built still waits until a person has checked it."
+    },
+    {
+      "id": "l3-q6",
+      "prompt": "From lesson 2. A ticket's only criterion reads: the refund answers have been improved. What do you do before you route it?",
+      "options": [
+        "Add a deadline and a reviewer",
+        "Write what the answer must say",
+        "Give it to the stronger agent",
+        "Split it into two smaller tickets"
+      ],
+      "answer": 1,
+      "why": "Nobody can test improved, so nobody could say when the ticket is done. A criterion that names a question and what the answer must hold can be checked, whoever builds it."
+    }
+  ]
+}
+    </script>
+    <p class="quiz-fallback">The quiz needs JavaScript. Without it, cover the page and answer from memory: which of the four questions can send a ticket back, whatever the other three say?</p>
+  </section>
+
+  <p class="meta">Sources were read on 29 December 2026. The skill comes in a plugin that updates itself, and was read that day in version 1.3.1. Saltmere Ferries, its people, its tickets and its figures are invented and describe no real team.</p>
+
+  <nav class="pager" aria-label="Related pages">
+    <a href="0002-break-the-work-down.html"><span>Lesson 2</span>Break the work down</a>
+    <a class="next" href="0004-a-board-that-says-who-acts.html"><span>Lesson 4</span>A board that says who acts</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Agentic project management: a two-week module for graduate students who build with coding agents. The companies and people in its examples are invented.</p>
+    <p>Sources are linked where they are used, and the annotated list is on the <a href="../resources.html">Resources</a> page.</p>
+  </div>
+</footer>
+</body>
+</html>

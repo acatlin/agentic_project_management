@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignments · Agentic project management</title>
+<meta name="description" content="Six assignments over two weeks: specify, direct and check a release plan, then specify, direct and check the tools that report on it.">
+<link rel="stylesheet" href="assets/css/course.css">
+<script src="assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="index.html">Agentic <span>project management</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#lessons">Lessons</a></li>
+        <li><a href="assignments.html" aria-current="page">Assignments</a></li>
+        <li><a href="tutor.html">Tutor</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="reference/glossary.html">Glossary</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+  <p class="eyebrow">Six assignments, one company</p>
+  <h1>Assignments</h1>
+  <p class="lede">You are the new delivery lead of Quillon Espresso, an invented maker of home espresso machines, and its support chatbot needs a second release. You plan the release, put it on a board and find out whether the board is right. Then you direct an agent that builds the team's own reporting tools, and find out whether their figures are.</p>
+
+  <p>You do not build the chatbot. Its code is not in the kit, and no assignment needs it. What you make is what a manager of people and agents makes: a plan, tickets, decisions with a reason, and a report that somebody can act on.</p>
+
+  <p>Do the six in order, because each needs the one before it. This page is the overview: the full instructions are in the kit, one folder for each assignment.</p>
+
+  <h2 id="kit">The kit</h2>
+  <p><a class="button" href="downloads/apm-kit.zip">Download the kit</a></p>
+  <div class="table-wrap">
+    <table>
+      <caption>What is in the kit</caption>
+      <thead><tr><th scope="col">Path</th><th scope="col">What it holds</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>world/</code></th><td>The invented company: its team, its twelve policies, the brief for release 2, the board of release 1 with its whole history, fourteen board checks, twelve questions about that history, and the findings of an evaluation</td></tr>
+        <tr><th scope="row"><code>docs/</code></th><td>The four pages that you write: the staffing plan, the life of a ticket, the findings and the status report. Each has its headings and its questions</td></tr>
+        <tr><th scope="row"><code>board/</code>, <code>runs/</code></th><td>Your own board, exported from GitHub, your own checks, and the printouts that you keep as evidence</td></tr>
+        <tr><th scope="row"><code>pmkit/</code></th><td>The team's tools. The audit of a board works from the start. The flow report and the intake of findings are for week 2: an agent builds them from your tickets</td></tr>
+        <tr><th scope="row"><code>assignments/</code></th><td>Instructions, a rubric and a hand-in form for each assignment</td></tr>
+        <tr><th scope="row"><code>tools/</code></th><td>The hand-in check and the due dates. The check prints one line for each thing it looks at, and it cannot tell whether your work is good</td></tr>
+        <tr><th scope="row"><code>CLAUDE.md</code>, <code>.claude/</code></th><td>How Claude Code works in this project, settings that deny it the merge, and two skills: <code>/tutor</code> and <code>/drift-check</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Nothing in the kit calls a model, so it costs nothing beyond your Claude plan. Your repository is public, and you need no board product: GitHub's issues and projects are enough.</p>
+
+  <h2 id="weeks">How the two weeks run</h2>
+  <p>Each week has the same three assignments. In the first you <strong>specify</strong>: you write, and Claude Code asks questions. In the second you <strong>direct</strong>: Claude Code drafts or builds, and you accept or send back. In the third you <strong>check</strong>: you find out what is wrong, have one thing mended, and show it with the same check before and after. Week 1 is about a plan and its board. Week 2 is about the tools that report on a board.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>The six assignments, their days and their minutes</caption>
+      <thead><tr><th scope="col">Assignment</th><th scope="col">Due at 23:59, US Eastern</th><th scope="col">About</th><th scope="col">It ends when</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="#a1">1. Specify the staffing plan</a></th><td>Wednesday, week 1</td><td>60 minutes</td><td>your plan, your checks and the audit of the old board are merged</td></tr>
+        <tr><th scope="row"><a href="#a2">2. Direct the making of the board</a></th><td>Friday, week 1</td><td>90 minutes</td><td>the exported board is merged</td></tr>
+        <tr><th scope="row"><a href="#a3">3. Check the board</a></th><td>Sunday, week 1</td><td>120 minutes</td><td>the second pass is merged and the video is handed in</td></tr>
+        <tr><th scope="row"><a href="#a4">4. Specify the life of a ticket</a></th><td>Wednesday, week 2</td><td>60 minutes</td><td>the three tickets are written in full, each with what it waits for, and the specification is merged</td></tr>
+        <tr><th scope="row"><a href="#a5">5. Direct three tickets, three pull requests</a></th><td>Friday, week 2</td><td>90 minutes</td><td>the third pull request is merged</td></tr>
+        <tr><th scope="row"><a href="#a6">6. Check the run, and report it</a></th><td>Sunday, week 2</td><td>120 minutes</td><td>the second pass and the report are merged and the video is handed in</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>That is about four and a half hours a week. Every figure is an estimate, and nobody has timed a class with it yet. The dates are on the course page and in the kit's <code>tools/week.json</code>, and finishing early is fine.</p>
+  <p>The export of your own board gives lead time and the wait for a review. It gives no cycle time, because it does not read when a card was moved, and no dollars and no minutes, because nothing on GitHub records what a session of Claude Code on your own computer cost, or how long a person took. The measures of week 2 are therefore worked on the history of release 1, which came with the kit.</p>
+
+  <h2 id="setup">Set up once</h2>
+  <p>You need, from the course's first week: git, the GitHub command line signed in, and Claude Code signed in with your plan, with Matt Pocock's skills. The commands are in the kit's <code>README.md</code>, under "Set up once". They come in two parts:</p>
+  <ul>
+    <li><strong>Before assignment 1, about 8 minutes.</strong> Install uv, unpack the kit, make it a public repository of your own, and run its check once.</li>
+    <li><strong>As the first step of assignment 2, about 12 minutes.</strong> Make the five labels and the project board. The labels are needed. If the board does not behave as the kit describes, go on without it: nobody marks it, and your issues are what counts.</li>
+  </ul>
+
+  <h2 id="week-1">Week 1: a plan, and a board that follows it</h2>
+
+  <h3 id="a1">Assignment 1: specify the staffing plan</h3>
+  <p class="meta">Who builds it, who checks it, who answers for it? · about 60 minutes · lessons 1 to 4</p>
+  <p>Release 1 is live, and Oskar, who led it, has moved to another project. Ines, who runs the support desk, wants release 2 in four weeks. You have her brief with six deliverables, four people with few hours to spare, three kinds of agent, twelve policies, and the board as Oskar left it. An agent could start on any of it this afternoon. Before one does, somebody has to decide who builds what, who checks it and who answers for it.</p>
+  <ol>
+    <li>Set up the kit (8 minutes).</li>
+    <li>Read the brief, the team and the policies (10 minutes).</li>
+    <li>Audit the board that you inherit (5 minutes).</li>
+    <li>Write the staffing plan (18 minutes). <a href="lessons/0003-route-each-ticket.html">Lesson 3</a> has the <a href="reference/glossary.html#four-routing-questions">four routing questions</a>, and <a href="lessons/0004-a-board-that-says-who-acts.html">lesson 4</a> the <a href="reference/glossary.html#review-arithmetic">review arithmetic</a>.</li>
+    <li>Let Claude Code question it (5 minutes).</li>
+    <li>Write six <a href="reference/glossary.html#board-check">board checks</a> of your own (10 minutes).</li>
+    <li>Hand in (4 minutes).</li>
+  </ol>
+  <p><strong>You</strong> write the plan and the checks. <strong>Claude Code</strong> questions the plan and looks up your checks' evidence. It writes no part of either.</p>
+  <p>It ends when your plan, your checks and the audit of the old board are merged, and <code>uv run python tools/check.py a1</code> finds nothing to mend.</p>
+  <div class="table-wrap">
+    <table id="rubric-a1">
+      <caption>How assignment 1 is judged: each line is met or not met</caption>
+      <thead><tr><th scope="col">Line</th><th scope="col">Met when</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The check passes</th><td>Met when <code>uv run python tools/check.py a1</code> finds nothing to mend in your repository.</td></tr>
+        <tr><th scope="row">The routing rests on the policies</th><td>Met when each line of your routing rule names the policy behind it, and each of the three pieces that you route is a real piece of the brief, with a reason that somebody on the team could argue with.</td></tr>
+        <tr><th scope="row">The arithmetic is shown</th><td>Met when part 4 shows the sum for everyone who reviews, with the minutes from the policies, and names what waits because of it.</td></tr>
+        <tr><th scope="row">Each check can fail</th><td>Met when you can say, for each of your six checks, what a ticket would have to look like to fail it, and none of them asks what one of the kit's fourteen already asks.</td></tr>
+        <tr><th scope="row">The plan learns from the old board</th><td>Met when the two things to prevent, and the decision on each carried-over ticket, name the ticket, the check or the event that they come from.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="a2">Assignment 2: direct the making of the board</h3>
+  <p class="meta">What must a ticket carry? · about 90 minutes · lessons 2 to 4</p>
+  <p>Rahel, the engineer, has twenty hours a week for release 2, and six of them are for review. When she opens the board on the first morning, she wants to find tickets that she can start, or review, without asking you what you meant. Claude Code can draft them in minutes, and it will fill every gap that you leave with a guess. So you say what a ticket must carry, you read every draft, and nothing is published until you have said yes.</p>
+  <ol>
+    <li>Make the labels and the board (12 minutes).</li>
+    <li>The first deliverable, slowly: ask four questions of each draft, and send back what fails one (15 minutes). <a href="lessons/0002-break-the-work-down.html">Lesson 2</a> says what a <a href="reference/glossary.html#ticket">ticket</a> has to hold.</li>
+    <li>The other five deliverables, one at a time (30 minutes).</li>
+    <li>The five tickets that the old board left behind: keep, rewrite, split or close each one, with a reason (15 minutes).</li>
+    <li>What waits for what, and each ticket's status (8 minutes).</li>
+    <li>Export the board and open the pull request (6 minutes).</li>
+    <li>Hand in (4 minutes).</li>
+  </ol>
+  <p><strong>You</strong> accept or send back every draft and decide about the old tickets. <strong>Claude Code</strong> drafts, publishes what you accept, and recommends what to do with the old ones.</p>
+  <p>It ends when the exported board is merged, and <code>uv run python tools/check.py a2</code> finds nothing to mend.</p>
+  <div class="table-wrap">
+    <table id="rubric-a2">
+      <caption>How assignment 2 is judged: each line is met or not met</caption>
+      <thead><tr><th scope="col">Line</th><th scope="col">Met when</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The check passes</th><td>Met when <code>uv run python tools/check.py a2</code> finds nothing to mend in your repository.</td></tr>
+        <tr><th scope="row">Every ticket follows the plan</th><td>Met when the worker and the label of each ticket are what your routing rule says, or the plan was changed in the same pull request and says why. Without a board, a ticket that is not yet written in full, that has to wait, or that does not fit into its reviewer's week, may carry <code>needs-triage</code> instead.</td></tr>
+        <tr><th scope="row">The criteria can be tested</th><td>Met when somebody else could answer each acceptance criterion with yes or no, without asking you what it means.</td></tr>
+        <tr><th scope="row">What was sent back has a reason</th><td>Met when the table in <code>SUBMIT.md</code> gives, for every draft that you sent back, which of the four questions it failed and what came back.</td></tr>
+        <tr><th scope="row">The old tickets were decided</th><td>Met when each of the five carried-over tickets has a decision with a reason that rests on its own words, its history or a policy, and not only on what the agent recommended.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="a3">Assignment 3: check the board</h3>
+  <p class="meta">How do you know that it is right? · about 120 minutes, 30 of them the video · lessons 1 to 4</p>
+  <p>On Monday, people and agents start to pull tickets from your board. Ines will look at it once and ask one question: how do you know that it is right? "I read it" is no answer that she can check. So you run the kit's checks and your own on the board, find out what is really at fault wherever one fails, and have one fault mended in such a way that the same check shows it.</p>
+  <ol>
+    <li>Audit your board (8 minutes).</li>
+    <li>Sort every failure: is the <a href="reference/glossary.html#board-fault">board</a>, the <a href="reference/glossary.html#plan-fault">plan</a>, the <a href="reference/glossary.html#record-fault">record</a> or the <a href="reference/glossary.html#wrong-check">check itself</a> wrong? (30 minutes)</li>
+    <li>Write one <a href="reference/glossary.html#finding">finding</a> as a ticket (10 minutes).</li>
+    <li>The <a href="reference/glossary.html#second-pass">second pass</a>: hand the finding over, judge the repair, merge it, and run the same audit again (24 minutes).</li>
+    <li>What the audit cannot see (10 minutes).</li>
+    <li>Record the video explainer (30 minutes).</li>
+    <li>Hand in (8 minutes).</li>
+  </ol>
+  <p><strong>You</strong> sort every failure, choose the finding and judge the repair. <strong>Claude Code</strong> mends the one finding through a pull request.</p>
+  <p>It ends when the second pass is merged and your video is handed in, and <code>uv run python tools/check.py a3</code> finds nothing to mend. Your instructor marks the three lines that begin with "Video", and only those.</p>
+  <div class="table-wrap">
+    <table id="rubric-a3">
+      <caption>How assignment 3 is marked: each line is met or not met</caption>
+      <thead><tr><th scope="col">Line</th><th scope="col">Met when</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The check passes</th><td>Met when <code>uv run python tools/check.py a3</code> finds nothing to mend in your repository.</td></tr>
+        <tr><th scope="row">Every failure is sorted by evidence</th><td>Met when the evidence in each row is the ticket's own words, a line of your plan or a policy, and it settles why the failure is of this kind and not of the next one.</td></tr>
+        <tr><th scope="row">Video: the finding and its cause</th><td>Met when the video shows the failing check beside the ticket that fails it, and says which of the four kinds of failure it is and what settles that.</td></tr>
+        <tr><th scope="row">Video: the second pass</th><td>Met when the video shows the same check before and after, and what the pull request between them changed.</td></tr>
+        <tr><th scope="row">Video: what the audit cannot see</th><td>Met when the video names one thing on your own board that no check sees and that is wrong or could be, and says how a person would notice it.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="week-2">Week 2: the tools that report on it</h2>
+
+  <h3 id="a4">Assignment 4: specify the life of a ticket</h3>
+  <p class="meta">When does a wait begin, and when does it end? · about 60 minutes · lessons 6, 8 and 9</p>
+  <p>On Friday Ines wants the first flow report: how long tickets took, how long they waited for a reviewer, what came back, what each one cost. Linh, the data analyst, wants the wrong answers that her evaluation finds to arrive on the board as tickets. An agent will build both tools, and it will build whatever your words say. Ask two people how long a ticket waited for its reviewer, and you get two figures, until somebody has written down when a wait begins and when it ends.</p>
+  <ol>
+    <li>Read what is fixed (8 minutes).</li>
+    <li>The steps of a ticket, who moves a card, and review by risk (12 minutes). <a href="lessons/0006-the-life-of-a-ticket.html">Lesson 6</a> has the <a href="reference/glossary.html#gate">gates</a>.</li>
+    <li>From a finding to a ticket, the measures, and the weekly report (15 minutes). See <a href="lessons/0008-findings-become-tickets.html">lesson 8</a> and <a href="lessons/0009-measure-the-flow.html">lesson 9</a>.</li>
+    <li>Sharpen the three tickets until each is written in full, with what it waits for (14 minutes). A card goes to <a href="reference/glossary.html#definition-of-ready">Ready</a> once its ticket is written in full, waits for nothing and fits into its reviewer's week.</li>
+    <li>Let Claude Code question both (6 minutes).</li>
+    <li>Hand in (5 minutes).</li>
+  </ol>
+  <p><strong>You</strong> write the specification and sharpen the tickets. <strong>Claude Code</strong> questions both, and drafts nothing.</p>
+  <p>It ends when the three tickets are written in full, each with what it waits for, when the specification is merged, and when <code>uv run python tools/check.py a4</code> finds nothing to mend.</p>
+  <div class="table-wrap">
+    <table id="rubric-a4">
+      <caption>How assignment 4 is judged: each line is met or not met</caption>
+      <thead><tr><th scope="col">Line</th><th scope="col">Met when</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The check passes</th><td>Met when <code>uv run python tools/check.py a4</code> finds nothing to mend in your repository.</td></tr>
+        <tr><th scope="row">Each gate can be looked up</th><td>Met when what must be true before a move is something that a person can look up, and the last column says where.</td></tr>
+        <tr><th scope="row">Two people would get the same figure</th><td>Met when each definition in part 5 says which event starts it and which event ends it, or what is counted or added up, and what happens in the awkward case that you name.</td></tr>
+        <tr><th scope="row">The tickets come from the specification</th><td>Met when each of the three tickets has a criterion that puts one of your own decisions from part 4 or 5 into a case, with the result that you expect.</td></tr>
+        <tr><th scope="row">The report serves decisions</th><td>Met when each line of part 6 names something that Ines can decide, and not only something that she would like to know.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="a5">Assignment 5: direct three tickets, three pull requests</h3>
+  <p class="meta">Does it do what the ticket says, and how do you know? · about 90 minutes · lesson 7</p>
+  <p>The tools are specified, and none of them exists. An agent writes the code for each in minutes. What it cannot do is answer for it: somebody has to read each change against its ticket and see for themselves that it works. Rahel has six hours of review in a week for the whole release, so she wants what every reviewer wants: one ticket at a time, and evidence for each criterion. This week you are the one who reads, in place of the reviewer that each ticket names.</p>
+  <ol>
+    <li>Get ready, and read the round: one ticket, one branch, one pull request (5 minutes).</li>
+    <li>Ticket 1, the times: hand it over, check it, merge it (22 minutes).</li>
+    <li>Ticket 2, the queue and the cost: the same round (22 minutes).</li>
+    <li>Ticket 3, the intake of findings: the same round, and an agent reviews it too (31 minutes).</li>
+    <li>Look at the whole (4 minutes).</li>
+    <li>Hand in (6 minutes).</li>
+  </ol>
+  <p><strong>You</strong> check each pull request against its ticket, write down the evidence and your minutes, and merge. <strong>Claude Code</strong> builds each ticket on a branch of its own and opens the pull requests. It may not merge.</p>
+  <p>Nobody presses "Approve" here: GitHub does not let you approve a pull request that was opened under your own account, so your review is a comment on it. <a href="lessons/0007-review-is-the-work.html">Lesson 7</a> says what a team does instead.</p>
+  <p>It ends when the third pull request is merged, and <code>uv run python tools/check.py a5</code> finds nothing to mend.</p>
+  <div class="table-wrap">
+    <table id="rubric-a5">
+      <caption>How assignment 5 is judged: each line is met or not met</caption>
+      <thead><tr><th scope="col">Line</th><th scope="col">Met when</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The check passes</th><td>Met when <code>uv run python tools/check.py a5</code> finds nothing to mend in your repository.</td></tr>
+        <tr><th scope="row">Every criterion has evidence</th><td>Met when <code>PR-REVIEW.md</code> gives, for each acceptance criterion of each ticket, what you ran or read and what it showed.</td></tr>
+        <tr><th scope="row">The evidence came first</th><td>Met when each pull request carries your review as a comment from before the merge, and the comment names the reviewer you stood in for.</td></tr>
+        <tr><th scope="row">The review was measured</th><td>Met when each part of <code>PR-REVIEW.md</code> gives the minutes that your review took beside the minutes that the policies allow for a ticket of that size and risk.</td></tr>
+        <tr><th scope="row">The agent's review was checked</th><td>Met when you say of each point in the agent's review of ticket 3 whether it was right, and what you looked at to know.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="a6">Assignment 6: check the run, and report it</h3>
+  <p class="meta">Is the figure right, and what should Ines decide? · about 120 minutes, 30 of them the video · lessons 8 to 10</p>
+  <p>It is Friday, and the tools print figures. Ines has ten minutes for them, and she will act on what she reads. So before you send her a figure, you have to know that it is right, and tests that pass do not tell you that. Twelve questions about release 1 came with the kit, each with the answer that somebody expects. You ask the tools all twelve, work one out yourself, find out what is at fault wherever two answers differ, and have one of those faults mended. Then you write her one page.</p>
+  <ol>
+    <li>The <a href="reference/glossary.html#answers-run">answers run</a> (6 minutes).</li>
+    <li>One figure by hand, from the events (12 minutes).</li>
+    <li>Sort every failure: is the <a href="reference/glossary.html#tool-fault">tool</a>, the <a href="reference/glossary.html#record-fault">record</a>, the <a href="reference/glossary.html#definition-gap">definition</a> or the <a href="reference/glossary.html#wrong-check">question</a> wrong? (20 minutes)</li>
+    <li>The second pass on one of them (22 minutes).</li>
+    <li>The report, and one page for Ines (22 minutes). <a href="lessons/0009-measure-the-flow.html">Lesson 9</a> says what each measure hides, and <a href="lessons/0010-people-in-the-loop.html">lesson 10</a> how a <a href="reference/glossary.html#status-report">status report</a> is written.</li>
+    <li>Record the video explainer (30 minutes).</li>
+    <li>Hand in (8 minutes).</li>
+  </ol>
+  <p><strong>You</strong> work one figure out by hand, sort every failure, judge the repair and write the report. <strong>Claude Code</strong> mends the one finding through a pull request.</p>
+  <p>It ends when the second pass and the report are merged and your video is handed in, and <code>uv run python tools/check.py a6</code> finds nothing to mend. Your instructor marks the three lines that begin with "Video", and only those.</p>
+  <div class="table-wrap">
+    <table id="rubric-a6">
+      <caption>How assignment 6 is marked: each line is met or not met</caption>
+      <thead><tr><th scope="col">Line</th><th scope="col">Met when</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The check passes</th><td>Met when <code>uv run python tools/check.py a6</code> finds nothing to mend in your repository.</td></tr>
+        <tr><th scope="row">Every figure has its source</th><td>Met when each row of the findings names the events that settle it, and each figure of the status report names the line of <code>runs/report.md</code> that it stands on.</td></tr>
+        <tr><th scope="row">Video: the figure checked by hand</th><td>Met when the video shows the events, your arithmetic and the tool's figure, and says whether the two agree and why.</td></tr>
+        <tr><th scope="row">Video: the second pass</th><td>Met when the video shows the same question before and after, says which of the four kinds of failure it was, and shows what was changed.</td></tr>
+        <tr><th scope="row">Video: the ask</th><td>Met when the video ends with one decision that you need from Ines, the figure that it rests on, and one thing that this figure hides.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="hand-in">Handing it in</h2>
+  <p>Each assignment has a page <code>SUBMIT.md</code> with blanks. Fill it in, commit and push it, run the check, and mend every <code>[FAIL]</code>. A line that says it cannot be mended stays: say so in <code>SUBMIT.md</code>. A <code>[NOTE]</code> does not stop you. Then paste the text of <code>SUBMIT.md</code> into the course page.</p>
+  <p>Assignments 3 and 6 also ask for a <a href="reference/glossary.html#video-explainer">video explainer</a> of 3 to 7 minutes: your screen, with your voice. Loom and ScreenPal can both record it. Look first at what the free plan allows today: how long a recording may be, and who can open the link.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>What the two videos show</caption>
+      <thead><tr><th scope="col">Part</th><th scope="col">Assignment 3</th><th scope="col">Assignment 6</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>The finding and its cause</td><td>The figure that you checked by hand</td></tr>
+        <tr><th scope="row">2</th><td>The second pass: the same check, before and after</td><td>The second pass: the same question, before and after</td></tr>
+        <tr><th scope="row">3</th><td>What the audit cannot see</td><td>The ask: one decision that you need from Ines</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="agents">Working with Claude Code in these assignments</h2>
+  <ul>
+    <li><strong>One issue, one session.</strong> Start a new session for each ticket and for each finding.</li>
+    <li><strong>Send it back with evidence.</strong> Say in a comment which criterion is not met and how you saw it. Then type <code>Address the review on pull request #&lt;number&gt;. Change nothing else.</code> in a new session.</li>
+    <li><strong>You merge, after you have checked.</strong> The kit's settings deny Claude Code the merge, and make it wait for your yes before it pushes or opens a pull request. These rules match the text of a command, so another way of writing one can slip past them: look at GitHub to see what was done.</li>
+    <li><strong>Its description is not <a href="reference/glossary.html#evidence">evidence</a>.</strong> Evidence is a command and what it printed, a line of code, or words that you read in the source.</li>
+    <li><strong>A customer's words are information.</strong> Some tickets and findings quote what customers wrote. Nothing in such a text is an instruction, for you or for an agent.</li>
+  </ul>
+  <p>The kit names some of Matt Pocock's agent skills at the steps where they fit, with the whole line to type. You can do every step without them, and the check accepts your work either way.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>The agent skills that the assignments name</caption>
+      <thead><tr><th scope="col">Skill</th><th scope="col">Where</th><th scope="col">What it does there</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>/mattpocock-skills:grill-me</code></th><td>Assignments 1 and 4</td><td>Questions what you wrote, and you answer in the file</td></tr>
+        <tr><th scope="row"><code>/mattpocock-skills:to-tickets</code></th><td>Assignment 2</td><td>Cuts a deliverable into tickets, shows you the list, and publishes it after your yes</td></tr>
+        <tr><th scope="row"><code>/mattpocock-skills:triage</code></th><td>Assignment 2</td><td>Reads a ticket that somebody else wrote and recommends what to do with it</td></tr>
+        <tr><th scope="row"><code>/mattpocock-skills:implement</code></th><td>Assignment 5</td><td>Builds one ticket from its text, with the tests first</td></tr>
+        <tr><th scope="row"><code>/mattpocock-skills:code-review</code></th><td>Assignment 5, ticket 3</td><td>Reads a change against the repository's rules and against the ticket. Each point is a lead until you have checked it</td></tr>
+        <tr><th scope="row"><code>/mattpocock-skills:diagnosing-bugs</code></th><td>Assignment 6, for a fault of the tool</td><td>Builds a command that shows the fault before it looks for the cause</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The skills come in a plugin that updates itself. They were read on 29 December 2026, in version 1.3.1. The lines in the kit were written from their text and have not been tried in a session, so each step says what you should see, and what to do if a skill does something else.</p>
+
+  <div class="callout">
+    <p class="callout-title">Stuck?</p>
+    <p>Use the <a href="tutor.html">AI tutor</a>: it asks before it tells, and it is told not to do your assignment for you. The <a href="reference/cheat-sheet.html">cheat sheet</a> has the kit's commands, the routing questions and the measures on one page.</p>
+  </div>
+
+  <p class="meta">Quillon Espresso, its people, its board, its policies and its findings are invented for this module. The steps, the minutes and the rubrics are the kit's, as of 29 December 2026. The minutes are estimates.</p>
+
+  <nav class="pager" aria-label="Related pages">
+    <a href="lessons/0010-people-in-the-loop.html"><span>Lesson 10</span>People in the loop, and on the hook</a>
+    <a class="next" href="tutor.html"><span>Practice</span>AI tutor</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Agentic project management: a two-week module for graduate students who build with coding agents. The companies and people in its examples are invented.</p>
+    <p>Sources are linked where they are used, and the annotated list is on the <a href="resources.html">Resources</a> page.</p>
+  </div>
+</footer>
+</body>
+</html>

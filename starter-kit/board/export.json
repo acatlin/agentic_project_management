@@ -1,0 +1,16 @@
+{
+  "project": "Nothing here yet: uv run python scripts/export_board.py writes your own board to this file",
+  "exported_at": "2026-12-29T12:00:00-05:00",
+  "statuses": ["backlog", "ready", "in_progress", "in_review", "done"],
+  "deliverables": [
+    {"id": "D1", "title": "Answers from the manuals"},
+    {"id": "D2", "title": "Warranty answers by region"},
+    {"id": "D3", "title": "A hand-over that starts where the chat stopped"},
+    {"id": "D4", "title": "Answers in Italian"},
+    {"id": "D5", "title": "Personal details stay out of the record"},
+    {"id": "D6", "title": "The team's own reporting"}
+  ],
+  "workers": [],
+  "tickets": [],
+  "events": []
+}

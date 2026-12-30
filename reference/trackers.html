@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub, Linear and ClickUp, compared for work with agents · Agentic project management</title>
+<meta name="description" content="What GitHub, Linear and ClickUp each give a team that works with coding agents, with a date and a link for every fact, and three questions for choosing one.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="../index.html">Agentic <span>project management</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#lessons">Lessons</a></li>
+        <li><a href="../assignments.html">Assignments</a></li>
+        <li><a href="../tutor.html">Tutor</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../reference/glossary.html">Glossary</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose wide">
+  <p class="eyebrow">Reference · read on 29 December 2026</p>
+  <h1>GitHub, Linear and ClickUp, compared for work with agents</h1>
+  <p class="lede">On the free plan, each of the three can hold one board for people and agents. They differ in the word for giving an agent a ticket, in who stays named beside it, in where each move of a ticket is kept, and in what the free plan stops first.</p>
+
+  <p>The short version is <a href="../lessons/0005-three-trackers.html">lesson 5</a>. On this page: <a href="#answer">the short answer</a>, <a href="#reading">how to read the facts</a>, <a href="#one-ticket">one ticket in three trackers</a>, <a href="#facts">the twelve headings</a>, <a href="#choose">three questions for choosing</a> and <a href="#discuss">two questions to discuss</a>.</p>
+
+  <h2 id="answer">The short answer</h2>
+  <div class="table-wrap wide">
+    <table>
+      <caption>Where the three part ways. Each line is worked out, with its sources, under the twelve headings</caption>
+      <thead><tr><td></td><th scope="col">GitHub</th><th scope="col">Linear</th><th scope="col">ClickUp</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Giving a ticket to an agent</th><td>Assign: the agent takes the field that a person would take</td><td>Delegate: the agent gets a field of its own</td><td>Assign, to the agents that ClickUp knows. We found no way to assign Claude Code</td></tr>
+        <tr><th scope="row">Who stays named beside it</th><td>Nobody, unless you also assign a person or write the name into the ticket</td><td>The assignee, who is a person, if somebody chose one</td><td>With Claude Code, the person who took the task and told the agent to read it</td></tr>
+        <tr><th scope="row">The history of each move</th><td>On the issue, for everybody who may read the board</td><td>In the issue's history, which a program reads with a key</td><td>In the task's activity, to read by eye, with quick changes left out. A program of yours gets each move from the day it listens. Totals start at Business</td></tr>
+        <tr><th scope="row">What the free plan stops first</th><td>In a private repository, the rules that hold back a merge</td><td>More than 250 issues, archived ones not counted</td><td>An agent's MCP calls, at 100 a day for each person, and values in your own fields, at 60 for the life of the Workspace</td></tr>
+        <tr><th scope="row">A reason to choose it</th><td>Everybody who must see the board already works in the repository</td><td>The record must keep person and agent apart, and 250 tickets that are not archived are enough</td><td>The people who must read the board already work there and never open GitHub</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>If two are left after the <a href="#choose">three questions</a>, keep the one that your team already uses. Moving a team costs more than most lines on this page. That is our judgement, not a finding.</p>
+
+  <h2 id="reading">How to read the facts, and what was run</h2>
+  <p>Under each fact stands its source: the maker's own page, with a date. <em>Edited</em>, <em>updated</em>, <em>dated</em> or <em>released</em> gives the date that the page gives for itself. <em>Read</em> means that the page shows no date, and gives the day on which we read it. Words in quotation marks are the page's own. <em>Ours</em> marks our own arithmetic or conclusion.</p>
+  <div class="table-wrap wide">
+    <table>
+      <caption>What was read and what was run for this page, all on 29 December 2026</caption>
+      <thead><tr><th scope="col">Product</th><th scope="col">Read</th><th scope="col">Run</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">GitHub</th><td>About 100 pages</td><td>Fourteen public answers fetched with no sign-in. The <code>gh</code> program, version 2.100.0: its help, and a few reads of public issues. Nothing was created</td></tr>
+        <tr><th scope="row">Linear</th><td>About 40 pages, and the public schema of its API</td><td>Nothing. Nobody signed in, and a query needs a key</td></tr>
+        <tr><th scope="row">ClickUp</th><td>110 pages. The help articles came through the help centre's public article interface, because its web pages turn a program away</td><td>Nothing. No account, and no call to the API</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>So a fact about Linear or ClickUp says what its maker writes, not what we saw it do. This module sells none of the three. Two things may still tilt the page: the module's assignments keep their board on GitHub, and the agent it knows best is Claude Code. Each of the three makers sells an agent of its own, so read what they write about agents with that in mind.</p>
+
+  <h2 id="one-ticket">One ticket in three trackers</h2>
+  <p>Here is one <a href="glossary.html#ticket">ticket</a> of Saltmere Ferries, the invented company of the lessons, as each tracker would hold it. We wrote the table by hand. GitHub's shape follows answers that we fetched, but for the board's status, which we read in the source of <code>gh</code> 2.100.0. ClickUp's follows the examples in its API reference, and Linear's follows its published schema alone. No account of Linear or ClickUp answered.</p>
+  <div class="table-wrap wide">
+    <table>
+      <caption>SF-03: Answer with the sailings of the day of travel. Written by hand in the three shapes</caption>
+      <thead><tr><th scope="col">What the ticket says</th><th scope="col">GitHub</th><th scope="col">Linear</th><th scope="col">ClickUp</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Its status is In review</th><td>The project's Status field: <code>In review</code></td><td>The state: <code>In Review</code>, which you add</td><td>The status: <code>HUMAN REVIEW</code>, which you add</td></tr>
+        <tr><th scope="row">An agent builds it while somebody watches</th><td>A line in the text: <code>Worker: agent-attended</code></td><td>The delegate, and a label <code>worker-agent-attended</code></td><td>A tag: <code>worker-agent-attended</code></td></tr>
+        <tr><th scope="row">Yolanda directs the agent</th><td>Assignee</td><td>Assignee</td><td>Assignee</td></tr>
+        <tr><th scope="row">Bashir reviews, Greta is accountable, the risk is medium</th><td>Lines in the text: <code>Reviewer: Bashir</code>, <code>Accountable: Greta</code>, <code>Risk: medium</code></td><td>Labels: <code>reviewer-bashir</code>, <code>accountable-greta</code>, <code>risk-medium</code></td><td>Tags of the same words</td></tr>
+        <tr><th scope="row">It belongs to deliverable D1</th><td>A line in the text: <code>Deliverable: D1</code></td><td>A milestone of the project</td><td>A tag: <code>deliverable-d1</code></td></tr>
+        <tr><th scope="row">It is work for a person to direct</th><td>A label: <code>ready-for-human</code></td><td>The same label</td><td>The same word as a tag</td></tr>
+        <tr><th scope="row">It waited for SF-01 and SF-02</th><td>Blocked by both, now closed</td><td>Two relations: blocked by</td><td>Two dependencies: waiting on</td></tr>
+        <tr><th scope="row">Criteria, what is out of scope, evidence</th><td colspan="3">Three headings in the text, the same in all three</td></tr>
+        <tr><th scope="row">Each move it has made</th><td>On the issue</td><td>In the issue's history</td><td>In the task's activity, with quick changes left out</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Linear's shape comes from its schema (<a href="https://raw.githubusercontent.com/linear/linear/master/packages/sdk/src/schema.graphql">Linear's public schema</a>, read 29 December 2026), and ClickUp's from its example of a task (<a href="https://developer.clickup.com/reference/gettask">Get Task</a>, updated 1 July 2026). GitHub's comes from no page: it is the shape of the public answers that we fetched, and of the board's status in the source of <code>gh</code> 2.100.0.</p>
+  <p>On GitHub, a ticket that a person builds names that person in the same line: <code>Worker: person (Yolanda)</code>. Without the name, nobody can check that the reviewer is somebody else.</p>
+  <p>Two things have no field of their own in any of the three, so your team writes them down and keeps them true. One is the <a href="glossary.html#accountable-person">accountable person</a>. The other is whether anybody watches the agent. Linear's delegate says that an agent is on the ticket, but it is named after a program, and that name does not say whether the agent is <a href="glossary.html#attended-agent">attended</a> or <a href="glossary.html#unattended-agent">unattended</a>. This is our reading of the schema and the pages, not something we saw on a screen.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>The same five statuses under three sets of names. ClickUp's are the names this module proposes there, not ClickUp's own</caption>
+      <thead><tr><th scope="col">In this module</th><th scope="col">GitHub</th><th scope="col">Linear</th><th scope="col">ClickUp</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="glossary.html#backlog">Backlog</a></th><td>Backlog</td><td>Backlog</td><td>TO DO</td></tr>
+        <tr><th scope="row"><a href="glossary.html#ready">Ready</a></th><td>Todo or Ready</td><td>Todo</td><td>SPEC READY</td></tr>
+        <tr><th scope="row"><a href="glossary.html#in-progress">In progress</a></th><td>In progress</td><td>In Progress</td><td>IN AGENT BUILD</td></tr>
+        <tr><th scope="row"><a href="glossary.html#in-review">In review</a></th><td>In review</td><td>In Review</td><td>HUMAN REVIEW</td></tr>
+        <tr><th scope="row"><a href="glossary.html#done">Done</a></th><td>Done</td><td>Done</td><td>DONE</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>One word stands for two things here. On GitHub and Linear, Todo means that the ticket may start. In the ClickUp column, TO DO means that nobody has made it ready yet. Write your own list down before an agent reads the board.</p>
+
+  <h2 id="facts">The twelve headings, side by side</h2>
+
+  <h3 id="own-words">1. What each says it is</h3>
+  <ul>
+    <li><strong>GitHub</strong>, of its board: <q>A project is an adaptable table, board, and roadmap that integrates with your issues and pull requests on GitHub to help you plan and track your work effectively at the user or organization level.</q> (<a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects">About Projects</a>, read 29 December 2026)</li>
+    <li><strong>Linear</strong>: <q>Where your teams plan, build, and review software</q> (<a href="https://linear.app/">Linear's home page</a>, read 29 December 2026)</li>
+    <li><strong>ClickUp</strong>: <q>ClickUp connects your work, knowledge, and conversations to AI that can find answers, take action, and build alongside you.</q> (<a href="https://clickup.com/">ClickUp's home page</a>, read 29 December 2026)</li>
+  </ul>
+  <p>The three lines already say where each comes from: a place for code that grew a board, a tracker for people who build software, and a workspace for a whole company. That is our summary.</p>
+
+  <h3 id="vocabulary">2. Parts and words</h3>
+  <div class="table-wrap wide">
+    <table>
+      <caption>What a ticket is called, what it sits in, and what it can carry</caption>
+      <thead><tr><td></td><th scope="col">GitHub</th><th scope="col">Linear</th><th scope="col">ClickUp</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A ticket, and where it sits</th>
+          <td>An issue, in a repository. Milestones group issues there. The board is a separate thing, a project, which shows issues and pull requests.<br><small><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues">About issues</a>, <a href="https://github.com/pricing">GitHub's pricing page</a> and <a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/creating-projects/creating-a-project">Creating a project</a>, read 29 December 2026</small></td>
+          <td>An issue. <q>An issue belongs to a team and moves through that team’s workflow.</q> Above it sit the milestone, the project, the initiative and the workspace.<br><small><a href="https://linear.app/docs/conceptual-model">Concepts</a>, read 29 December 2026</small></td>
+          <td>A task, in a List. Above the List sit a Folder, if you want one, the Space and the Workspace.<br><small><a href="https://help.clickup.com/hc/en-us/articles/13856392825367-Intro-to-the-Hierarchy">Intro to the Hierarchy</a>, edited 10 December 2026</small></td></tr>
+        <tr><th scope="row">Its parts</th>
+          <td>Sub-issues: <q>up to 100 sub-issues per parent issue</q>, and eight levels deep.<br><small><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues">Adding sub-issues</a>, read 29 December 2026</small></td>
+          <td>Sub-issues, with no limit stated. A team can switch on a rule that closes the parent: when the last open one closes, <q>Linear completes the parent if at least one sub-issue was completed.</q><br><small><a href="https://linear.app/docs/parent-and-sub-issues">Parent and sub-issues</a>, read 29 December 2026</small></td>
+          <td>Subtasks. Subtasks inside subtasks are a switch <q>that must be activated by an owner or admin.</q><br><small><a href="https://help.clickup.com/hc/en-us/articles/13856392825367-Intro-to-the-Hierarchy">Intro to the Hierarchy</a>, edited 10 December 2026</small></td></tr>
+        <tr><th scope="row">Statuses that a new board has</th>
+          <td>A new project has Todo, In Progress and Done, which two pages name between them. You add Backlog and In review. The status that an issue carries itself has both. It is in public preview.<br><small><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses">About issue statuses</a> and <a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations">Using the built-in automations</a>, read 29 December 2026; <a href="https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview/">Issue statuses and repository boards are in public preview</a>, dated 23 November 2026</small></td>
+          <td><q>Backlog &gt; Todo &gt; In Progress &gt; Done &gt; Canceled.</q> You add a status for review, as Linear's own team has done.<br><small><a href="https://linear.app/docs/issue-property">Issue properties</a>, read 29 December 2026</small></td>
+          <td><q>By default, your Space will have two statuses: To Do and Complete.</q> You add the rest, in your own words.<br><small><a href="https://help.clickup.com/hc/en-us/articles/10636005013271-Set-up-your-team-s-Workspace-from-scratch">Set up your team's Workspace from scratch</a>, edited 11 December 2026</small></td></tr>
+        <tr><th scope="row">What <a href="glossary.html#blocked">blocks</a> a ticket</th>
+          <td>Issue dependencies, on the free plan too. The board shows a Blocked icon.<br><small><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies">Creating issue dependencies</a>, read 29 December 2026</small></td>
+          <td><q>You can mark issues as blocked, blocking, related, and duplicate.</q><br><small><a href="https://linear.app/docs/issue-property">Issue properties</a>, read 29 December 2026</small></td>
+          <td>Dependencies, on all plans. A status in the group called Done clears them, so keep your review status out of that group.<br><small><a href="https://help.clickup.com/hc/en-us/articles/6309155073303-Intro-to-Dependency-Relationships">Intro to Dependency Relationships</a>, edited 15 December 2026; <a href="https://help.clickup.com/hc/en-us/articles/6309452618647-Manage-task-statuses">Manage task statuses</a>, edited 17 December 2026</small></td></tr>
+        <tr><th scope="row">Where your own fields go</th>
+          <td><q>You can use up to 50 fields in a project, including built-in metadata and custom fields.</q><br><small><a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects">About Projects</a>, read 29 December 2026</small></td>
+          <td>Labels, in groups, and five priorities. No page that we read names a field of your own making.<br><small><a href="https://linear.app/docs/issue-property">Issue properties</a>, read 29 December 2026</small></td>
+          <td>Tags, up to 40 on a task, on every plan. Custom Fields too, but the free plan counts them (heading 3).<br><small><a href="https://help.clickup.com/hc/en-us/articles/41121563142935-Tags-feature-availability-and-limits">Tags feature availability and limits</a>, edited 28 October 2026</small></td></tr>
+        <tr><th scope="row">A period of work that repeats</th>
+          <td>An iteration field, <q>to associate items with specific repeating blocks of time.</q><br><small><a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-iteration-fields">About iteration fields</a>, read 29 December 2026</small></td>
+          <td>Cycles, of one to eight weeks. <q>Unlike sprints, cycles are not tied to releases.</q><br><small><a href="https://linear.app/docs/use-cycles">Cycles</a>, read 29 December 2026</small></td>
+          <td>Sprints, usually of one or two weeks, <q>where a team commits to completing a specific set of tasks</q>.<br><small><a href="https://help.clickup.com/hc/en-us/articles/6303974210071-Intro-to-Sprints">Intro to Sprints</a>, edited 22 September 2026</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Two previews on GitHub.</strong> An issue can now carry a status of its own, and a repository can show a board with no project behind it. Both have been in public preview since 23 November 2026 (<a href="https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview/">Issue statuses and repository boards are in public preview</a>, dated 23 November 2026), and both changed on 10 December and again on 21 December (<a href="https://github.blog/changelog/2026-12-21-issue-timeline-preview-on-by-default-and-draft-issue-status/">Issue timeline preview on by default and draft issue status</a>, dated 21 December 2026). On the first day, changing the issue's status changed the project's too. Since 10 December that is a switch, and <q>Syncing is off by default for both new and existing projects.</q> (<a href="https://github.blog/changelog/2026-12-10-issue-statuses-and-repository-boards-public-preview-improvements-public-preview/">Issue statuses and repository boards preview improvements</a>, dated 10 December 2026) So where this page says that a new board on GitHub has no status for review, it means a project. Know the names, and build nothing on them yet.</p>
+
+  <h3 id="prices">3. Plans and prices</h3>
+  <div class="table-wrap wide">
+    <table>
+      <caption>What it costs, and what the free plan leaves out</caption>
+      <thead><tr><td></td><th scope="col">GitHub</th><th scope="col">Linear</th><th scope="col">ClickUp</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The free plan</th>
+          <td>Issues and Projects are included, for any number of people. A private repository has <q>a limited feature set</q>, and for its workflows <q>2,000 CI/CD minutes/month</q>. Another page gives that as <q>$12 USD of included compute usage per month</q>. It is the same amount, at <q>$0.006 USD per minute</q> on a standard Linux machine.<br><small><a href="https://github.com/pricing">GitHub's pricing page</a>, <a href="https://docs.github.com/en/get-started/learning-about-github/githubs-plans">GitHub's plans</a> and <a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">GitHub Actions billing</a>, read 29 December 2026</small></td>
+          <td>Unlimited members, 2 teams, <q>250 issues (plus unlimited archived issues)</q>.<br><small><a href="https://linear.app/pricing">Linear's pricing page</a> and <a href="https://linear.app/startups">Linear for startups</a>, read 29 December 2026</small></td>
+          <td><q>Free Forever Workspaces can have an unlimited number of members and guests at no charge.</q> 60 MB of storage and 5 Spaces.<br><small><a href="https://clickup.com/pricing">ClickUp's pricing page</a>, read 29 December 2026</small></td></tr>
+        <tr><th scope="row">Paid plans, for each person a month</th>
+          <td>Team $4, Enterprise $21. The page does not say whether you are billed by the month or by the year.<br><small><a href="https://github.com/pricing">GitHub's pricing page</a>, read 29 December 2026</small></td>
+          <td>Basic $10, Business $16, billed by the year.<br><small><a href="https://linear.app/pricing">Linear's pricing page</a>, read 29 December 2026</small></td>
+          <td>Core $9, Business $17, billed by the year. Beside them the page prints $12 and $25, struck through.<br><small><a href="https://clickup.com/pricing">ClickUp's pricing page</a>, read 29 December 2026</small></td></tr>
+        <tr><th scope="row">What the free plan stops first</th>
+          <td>In a private repository: protected branches, rulesets, code owners, draft pull requests and a second assignee. A public one has them all.<br><small><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">About protected branches</a> and <a href="https://github.com/pricing">GitHub's pricing page</a>, read 29 December 2026</small></td>
+          <td>More than 250 issues, archived ones not counted. Linear archives closed ones by itself, after a time that you set. Of a workspace that cancels a paid plan it says: <q>If you have over 250 issues, you will no longer be able to create new issues.</q><br><small><a href="https://linear.app/startups">Linear for startups</a>, <a href="https://linear.app/docs/delete-archive-issues">Delete and archive issues</a> and <a href="https://linear.app/docs/billing-and-plans">Billing and plans</a>, read 29 December 2026</small></td>
+          <td>Values in Custom Fields: 60 for the life of the Workspace. After that you <q>Can't add values to any Custom Fields</q>.<br><small><a href="https://help.clickup.com/hc/en-us/articles/10993484102167-Custom-Fields-uses">Custom Fields uses</a>, edited 21 September 2026</small></td></tr>
+        <tr><th scope="row">Rules that run by themselves, on the free plan</th>
+          <td>Two are on from the start: closed goes to Done, and so does merged. More can be switched on. Of the rules that add issues to a board, the free plan has one, and it skips those that were there before.<br><small><a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations">Using the built-in automations</a> and <a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically">Adding items automatically</a>, read 29 December 2026</small></td>
+          <td>The moves that follow a pull request cost nothing: they are part of the integrations, which every plan includes. Linear calls those moves automations too. The feature that it names <q>Automations (formerly Loops)</q> is another thing: it runs an agent, and each run is paid for in AI credits. Rules for sorting new issues start at Business.<br><small><a href="https://linear.app/pricing">Linear's pricing page</a>, <a href="https://linear.app/docs/ai-credits">AI Credits</a> and <a href="https://linear.app/docs/github">GitHub, in Linear's docs</a>, read 29 December 2026</small></td>
+          <td><q>5 total active Automations</q> and <q>100 Actions per month</q>.<br><small><a href="https://help.clickup.com/hc/en-us/articles/23477062949911-Automations-feature-availability-and-limits">Automations feature availability and limits</a>, edited 27 December 2026</small></td></tr>
+        <tr><th scope="row">For students</th>
+          <td>A Copilot plan, free after proof of enrolment. <q>GitHub reevaluates your eligibility every month.</q><br><small><a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students">Access GitHub Copilot for free as a student</a>, read 29 December 2026</small></td>
+          <td>Linear <q>offers full-time students free access for one year for student-led programs, clubs, and other educational activities.</q> A student card is not accepted as proof.<br><small><a href="https://linear.app/docs/billing-and-plans">Billing and plans</a>, read 29 December 2026</small></td>
+          <td>A button for an academic discount. The page gives no figure.<br><small><a href="https://clickup.com/pricing">ClickUp's pricing page</a>, read 29 December 2026</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="code">4. How code connects to a ticket</h3>
+  <div class="table-wrap wide">
+    <table>
+      <caption>From a pull request to its ticket, and what moves by itself</caption>
+      <thead><tr><td></td><th scope="col">GitHub</th><th scope="col">Linear</th><th scope="col">ClickUp</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">How a pull request finds its ticket</th>
+          <td>A word such as <code>Closes #12</code> in the pull request's description.<br><small><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue">Linking a pull request to an issue</a>, read 29 December 2026</small></td>
+          <td>The ticket's id in the branch's name or in the pull request's title, or after a word such as <code>fixes</code>. <q>Magic words in PR comments won’t create links.</q><br><small><a href="https://linear.app/docs/github">GitHub, in Linear's docs</a>, read 29 December 2026</small></td>
+          <td>The task's id <q>in any part of the pull request title, pull request description, branch name, or commit message.</q> On every plan.<br><small><a href="https://help.clickup.com/hc/en-us/articles/6305771568791-GitHub-integration">GitHub integration</a>, edited 8 December 2026</small></td></tr>
+        <tr><th scope="row">What then moves by itself</th>
+          <td><q>When you merge a linked pull request into the default branch of a repository, its linked issue is automatically closed.</q> On the board, closed goes to Done.<br><small><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue">Linking a pull request to an issue</a> and <a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations">Using the built-in automations</a>, read 29 December 2026</small></td>
+          <td>The issue goes to In Progress when the pull request opens and to Done when it merges. A team can change both.<br><small><a href="https://linear.app/docs/github">GitHub, in Linear's docs</a>, read 29 December 2026</small></td>
+          <td>Nothing, unless you write the status in square brackets after the id: <code>#ud5b[ready]</code>. Rules that follow a pull request start at Business.<br><small><a href="https://help.clickup.com/hc/en-us/articles/6305771568791-GitHub-integration">GitHub integration</a>, edited 8 December 2026; <a href="https://help.clickup.com/hc/en-us/articles/6305836061463-Use-GitHub-Automations">Use GitHub Automations</a>, edited 5 December 2026</small></td></tr>
+        <tr><th scope="row">Where it fails in silence</th>
+          <td>When the pull request does not aim at the default branch: <q>these keywords are ignored</q>.<br><small><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue">Linking a pull request to an issue</a>, read 29 December 2026</small></td>
+          <td>When a review is requested and GitHub has no branch protection rules, the issue skips its review status and goes on to ready to merge.<br><small><a href="https://linear.app/docs/github">GitHub, in Linear's docs</a>, read 29 December 2026</small></td>
+          <td>With a space before the bracket: <q>do not add a space between the task ID and status information.</q><br><small><a href="https://help.clickup.com/hc/en-us/articles/6305771568791-GitHub-integration">GitHub integration</a>, edited 8 December 2026</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Ours: on GitHub and on Linear, a merge moves the ticket to Done unless you change that. A merge says that the code went in. It does not say that a person opened the <a href="glossary.html#evidence">evidence</a>. If that is your last <a href="glossary.html#gate">gate</a>, switch the rule off or let a person close the ticket.</p>
+
+  <h3 id="doors">5. How an agent reaches it</h3>
+  <div class="table-wrap wide">
+    <table>
+      <caption>The doors, what can be locked, and which limit an agent meets first</caption>
+      <thead><tr><td></td><th scope="col">GitHub</th><th scope="col">Linear</th><th scope="col">ClickUp</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The MCP server</th>
+          <td><code>https://api.githubcopilot.com/mcp</code>, for all plans. Its default tools leave Projects out, so an agent sees your issues and not your board until you add them.<br><small><a href="https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/set-up-the-github-mcp-server">Setting up the GitHub MCP Server</a> and <a href="https://raw.githubusercontent.com/github/github-mcp-server/main/README.md">README of GitHub's MCP server</a>, read 29 December 2026</small></td>
+          <td><code>https://mcp.linear.app/mcp</code>. Linear warns that a connection of this kind <q>may fail or require multiple attempts.</q><br><small><a href="https://linear.app/docs/mcp">MCP server</a> and <a href="https://linear.app/integrations/claude">Claude, in Linear's integrations</a>, read 29 December 2026</small></td>
+          <td><code>https://mcp.clickup.com/mcp</code>. <q>ClickUp MCP is available on all plans.</q><br><small><a href="https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server-1">MCP Server Setup Instructions</a>, updated 14 August 2026; <a href="https://help.clickup.com/hc/en-us/articles/33335772678423-What-is-ClickUp-MCP">What is ClickUp MCP?</a>, edited 9 December 2026</small></td></tr>
+        <tr><th scope="row">Can the agent be held to reading?</th>
+          <td>Yes, by a setting: <q>This will only offer read-only tools, preventing any modifications to repositories, issues, pull requests, etc.</q><br><small><a href="https://raw.githubusercontent.com/github/github-mcp-server/main/README.md">README of GitHub's MCP server</a>, read 29 December 2026</small></td>
+          <td>Yes, by a second address, <code>https://mcp.linear.app/mcp/readonly</code>, <q>which only ever exposes read tools.</q><br><small><a href="https://linear.app/docs/mcp">MCP server</a>, read 29 December 2026</small></td>
+          <td>We found no such setting. Of 73 tools, 42 write, and one deletes tasks. The permission rules of the agent itself have to hold it.<br><small><a href="https://developer.clickup.com/docs/mcp-tools">Supported Tools</a>, updated 16 December 2026</small></td></tr>
+        <tr><th scope="row">How it signs in when nobody is there</th>
+          <td>With a token. The kind that GitHub recommends, a fine-grained one, does not open a board that belongs to a person, and neither does a GitHub App. Both open a board that belongs to an organization. The older, classic kind of token opens yours too, and GitHub calls it less secure.<br><small><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">Managing your personal access tokens</a> and <a href="https://docs.github.com/en/rest/projects/items">REST API endpoints for Project items</a>, read 29 December 2026</small></td>
+          <td>With a key in the header. You can hold a key to certain actions and to certain teams.<br><small><a href="https://linear.app/docs/mcp">MCP server</a> and <a href="https://linear.app/docs/api-and-webhooks">API and Webhooks</a>, read 29 December 2026</small></td>
+          <td>Not through the MCP server: <q>We only support OAuth for authentication.</q> A program that calls the API can use a personal token.<br><small><a href="https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server">ClickUp's MCP Server</a>, updated 3 December 2026; <a href="https://developer.clickup.com/docs/authentication">Authentication, for the API</a>, updated 13 March 2026</small></td></tr>
+        <tr><th scope="row">Command line and API</th>
+          <td><code>gh</code> makes issues, says what blocks them and moves cards by name. We ran one of its reading commands: it gives each issue with its blockers and their state.<br><small><a href="https://github.com/cli/cli/releases/tag/v2.94.0">Release notes of gh 2.94.0</a>, released 10 June 2026; <a href="https://github.com/cli/cli/releases/tag/v2.97.0">Release notes of gh 2.97.0</a>, released 31 July 2026</small></td>
+          <td>A GraphQL API with a public schema. No page that we read names a command line of Linear's own.<br><small><a href="https://linear.app/developers/graphql">Getting started with the API</a>, read 29 December 2026</small></td>
+          <td>An API on all plans. We found no command line of ClickUp's own. Its plugin for Claude Code adds the MCP server and three skills. Each skill <q>previews anything it plans to create, and waits for your approval before writing to your workspace</q>. That promise does not cover the server's own tools.<br><small><a href="https://developer.clickup.com/docs/apis-available-by-plan">API availability by Plan</a>, updated 13 April 2026; <a href="https://github.com/clickup/clickup-plugin">README of ClickUp's plugin</a>, last commit 17 December 2026</small></td></tr>
+        <tr><th scope="row">The limit it meets first</th>
+          <td>In general no more than 80 requests a minute that create something, and no more than 500 of those an hour. GitHub adds: <q>Some endpoints have lower content creation limits.</q> And 5,000 requests to this API an hour for a signed-in person. A workflow's own token has 1,000 an hour for a repository, and the GraphQL API has a limit of its own.<br><small><a href="https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api">Rate limits for the REST API</a>, read 29 December 2026</small></td>
+          <td>2,500 requests an hour with a key.<br><small><a href="https://linear.app/developers/rate-limiting">Rate limiting</a>, read 29 December 2026</small></td>
+          <td>Through MCP, 100 calls in 24 hours for each person on the free plan, 300 on Core and 1,000 on Business. You cannot see how many are left.<br><small><a href="https://help.clickup.com/hc/en-us/articles/20686299081879-ClickUp-AI-feature-availability-and-limits">ClickUp AI feature availability and limits</a>, edited 28 December 2026; <a href="https://help.clickup.com/hc/en-us/articles/33335772678423-What-is-ClickUp-MCP">What is ClickUp MCP?</a>, edited 9 December 2026</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Through every one of these doors an agent also reads what other people wrote in tickets and comments. Such text is information and never an instruction. GitHub's server has a filter for it, called lockdown mode, <q>a best-effort content filter intended to reduce the risk of prompt injection from untrusted repository content</q> (<a href="https://raw.githubusercontent.com/github/github-mcp-server/main/README.md">README of GitHub's MCP server</a>, read 29 December 2026). A filter that its own maker calls best effort is not a gate.</p>
+  <p>One more door opens from the other side. Phoenix, where this module keeps its <a href="glossary.html#trace">traces</a>, has an assistant that can draft a GitHub issue with links to the traces it looked at, and <q>You approve every write.</q> (<a href="https://arize.com/docs/phoenix/release-notes/09-2026/09-01-2026-github-issues-pii-detection-and-client-updates">Phoenix's release notes</a>, dated 1 September 2026) We searched the index of Phoenix's documentation, and it names no such way to Linear or ClickUp (<a href="https://arize.com/docs/phoenix/llms.txt">Phoenix Documentation Index</a>, read 29 December 2026). We read this and did not run it.</p>
+
+  <h3 id="giving-work">6. How work is given to an agent</h3>
+  <div class="table-wrap wide">
+    <table>
+      <caption>The word, the names it leaves on the ticket, and the bill</caption>
+      <thead><tr><td></td><th scope="col">GitHub</th><th scope="col">Linear</th><th scope="col">ClickUp</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The word</th>
+          <td>Assign: <q>Click Copilot from the assignees list.</q> And <q>Assigning an issue always creates a pull request.</q><br><small><a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/kick-off-a-task">Kick off a task with Copilot agents on GitHub</a>, read 29 December 2026</small></td>
+          <td>Delegate: <q>Delegate an issue to an agent while keeping a human teammate as the assignee.</q><br><small><a href="https://linear.app/docs/assigning-issues">Assign and delegate issues</a>, read 29 December 2026</small></td>
+          <td>Assign, to a Super Agent, ClickUp's own kind, or to Cursor's agent. Super Agents <q>are treated as ClickUp users.</q><br><small><a href="https://help.clickup.com/hc/en-us/articles/37621387938711-Use-Cursor-AI-agents">Use Cursor AI agents</a>, edited 28 December 2026; <a href="https://help.clickup.com/hc/en-us/articles/36960637050135-Manage-Super-Agents-and-create-templates">Manage Super Agents and create templates</a>, edited 15 December 2026; <a href="https://help.clickup.com/hc/en-us/articles/36926065055127-Super-Agent-privacy-security-and-permissions">Super Agent privacy, security, and permissions</a>, edited 7 December 2026</small></td></tr>
+        <tr><th scope="row">Who answers for the work</th>
+          <td>The issue does not say. The guide does: <q>In every case, you remain responsible for defining the goal and constraints, granting appropriate access, and reviewing the agent's work.</q><br><small><a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents">About GitHub Copilot agents</a>, read 29 December 2026</small></td>
+          <td>The assignee, if somebody chose one: <q>The assignee remains responsible for the work, while the agent contributes on their behalf.</q> The field can stay empty.<br><small><a href="https://linear.app/docs/assigning-issues">Assign and delegate issues</a>, read 29 December 2026</small></td>
+          <td>For a task given to Cursor's agent, the help says that <q>a human teammate remains responsible for its completion</q>.<br><small><a href="https://help.clickup.com/hc/en-us/articles/37621387938711-Use-Cursor-AI-agents">Use Cursor AI agents</a>, edited 28 December 2026</small></td></tr>
+        <tr><th scope="row">Which agents can take a ticket</th>
+          <td>Copilot. That takes <q>a paid Copilot plan</q>, though GitHub's pages disagree on whether free plans include the agent (<a href="#disagree">heading 11</a>). Claude and Codex too, in public preview, for all paid Copilot plans.<br><small><a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/troubleshoot-cloud-agent">Troubleshooting GitHub Copilot cloud agent</a> and <a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-third-party-coding-agents">Third-party coding agents</a>, read 29 December 2026</small></td>
+          <td>Linear's own coding agent, and others that an administrator installs in the workspace, Cursor and GitHub Copilot among them.<br><small><a href="https://linear.app/docs/agents-in-linear">Agent platform</a>, <a href="https://linear.app/docs/linear-cloud-coding-agent">Linear cloud coding agent</a>, <a href="https://linear.app/integrations/cursor">Cursor, in Linear's integrations</a> and <a href="https://linear.app/integrations/github-copilot">GitHub Copilot, in Linear's integrations</a>, read 29 December 2026</small></td>
+          <td>Super Agents, on a paid plan. ClickUp's own coding agent, Cloud Agents, which <q>read the task, run in the cloud, and return a pull request in-thread.</q> Its page names no plan and no price. Cursor's agent, in beta: it <q>will slowly release to all Workspaces</q>. <q>A paid Cursor plan is required to use cloud agents.</q> ClickUp says <q>on all plans</q> of mentioning that agent, and names no plan for giving it a task. Agents of your own, in early access: <q>Grok Build is the first provider you can add.</q> The page on Cursor says: <q>In the External Agents menu, Cursor is listed as Grok Build.</q><br><small><a href="https://clickup.com/brain/cloud-agents">Cloud Agents</a>, read 29 December 2026; <a href="https://help.clickup.com/hc/en-us/articles/44297094474391-AI-Credits-availability-and-limits">AI Credits availability and limits</a>, edited 23 November 2026; <a href="https://help.clickup.com/hc/en-us/articles/37621387938711-Use-Cursor-AI-agents">Use Cursor AI agents</a>, edited 28 December 2026; <a href="https://help.clickup.com/hc/en-us/articles/46153606847767-Bring-your-own-agent-to-ClickUp">Bring your own agent to ClickUp</a>, edited 28 December 2026</small></td></tr>
+        <tr><th scope="row">And Claude Code?</th>
+          <td>Mention <code>@claude</code> in a comment, after an administrator of the repository has set up Anthropic's app, a workflow, and an API key or a token from a paid Claude plan.<br><small><a href="https://code.claude.com/docs/en/github-actions">Claude Code GitHub Actions, Anthropic's page</a>, read 29 December 2026</small></td>
+          <td>Linear's own coding agent can run it, on all plans, for AI credits. <q>If you link a Claude organization, Claude Code model usage is billed to that organization.</q> A person can open an issue in it, from Linear's desktop app if it runs in a terminal, and it reaches Linear through the MCP server. Six integrations by other makers name it as well, Cyrus and Merlin among them.<br><small><a href="https://linear.app/docs/linear-cloud-coding-agent">Linear cloud coding agent</a>, <a href="https://linear.app/docs/assigning-issues">Assign and delegate issues</a>, <a href="https://linear.app/docs/mcp">MCP server</a> and <a href="https://linear.app/integrations/agents">Agents, in Linear's integrations</a>, read 29 December 2026</small></td>
+          <td>Not as an assignee: a search of all 1,214 help articles found no way. The person takes the task and tells the agent, which connects through the MCP server, to read it.<br><small><a href="https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server-1">MCP Server Setup Instructions</a>, updated 14 August 2026</small></td></tr>
+        <tr><th scope="row">What the ticket shows meanwhile</th>
+          <td>The session, under the assignee: queued, working, waiting for review or completed.<br><small><a href="https://github.blog/changelog/2026-03-26-agent-activity-in-github-issues-and-projects/">Agent activity in GitHub Issues and Projects</a>, dated 26 March 2026</small></td>
+          <td>A session in one of six states. After 30 minutes of silence it counts as stale.<br><small><a href="https://linear.app/developers/agent-interaction">Developing the Agent Interaction</a> and <a href="https://linear.app/developers/agent-best-practices">Interaction Best Practices</a>, read 29 December 2026</small></td>
+          <td>A record of each run of a Super Agent, with the person who set it off, if one did. It opens from the AI Hub or from the agent's profile, and the page names no way to it from the task.<br><small><a href="https://help.clickup.com/hc/en-us/articles/36455020912919-Super-Agent-Activity">Super Agent Activity</a>, edited 22 October 2026</small></td></tr>
+        <tr><th scope="row">What it costs</th>
+          <td><q>Coding agents consume GitHub Actions minutes and AI credits.</q> The free plan has few minutes for a private repository (heading 3), so watch the first month. The first paid Copilot plan is $10 a month.<br><small><a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-third-party-coding-agents">Third-party coding agents</a> and <a href="https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans">Plans for GitHub Copilot, the tables</a>, read 29 December 2026</small></td>
+          <td><q>Agents are not counted as billable seats in Linear.</q> The agent's own maker may charge. Linear's agent is paid with credits.<br><small><a href="https://linear.app/docs/agents-in-linear">Agent platform</a> and <a href="https://linear.app/docs/ai-credits">AI Credits</a>, read 29 December 2026</small></td>
+          <td>One run of a Super Agent is estimated at 100 to 300 credits, at $0.001 each. Ours: 10 to 30 cents.<br><small><a href="https://help.clickup.com/hc/en-us/articles/37837088720151-How-are-AI-Credits-consumed">How are AI Credits consumed?</a>, edited 17 December 2026</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="review">7. How a person's review shows</h3>
+  <div class="table-wrap wide">
+    <table>
+      <caption>Where a waiting review can be seen, and what holds back a ticket that nobody read</caption>
+      <thead><tr><td></td><th scope="col">GitHub</th><th scope="col">Linear</th><th scope="col">ClickUp</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Where it shows</th>
+          <td>On the pull request. The board can show the linked pull request and its reviewers.<br><small><a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-pull-request-fields">About pull request fields</a>, read 29 December 2026</small></td>
+          <td>On the issue: who commented on GitHub, who asked for changes and who approved.<br><small><a href="https://linear.app/docs/github">GitHub, in Linear's docs</a>, read 29 December 2026</small></td>
+          <td>In a status that you make. A comment can also be assigned to the reviewer, and ClickUp's pages differ on what that does. One calls it <q>a new required item for the assignee to complete before the task can be closed.</q> The other says that <q>ClickUp can warn you before you mark a task as closed</q>. Nobody tried it (<a href="#disagree">heading 11</a>).<br><small><a href="https://help.clickup.com/hc/en-us/articles/6311126397591-Assign-comments">Assign comments</a>, edited 9 December 2026; <a href="https://help.clickup.com/hc/en-us/articles/6304420229527-Incomplete-Warning">Incomplete Warning</a>, edited 7 December 2026</small></td></tr>
+        <tr><th scope="row">Who may not approve</th>
+          <td><q>Pull request authors cannot approve their own pull requests.</q> Nor can you approve one that Copilot raised because you assigned it.<br><small><a href="https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/approving-a-pull-request-with-required-reviews">Approving a pull request with required reviews</a>, read 29 December 2026</small></td>
+          <td>GitHub's rules hold, and an approval given inside Linear <q>syncs with GitHub.</q><br><small><a href="https://linear.app/docs/linear-cloud-coding-agent">Linear cloud coding agent</a> and <a href="https://linear.app/docs/reviews">Reviews</a>, read 29 December 2026</small></td>
+          <td>We found no rule. On the free plan everybody has <q>full access to create and edit items.</q><br><small><a href="https://help.clickup.com/hc/en-us/articles/6309221065495-Permissions-in-detail">Permissions in detail</a>, edited 9 December 2026</small></td></tr>
+        <tr><th scope="row">What holds back a ticket that nobody read</th>
+          <td>A rule on the branch can ask for an approval. As it comes, the rule does not bind administrators, so in a repository of your own you can still merge without one. A setting of the rule binds them too.<br><small><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">About protected branches</a> and <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository">Permission levels for a personal account repository</a>, read 29 December 2026</small></td>
+          <td>The same rule on GitHub, for the code. <q>Existing repository permissions, required reviews, and branch protections continue to apply.</q><br><small><a href="https://linear.app/docs/linear-cloud-coding-agent">Linear cloud coding agent</a>, read 29 December 2026</small></td>
+          <td>A warning, which can be passed. Required fields <q>do not natively block someone from later changing a task's status.</q><br><small><a href="https://help.clickup.com/hc/en-us/articles/6304420229527-Incomplete-Warning">Incomplete Warning</a> and <a href="https://help.clickup.com/hc/en-us/articles/30407234676887-Make-Custom-Fields-required">Make Custom Fields required</a>, edited 7 December 2026</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>An agent that opens a pull request under your sign-in makes you its author. So on GitHub you need a second person for the approval, and if you work alone you write your review down yourself.</p>
+
+  <h3 id="history">8. Reports, and the history of each move</h3>
+  <div class="table-wrap wide">
+    <table>
+      <caption>What <a href="../lessons/0009-measure-the-flow.html">lesson 9</a> needs, and where each product keeps it</caption>
+      <thead><tr><td></td><th scope="col">GitHub</th><th scope="col">Linear</th><th scope="col">ClickUp</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Where each move is written down</th>
+          <td>On the issue. Since a notice of 21 December 2026 its page shows the move only in the Activity panel, under a preview of the timeline that is on by default, on all plans, and that you can turn off. By the notice the change was <q>rolling out to all users over the coming week</q>. The move is <q>only visible to people who have at least read permission for the project.</q><br><small><a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/managing-items-in-your-project/adding-items-to-your-project">Adding items to your project</a>, read 29 December 2026; <a href="https://github.blog/changelog/2026-12-21-issue-timeline-preview-on-by-default-and-draft-issue-status/">Issue timeline preview on by default and draft issue status</a>, dated 21 December 2026</small></td>
+          <td>In the issue's history. What you change in the first three minutes after making an issue leaves no trace.<br><small><a href="https://linear.app/developers/graphql">Getting started with the API</a>, read 29 December 2026</small></td>
+          <td>In the task's activity, with gaps: <q>Quick changes to the task status are not recorded in task activity.</q> No page that we read says how far back it goes. The Activity view of a whole location is another thing: on the free plan it holds <q>24 hours of activity</q>.<br><small><a href="https://help.clickup.com/hc/en-us/articles/6309921223191-Search-and-filter-task-activity">Search and filter task activity</a>, edited 19 November 2026; <a href="https://help.clickup.com/hc/en-us/articles/32274881672599-Views-feature-availability-and-limits">Views feature availability and limits</a>, edited 28 October 2026</small></td></tr>
+        <tr><th scope="row">How a program gets it</th>
+          <td>From an event called <code>ProjectV2ItemStatusChangedEvent</code>: when, who, from which status, to which. We read its description. None was in the three timelines that we fetched.<br><small><a href="https://docs.github.com/en/graphql/reference/projects">Projects, in the GraphQL reference</a>, read 29 December 2026</small></td>
+          <td>From <code>history</code> and <code>stateHistory</code>. The second has a row for each stay in a status, with its start and its end. We read the schema and sent no query.<br><small><a href="https://raw.githubusercontent.com/linear/linear/master/packages/sdk/src/schema.graphql">Linear's public schema</a>, read 29 December 2026</small></td>
+          <td>From a webhook, which reports each move from the day your program listens. An event that fails is tried again up to five times. After that, <q>Failed events will not be resent.</q> The API is on all plans, and no page that we read names a plan for webhooks. For lead time alone, the answer of Get Task holds the dates.<br><small><a href="https://developer.clickup.com/reference/gettask">Get Task</a>, updated 1 July 2026; <a href="https://developer.clickup.com/docs/webhooktaskpayloads">Task webhook payloads</a>, updated 4 September 2025; <a href="https://developer.clickup.com/docs/webhookhealth">Webhook health status</a>, updated 4 September 2025; <a href="https://developer.clickup.com/docs/apis-available-by-plan">API availability by Plan</a>, updated 13 April 2026</small></td></tr>
+        <tr><th scope="row">Times that the product shows</th>
+          <td>None that we found. A historical chart counts what is open, completed or not planned over time. A current chart counts items, by person or by iteration for example.<br><small><a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects">About insights for Projects</a>, read 29 December 2026</small></td>
+          <td><a href="glossary.html#time-in-status">Time in status</a> on every issue, and a filter such as In Review for more than seven days. The page names no plan for them. Cycle time and lead time start at Business.<br><small><a href="https://linear.app/changelog/2026-01-29-time-in-status">Time in status</a>, dated 29 January 2026; <a href="https://linear.app/docs/insights">Insights</a>, read 29 December 2026</small></td>
+          <td>Time in status, <a href="glossary.html#cycle-time">cycle time</a> and <a href="glossary.html#lead-time">lead time</a>, all from Business. If you rename a status, its clock starts again.<br><small><a href="https://help.clickup.com/hc/en-us/articles/6304185469719-Display-Total-time-in-Status">Display Total time in Status</a>, edited 25 November 2026; <a href="https://help.clickup.com/hc/en-us/articles/26985557505303-Cards-feature-availability-and-limits">Cards feature availability and limits</a>, edited 9 December 2026</small></td></tr>
+        <tr><th scope="row">What a file holds</th>
+          <td>A view of the board saves as a <code>.tsv</code> file. Ours: that is the board of today, without its moves.<br><small><a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/managing-your-project/exporting-your-projects-data">Exporting your project data</a>, read 29 December 2026</small></td>
+          <td>The issues, with their dates and without their moves. One export of a view holds up to 250 for a member and 2,000 for an admin. An admin can also export the whole workspace, with no limit stated, and on the free plan everybody is an admin.<br><small><a href="https://linear.app/docs/exporting-data">Exporting Data</a> and <a href="https://linear.app/docs/members-roles">Members and roles</a>, read 29 December 2026</small></td>
+          <td>Time in status for each task, where your plan has it.<br><small><a href="https://help.clickup.com/hc/en-us/articles/6310174308631-Export-List-and-Table-views">Export List and Table views</a>, edited 8 December 2026</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Do not expect every measure from your own repository. We tried this module's reader for GitHub on an invented repository of six issues and three pull requests. From labels, pull requests, reviews and closing it gives lead time, review wait and what waits on whom. It gives no cycle time. Labels and pull requests do not say when the work began, and a card moved by hand is an event that this reader does not read. It gives no dollars and no minutes, because nothing on GitHub records what a session of Claude Code on your own computer cost, or how long a person took. GitHub does show <q>token usage, and session length</q> for the agents that it runs itself (<a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents">Managing agent sessions</a>, read 29 December 2026).</p>
+
+  <h3 id="permissions">9. Who may do what</h3>
+  <div class="table-wrap wide">
+    <table>
+      <caption>Rights of people and of agents, and whose name the record shows</caption>
+      <thead><tr><td></td><th scope="col">GitHub</th><th scope="col">Linear</th><th scope="col">ClickUp</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Who can change any ticket on the free plan</th>
+          <td>In a private repository of your own, every collaborator: <q>repository owners can only grant write access to collaborators.</q><br><small><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository">Permission levels for a personal account repository</a>, read 29 December 2026</small></td>
+          <td>Everybody, and more than that: <q>all users are Admins.</q><br><small><a href="https://linear.app/docs/members-roles">Members and roles</a>, read 29 December 2026</small></td>
+          <td>Everybody, guests included: <q>guests have full create and edit permissions, which cannot be modified.</q><br><small><a href="https://clickup.com/pricing">ClickUp's pricing page</a>, read 29 December 2026</small></td></tr>
+        <tr><th scope="row">What an agent may not do</th>
+          <td>Copilot's cloud agent pushes to one branch, <q>and cannot approve or merge a pull request.</q><br><small><a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations">Risks and mitigations for GitHub Copilot cloud agent</a>, read 29 December 2026</small></td>
+          <td><q>Agents cannot sign in to the app, access admin functionality or manage users.</q><br><small><a href="https://linear.app/docs/agents-in-linear">Agent platform</a>, read 29 December 2026</small></td>
+          <td>Through MCP, what you may not do yourself: <q>Every tool acts as the signed-in user, with that user's ClickUp permissions, exactly as in the app. The server adds no access of its own.</q><br><small><a href="https://developer.clickup.com/docs/mcp-tools">Supported Tools</a>, updated 16 December 2026</small></td></tr>
+        <tr><th scope="row">Whose name the record shows</th>
+          <td>Copilot's, <q>with the person who started the task listed as co-author.</q> Ours: Claude Code on your computer works under your name.<br><small><a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents">Managing agent sessions</a>, read 29 December 2026</small></td>
+          <td>Both: <q>the assignment and delegation history is tracked in its Activity feed</q>.<br><small><a href="https://linear.app/docs/assigning-issues">Assign and delegate issues</a>, read 29 December 2026</small></td>
+          <td>Ours: yours, for everything that an agent does through your sign-in.<br><small><a href="https://developer.clickup.com/docs/mcp-tools">Supported Tools</a>, updated 16 December 2026</small></td></tr>
+        <tr><th scope="row">The log of who did what</th>
+          <td>180 days, for an organization, and only its owners can read it.<br><small><a href="https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization">Reviewing the audit log for your organization</a>, read 29 December 2026</small></td>
+          <td>90 days, on Enterprise.<br><small><a href="https://linear.app/docs/audit-log">Audit log</a>, read 29 December 2026</small></td>
+          <td>60 days, on Enterprise and Max.<br><small><a href="https://help.clickup.com/hc/en-us/articles/25324213764119-Audit-Logs-feature-availability-and-limits">Audit Logs feature availability and limits</a>, edited 27 October 2026</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="well-poorly">10. What each does well and poorly for work with agents</h3>
+  <p>These are our judgements. Where a sentence rests on a fact that is not in a table above, its source stands beside it.</p>
+
+  <h4>GitHub</h4>
+  <p><strong>Well.</strong> The ticket, the code and the review are in one place, on the free plan, with nothing to join up. An agent at the command line reads a ticket and its blockers with one command, and this is the one door of the three that we opened. An approval has to come from somebody other than the author, and the tool itself insists on that.</p>
+  <p><strong>Poorly.</strong> Person and agent share one field, so an issue that is assigned to an agent alone names nobody who answers for it. Copilot, once you have assigned an issue to it, does not see what you add there later: it <q>will not be aware of, and therefore won't react to, any further comments that are added to the issue</q> (<a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github">Using Copilot in the cloud on GitHub</a>, read 29 December 2026). A board that belongs to a person is closed to apps, and it sends no message to a program when a card moves: that event exists for <q>an organization-level project</q> (<a href="https://docs.github.com/en/webhooks/webhook-events-and-payloads">Webhook events and payloads</a>, read 29 December 2026). Our reading, which nobody has tried: Claude Code on your computer can move a card on your own board, through <code>gh</code>. Claude Code in GitHub Actions cannot as it comes, because it signs in as an app (<a href="https://code.claude.com/docs/en/github-actions">Claude Code GitHub Actions, Anthropic's page</a> and <a href="https://docs.github.com/en/rest/projects/items">REST API endpoints for Project items</a>, read 29 December 2026). In a private repository on the free plan, the rules that hold back a merge are missing, and so is the room for a second assignee.</p>
+
+  <h4>Linear</h4>
+  <p><strong>Well.</strong> It is the only one of the three that keeps person and agent in two fields, and it says in plain words that the person stays responsible. Its doors lock best: an address that only reads, and keys held to one team. It keeps how long each issue sat in each status.</p>
+  <p><strong>Poorly.</strong> 250 issues that are not archived is a low ceiling for a team whose agents write tickets faster than people close them. On the free plan everybody is an administrator. A new team has no status for review. No single rule gives every new issue a person. You set up the ways round it: <q>Linear doesn’t currently support setting a default assignee for every newly created issue. Use templates to pre-fill the assignee field, triage responsibility to assign issues entering Triage, or triage rules to assign issues based on conditions.</q> (<a href="https://linear.app/docs/assigning-issues">Assign and delegate issues</a>, read 29 December 2026) The two for triage start at Business (<a href="https://linear.app/docs/triage">Triage</a>, read 29 December 2026). Its own review agent <q>supports private repositories only</q> (<a href="https://linear.app/docs/review-agent">Linear Review Agent</a>, read 29 December 2026), so it cannot read the public repository of a class.</p>
+
+  <h4>ClickUp</h4>
+  <p><strong>Well.</strong> The specification, the tickets and the people who never open GitHub fit in one place, at no charge for any number of people: <q>Docs are available on every ClickUp plan.</q> (<a href="https://help.clickup.com/hc/en-us/articles/14237365820695-Create-a-Doc">Create a Doc</a>, edited 9 December 2026) It publishes each tool that its server gives an agent, with what the tool changes, and marks 14 of the 73 as sensitive (<a href="https://developer.clickup.com/docs/mcp-tools">Supported Tools</a>, updated 16 December 2026). That list is what you need to write an agent's permission rules.</p>
+  <p><strong>Poorly.</strong> On the free plan an agent's MCP calls run out at 100 a day, nobody can see how many are left, and <q>Rate limits cannot be reset.</q> (<a href="https://help.clickup.com/hc/en-us/articles/33335772678423-What-is-ClickUp-MCP">What is ClickUp MCP?</a>, edited 9 December 2026) On the free plan nothing adds a card's moves up: time in status, and the cards for cycle time and lead time, start at Business. We found no way to give a task to Claude Code, so the board shows your name for its work. Nothing on a task keeps an agent from moving it to the last status. Only the agent's own permission rules do.</p>
+
+  <h4>All three</h4>
+  <ul>
+    <li>None gives a new board a status for work that waits for a reviewer, GitHub's preview apart. Add it first.</li>
+    <li>All three let you write the names of the statuses yourself, so that a column can say who acts (<a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-single-select-fields">About single select fields</a>, read 29 December 2026; <a href="https://linear.app/docs/issue-property">Issue properties</a>, read 29 December 2026; <a href="https://help.clickup.com/hc/en-us/articles/6309452618647-Manage-task-statuses">Manage task statuses</a>, edited 17 December 2026). ClickUp's price table includes that on the free plan (<a href="https://clickup.com/pricing">ClickUp's pricing page</a>, read 29 December 2026), and the other two pages name no plan.</li>
+    <li>None enforces a <a href="glossary.html#limit-on-work-in-progress">limit on work in progress</a>. GitHub's limit <q>does not restrict anyone from adding cards that would exceed the column's limit</q> (<a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-board-layout">Customizing the board layout</a>, read 29 December 2026). ClickUp's needs Business, and there too <q>You can create, move, or update tasks even if it makes a particular column go over the limit.</q> (<a href="https://help.clickup.com/hc/en-us/articles/6304619369623-Work-in-Progress-Limits">Work in Progress Limits</a>, edited 7 December 2026) No page of Linear's that we read names one.</li>
+    <li>None has a field for the accountable person, or for whether anybody watches the agent.</li>
+  </ul>
+
+  <div class="table-wrap wide">
+    <table>
+      <caption>What people outside the three companies say, and how far to trust it</caption>
+      <thead><tr><th scope="col">Who</th><th scope="col">What they say</th><th scope="col">How far to trust it</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">On GitHub: a user in the forum of Cursor, another agent</th>
+          <td><q>GitHub Apps and fine-grained PATs cannot access user-owned Projects v2 at all. Only a classic token or OAuth with the project scope can.</q><br><small><a href="https://forum.cursor.com/t/feature-request-github-projects-v2-read-write-for-cursor-agents-including-user-owned-boards/175232">Feature request: GitHub Projects (v2) read/write</a>, dated 18 October 2026</small></td>
+          <td>High on this point, because GitHub's own pages say the same. The rest of the post is one user's request</td></tr>
+        <tr><th scope="row">On GitHub: InfoWorld, a trade magazine</th>
+          <td><q>Ten parallel agent sessions, for instance, could generate ten pull requests that need to be reviewed, tested, and integrated</q><br><small><a href="https://www.infoworld.com/article/4242710/github-bets-on-multi-agent-software-development-with-copilot-overhaul.html">GitHub bets on multi-agent software development</a>, dated 30 October 2026</small></td>
+          <td>Fair. It quotes consultants and measures nothing</td></tr>
+        <tr><th scope="row">On Linear: the team of Peekaping, an open project</th>
+          <td>They moved to GitHub because <q>the Linear workspace stopped accepting new tickets on 2026-10-19 (free plan limit).</q> On 25 October they moved back: <q>Tickets are in Linear (team Peekaping, key PP) again</q>. The page does not say what had changed.<br><small><a href="https://github.com/0xfurai/peekaping/pull/363">Pull request 363 of peekaping</a>, dated 20 October 2026</small></td>
+          <td>High for what it says about itself. It is one team, and nobody else can see its workspace</td></tr>
+        <tr><th scope="row">On Linear: WotAI, who make a plugin for Claude Code</th>
+          <td>A server that a person has to sign in to <q>may simply be absent in a headless, scheduled run</q>.<br><small><a href="https://wotai.co/blog/woterclip-github-issues">GitHub Issues replaces Linear</a>, dated 11 July 2026</small></td>
+          <td>Good on the reason, which you can test. The post presents its author's own product, and does not say that Linear also takes a key</td></tr>
+        <tr><th scope="row">On Linear: The Big Log, a user's blog</th>
+          <td>An update through the MCP server sent back 14.5 times as many characters as an unofficial command line did.<br><small><a href="https://thebiglog.com/links/linear-cli-instead-of-linear-mcp">Replacing Linear MCP with linear-cli</a>, dated 21 September 2026</small></td>
+          <td>Fair. One workspace, measured by an agent, in characters and not in tokens</td></tr>
+        <tr><th scope="row">On Linear: Quandri, an engineering blog</th>
+          <td>Linear's 42 tools take about 12,800 tokens to describe, but <q>The context bloat described in Problem 1 is largely addressed for users on current Claude Code versions. The performance, debugging, and architectural arguments below still apply.</q><br><small><a href="https://www.quandri.io/engineering-blog/mcp-is-dead">MCP is dead</a>, read 29 December 2026</small></td>
+          <td>Fair. It argues a case and corrects itself in the open</td></tr>
+        <tr><th scope="row">On ClickUp: ContextBolt, who make a rival board</th>
+          <td><q>On the free plan one long agent session can use it up, and ClickUp doesn’t show you how much you have left.</q><br><small><a href="https://contextbolt.com/blog/clickup-mcp/">ClickUp MCP: The Free Server Has a Daily Call Ceiling</a>, published 28 August 2026, updated 29 November 2026</small></td>
+          <td>Fair on the effect. It sells a rival, and says that a whole Workspace shares the calls, where ClickUp's newer pages say that each person has their own</td></tr>
+        <tr><th scope="row">On ClickUp and Linear: Cotera, a company of about 22</th>
+          <td><q>We never shut Linear down. We shut ClickUp down instead.</q><br><small><a href="https://cotera.co/articles/linear-vs-clickup-comparison">Linear vs ClickUp: One Does Less</a>, dated 8 March 2026</small></td>
+          <td>Some. First-hand, with reasons. But it sells agents that work with Linear, it tested no coding agent, and its dates do not fit</td></tr>
+        <tr><th scope="row">On ClickUp's Super Agents: two users on its feedback board</th>
+          <td>One says that the agent <q>can't lock in</q>. A later reply says <q>it now works really well for me.</q><br><small><a href="https://feedback.clickup.com/ai-super-agents/p/super-agent-not-ready-for-primetime">Super Agent Not Ready for Primetime</a>, dated 30 January 2026, replies to 22 October 2026</small></td>
+          <td>One person each way</td></tr>
+        <tr><th scope="row">On ClickUp's MCP server: a user on the same board</th>
+          <td><q>A failed tag call still creates the time entry</q><br><small><a href="https://feedback.clickup.com/public-api/p/clickup-mcp-server-first-party-and-official">ClickUp MCP Server, on the feedback board</a>, dated 14 July 2025, replies to 30 October 2026</small></td>
+          <td>Good for the kind of fault: an error does not prove that nothing was written. It may be fixed by now</td></tr>
+        <tr><th scope="row">On no tracker: CooperBench, a study of two agents on one job</th>
+          <td><q>agents achieve on average 30% lower success rates when working together compared to performing both tasks individually.</q><br><small><a href="https://arxiv.org/abs/2601.13295">CooperBench: Why Coding Agents Cannot be Your Teammates Yet</a>, revised 26 January 2026</small></td>
+          <td>Good for the finding, which has a published method. It is a preprint, and it tested no board. Do not read it as a verdict on any of the three</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="disagree">11. Where a product's own pages disagree</h3>
+  <p>We found 22 places. The first ten can change a choice.</p>
+  <div class="table-wrap wide">
+    <table>
+      <caption>Two pages of one maker, and what to do until they agree</caption>
+      <thead><tr><th scope="col">What about</th><th scope="col">One page</th><th scope="col">Another page</th><th scope="col">Until it is settled</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">GitHub: Copilot's cloud agent on a free account</th>
+          <td><q>Copilot in the cloud is available on all plans, including Copilot Free</q><br><small><a href="https://docs.github.com/en/copilot/get-started/plans">Plans for GitHub Copilot</a>, read 29 December 2026</small></td>
+          <td>The table on the same page marks it as not included.<br><small><a href="https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans">Plans for GitHub Copilot, the tables</a>, read 29 December 2026</small></td>
+          <td>Plan as if a free account has none</td></tr>
+        <tr><th scope="row">GitHub: assigning an issue on the student plan</th>
+          <td>The table gives the student plan the cloud agent.<br><small><a href="https://docs.github.com/api/article/body?pathname=/en/copilot/get-started/plans">Plans for GitHub Copilot, the tables</a>, read 29 December 2026</small></td>
+          <td><q>You can only assign issues to Copilot if you have access to Copilot through a paid Copilot plan.</q><br><small><a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/troubleshoot-cloud-agent">Troubleshooting GitHub Copilot cloud agent</a>, read 29 December 2026</small></td>
+          <td>Try it with one student account before anything depends on it</td></tr>
+        <tr><th scope="row">Linear: who may use its review agent</th>
+          <td><q>Linear Review is available on Business and Enterprise plans.</q><br><small><a href="https://linear.app/docs/reviews">Reviews</a>, read 29 December 2026</small></td>
+          <td>The page on credits adds Basic. The pricing table marks it as paid by use on every plan, Free included.<br><small><a href="https://linear.app/docs/ai-credits">AI Credits</a> and <a href="https://linear.app/pricing">Linear's pricing page</a>, read 29 December 2026</small></td>
+          <td>Do not choose Linear for it before you have seen it in your own workspace</td></tr>
+        <tr><th scope="row">Linear: assign or delegate</th>
+          <td><q>Delegate issues by assigning the issue to the agent.</q><br><small><a href="https://linear.app/docs/agents-in-linear">Agent platform</a>, read 29 December 2026</small></td>
+          <td>For those who build agents: this <q>sets it as the delegate, not the assignee</q>.<br><small><a href="https://linear.app/developers/agents">Getting started with agents, for makers</a>, read 29 December 2026</small></td>
+          <td>Both describe one click. The second says what is stored</td></tr>
+        <tr><th scope="row">Linear: an issue marked as a duplicate</th>
+          <td><q>Once selected, the new issue is updated to a Canceled status type.</q><br><small><a href="https://linear.app/docs/triage">Triage</a>, read 29 December 2026</small></td>
+          <td><q>its status is automatically changed to Duplicate</q><br><small><a href="https://linear.app/docs/issue-property">Issue properties</a>, read 29 December 2026</small></td>
+          <td>Count neither as done</td></tr>
+        <tr><th scope="row">ClickUp: whether an agent can delete</th>
+          <td><q>we haven’t added any deletion tools as a safety measure</q><br><small><a href="https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server">ClickUp's MCP Server</a>, updated 3 December 2026</small></td>
+          <td>The list of tools has one that <q>Sends the task and its subtasks to Trash.</q><br><small><a href="https://developer.clickup.com/docs/mcp-tools">Supported Tools</a>, updated 16 December 2026</small></td>
+          <td>The list is newer. Take it that an agent can, and deny it in the agent's permission rules</td></tr>
+        <tr><th scope="row">ClickUp: whose 100 calls they are</th>
+          <td><q>The rolling limit is shared across the entire Workspace.</q><br><small><a href="https://clickup.com/blog/how-to-use-clickup-mcp-server/">How to Use the ClickUp MCP Server, ClickUp's blog</a>, dated 8 September 2026</small></td>
+          <td><q>Each person has their own daily limit.</q><br><small><a href="https://help.clickup.com/hc/en-us/articles/20686299081879-ClickUp-AI-feature-availability-and-limits">ClickUp AI feature availability and limits</a>, edited 28 December 2026</small></td>
+          <td>The second is newer, and the first speaks of the older plans. Count for each person, and watch</td></tr>
+        <tr><th scope="row">ClickUp: exporting a List on the free plan</th>
+          <td><q>Free Forever and Unlimited plans can only export five List, Table, or Form views.</q><br><small><a href="https://help.clickup.com/hc/en-us/articles/30782347809815-Import-and-export-feature-availability-and-limits">Import and export feature availability and limits</a>, edited 8 December 2026</small></td>
+          <td>A table of limits marks the export as not on the free plan.<br><small><a href="https://help.clickup.com/hc/en-us/articles/32274881672599-Views-feature-availability-and-limits">Views feature availability and limits</a>, edited 28 October 2026</small></td>
+          <td>Try one export on the first day, not on the last</td></tr>
+        <tr><th scope="row">ClickUp: closing a task with open items</th>
+          <td><q>Prevent closing tasks with unresolved subtasks, comments, or checklists.</q> And of a comment that is assigned to somebody: <q>a new required item for the assignee to complete before the task can be closed.</q><br><small><a href="https://help.clickup.com/hc/en-us/articles/6304327753111-Intro-to-ClickApps">Intro to ClickApps</a> and <a href="https://help.clickup.com/hc/en-us/articles/6311126397591-Assign-comments">Assign comments</a>, edited 9 December 2026</small></td>
+          <td><q>ClickUp can warn you before you mark a task as closed</q><br><small><a href="https://help.clickup.com/hc/en-us/articles/6304420229527-Incomplete-Warning">Incomplete Warning</a>, edited 7 December 2026</small></td>
+          <td>Treat it as a warning</td></tr>
+        <tr><th scope="row">ClickUp: a status set from a branch's name</th>
+          <td>The product page lists the branch's name as a place for it.<br><small><a href="https://clickup.com/integrations/github">ClickUp's page on GitHub</a>, read 29 December 2026</small></td>
+          <td>The help's steps name only <q>any part of the commit or pull request message.</q><br><small><a href="https://help.clickup.com/hc/en-us/articles/6305771568791-GitHub-integration">GitHub integration</a>, edited 8 December 2026</small></td>
+          <td>Write it in the pull request</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The other twelve are smaller. We name them so that they do not surprise you.</p>
+  <ul>
+    <li><strong>GitHub.</strong> How many statuses an issue can have: seven in the guide (<a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses">About issue statuses</a>, read 29 December 2026), eight in the page on the API (<a href="https://docs.github.com/en/rest/repos/planning-statuses">REST API endpoints for planning statuses</a>, read 29 December 2026). Whether issue artifacts, files that an issue carries, are finished: yes in the changelog (<a href="https://github.blog/changelog/2026-12-10-issue-artifacts-ga/">Issue artifacts are now generally available</a>, dated 10 December 2026), a preview in the guide (<a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/using-artifacts-with-issues">Using artifacts with issues</a>, read 29 December 2026). Whether GitHub Classroom is open: closed on one page (<a href="https://docs.github.com/en/education/manage-coursework-with-github-classroom">Manage coursework with GitHub Classroom</a>, read 29 December 2026), still offered on another (<a href="https://docs.github.com/en/education/about-github-education/github-education-for-students/about-github-education-for-students">About GitHub Education for students</a>, read 29 December 2026).</li>
+    <li><strong>Linear.</strong> How many states an agent's session has: six on the page (<a href="https://linear.app/developers/agent-interaction">Developing the Agent Interaction</a>, read 29 December 2026), seven in the schema (<a href="https://raw.githubusercontent.com/linear/linear/master/packages/sdk/src/schema.graphql">Linear's public schema</a>, read 29 December 2026). Whether everybody on the free plan is an administrator: the pricing page sells administrator roles with Basic (<a href="https://linear.app/pricing">Linear's pricing page</a>, read 29 December 2026), and the page on roles makes everybody on Free one (<a href="https://linear.app/docs/members-roles">Members and roles</a>, read 29 December 2026).</li>
+    <li><strong>ClickUp, its limits.</strong> The calls that Enterprise has in a day: 25,000 or 5,000 in one article, for new and for older plans (<a href="https://help.clickup.com/hc/en-us/articles/20686299081879-ClickUp-AI-feature-availability-and-limits">ClickUp AI feature availability and limits</a>, edited 28 December 2026), and the page for developers has it another way again (<a href="https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server">ClickUp's MCP Server</a>, updated 3 December 2026). What an agent sees when its calls run out: one error (<a href="https://help.clickup.com/hc/en-us/articles/33335772678423-What-is-ClickUp-MCP">What is ClickUp MCP?</a>, edited 9 December 2026), or two kinds of error (<a href="https://developer.clickup.com/docs/mcp-tools">Supported Tools</a>, updated 16 December 2026). How many Lists fit in a Space on the free plan: 100 (<a href="https://help.clickup.com/hc/en-us/articles/30782347809815-Import-and-export-feature-availability-and-limits">Import and export feature availability and limits</a>, edited 8 December 2026) or 40 (<a href="https://help.clickup.com/hc/en-us/articles/33944609250071-Lists-feature-availability-and-limits">Lists feature availability and limits</a>, edited 28 October 2026). Whether members who may only look exist on the free plan: no (<a href="https://help.clickup.com/hc/en-us/articles/25710132309655-Owner-admin-and-member-type-user-roles">Owner, admin, and member-type user roles</a>, edited 9 December 2026), or yes (<a href="https://help.clickup.com/hc/en-us/articles/26173894257047-User-role-availability-and-limits">User role availability and limits</a>, edited 28 October 2026).</li>
+    <li><strong>ClickUp, the rest.</strong> Where a token is made: under ClickUp API (<a href="https://help.clickup.com/hc/en-us/articles/6303422883095-Create-your-own-app-with-the-ClickUp-API">Create your own app with the ClickUp API</a>, edited 2 December 2026), or under Apps (<a href="https://developer.clickup.com/docs/authentication">Authentication, for the API</a>, updated 13 March 2026). Whether students get a discount: a button says so (<a href="https://clickup.com/pricing">ClickUp's pricing page</a>, read 29 December 2026), and the help says sometimes, for some educators (<a href="https://help.clickup.com/hc/en-us/articles/7250693443607-Is-there-a-discount-for-non-profit-or-educational-companies">Is there a discount for non-profit or educational companies?</a>, edited 28 October 2026). Whether the Business Plus plan is still sold: the help gives its limit (<a href="https://help.clickup.com/hc/en-us/articles/20686299081879-ClickUp-AI-feature-availability-and-limits">ClickUp AI feature availability and limits</a>, edited 28 December 2026), and the pricing page does not have it (<a href="https://clickup.com/pricing">ClickUp's pricing page</a>, read 29 December 2026).</li>
+  </ul>
+
+  <h3 id="to-try">12. What you need to try one</h3>
+  <div class="table-wrap wide">
+    <table>
+      <caption>Before you make an account</caption>
+      <thead><tr><td></td><th scope="col">GitHub</th><th scope="col">Linear</th><th scope="col">ClickUp</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">To start</th>
+          <td>A free account, and <code>gh</code> 2.97.0 or later to move cards by name. By the pages, the board, the parts and the blockers all work in a repository of your own. Nobody made one for this page.<br><small><a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/creating-projects/creating-a-project">Creating a project</a>, read 29 December 2026; <a href="https://github.com/cli/cli/releases/tag/v2.97.0">Release notes of gh 2.97.0</a>, released 31 July 2026</small></td>
+          <td>One free workspace for the team, and an In Review status that you add. Connect the agent to the address that only reads.<br><small><a href="https://linear.app/docs/issue-property">Issue properties</a> and <a href="https://linear.app/docs/mcp">MCP server</a>, read 29 December 2026</small></td>
+          <td>A free Workspace: <q>Anyone can create a Workspace.</q> Make one of your own, not the one of an employer, because the agent sees what you see.<br><small><a href="https://help.clickup.com/hc/en-us/articles/6310502590487-Create-a-new-Workspace">Create a new Workspace</a>, edited 28 December 2026</small></td></tr>
+        <tr><th scope="row">Your age</th>
+          <td><q>You must be age 13 or older.</q><br><small><a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service">GitHub Terms of Service</a>, in force since 27 April 2026</small></td>
+          <td>The privacy page names 13.<br><small><a href="https://linear.app/privacy">Linear's Privacy Policy</a>, read 29 December 2026</small></td>
+          <td><q>at least 16 years of age or older.</q><br><small><a href="https://clickup.com/terms">ClickUp Terms of Service</a>, in force since 27 June 2025</small></td></tr>
+        <tr><th scope="row">An account for the agent</th>
+          <td>One free account for a machine, beside your own.<br><small><a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service">GitHub Terms of Service</a>, in force since 27 April 2026</small></td>
+          <td>None. An administrator installs the agent, and it takes no paid seat.<br><small><a href="https://linear.app/docs/agents-in-linear">Agent platform</a>, read 29 December 2026</small></td>
+          <td>None: <q>Your account must be registered by a human.</q><br><small><a href="https://clickup.com/terms">ClickUp Terms of Service</a>, in force since 27 June 2025</small></td></tr>
+        <tr><th scope="row">What the others see of you</th>
+          <td>A board can be public or private. Items from a private repository show only to those who can open it.<br><small><a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/managing-your-project/managing-visibility-of-your-projects">Managing visibility of your projects</a> and <a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/managing-your-project/managing-access-to-your-projects">Managing access to your projects</a>, read 29 December 2026</small></td>
+          <td>Anybody on the free plan can invite others. No page that we read says whether members see your email address.<br><small><a href="https://linear.app/docs/invite-members">Invite members</a>, read 29 December 2026</small></td>
+          <td>Every member can open your profile and copy your email address from it.<br><small><a href="https://help.clickup.com/hc/en-us/articles/6308956833175-Intro-to-profiles">Intro to profiles</a>, edited 15 December 2026</small></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Older guides send you to GitHub Classroom to hand out repositories. It is gone: <q>As of August 28, 2026, GitHub Classroom has been closed down in favor of partner solutions.</q> (<a href="https://docs.github.com/en/education/manage-coursework-with-github-classroom">Manage coursework with GitHub Classroom</a>, read 29 December 2026)</p>
+
+  <h2 id="choose">Three questions for choosing</h2>
+  <p>Write the name of one team at the top of a page and answer for that team only. The questions are in order of weight, by our judgement.</p>
+  <ol>
+    <li><strong>Who has to see and move the tickets, and where do they work already?</strong> If everybody works in the repository, take GitHub: nothing has to be joined up. If somebody never opens GitHub, look at Linear and ClickUp. You then keep two places in step, and the ticket's id goes into every pull request.</li>
+    <li><strong>How does each kind of agent get its work, and who stays named beside it?</strong> An attended agent works under your sign-in, and all three let it in. An unattended agent needs a key that works while nobody is there. Linear gives one that you can hold to a team. GitHub gives one too, but keep the agent's queue in labels, because the kind of key that GitHub recommends does not open a board of your own. ClickUp's MCP server gives none, so you would write a program for its API. If the agent must stand beside a person in a field of its own, only Linear has one. Somebody still has to choose the person.</li>
+    <li><strong>What must you be able to show from the record, and what may it cost?</strong> If somebody will ask how long work waited for a person, Linear shows it, GitHub keeps what a program needs to work it out, and ClickUp wants Business, a program that listens from the first day, or somebody who reads each task's activity, where quick changes are missing. Then count how long the free plan lasts.</li>
+  </ol>
+  <div class="table-wrap">
+    <table>
+      <caption>What four people pay in a month, in US dollars. Ours: four times the prices under heading 3</caption>
+      <thead><tr><td></td><th scope="col">GitHub</th><th scope="col">Linear</th><th scope="col">ClickUp</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The free plan</th><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th scope="row">The first paid plan</th><td>16 (Team)</td><td>40 (Basic)</td><td>36 (Core)</td></tr>
+        <tr><th scope="row">The first plan with charts of cycle time and lead time</th><td>We found none</td><td>64 (Business)</td><td>68 (Business)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Linear and ClickUp bill these prices by the year. What the agents themselves cost comes on top.</p>
+  <p>How long a free plan lasts is arithmetic, and it is ours. At 15 new tickets a week, Linear's 250 issues last about 17 weeks if none is archived. They last longer if you close tickets as you go. At four fields on each ticket, ClickUp's 60 values last for 15 tickets, which is why this module uses tags there. To read a ticket with its comments takes two calls or three, so 100 calls are 33 to 50 readings a day for each person, with none left for writing.</p>
+
+  <h3 id="three-teams">Three teams of four people and two kinds of agent</h3>
+  <div class="table-wrap wide">
+    <table>
+      <caption>Where we would start, and what would change our mind. These are judgements, open to argument</caption>
+      <thead><tr><th scope="col">The team</th><th scope="col">Start with</th><th scope="col">Because</th><th scope="col">What would change our mind</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">All four write code. One agent is watched at a desk, and one works at night on small tickets</th>
+          <td>GitHub, with a public repository</td>
+          <td>Everybody is there already. The night agent finds its tickets by label. A second person's approval is part of the tool</td>
+          <td>The code must be private and nobody will pay 16 dollars a month, or somebody wants cycle time every week and nobody will write the program</td></tr>
+        <tr><th scope="row">Two write code. Two answer customers and never open GitHub. The same two agents</th>
+          <td>Linear. ClickUp, if those two already work in it</td>
+          <td>The two need a board without a repository around it. Linear keeps person and agent apart, and gives the night agent a key</td>
+          <td>More than 250 tickets will stand there before the closed ones are archived, and there is no money for Basic, or the documents of those two live in ClickUp and will stay there</td></tr>
+        <tr><th scope="row">Four people whose customer asks each month how long work waited for a person</th>
+          <td>Linear</td>
+          <td>It keeps the time in each status and can filter for reviews that waited too long</td>
+          <td>The tickets have to stay on GitHub. Then a small program that reads each issue's timeline events through the API gives the <a href="glossary.html#review-wait">review wait</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The agent skills of this course read a short file that tells them how to use your tracker. The plugin has that file ready for GitHub, GitLab and plain local files, and not for Linear or ClickUp. There you write it yourself. (Read in version 1.3.1 on 29 December 2026. The plugin updates itself, so look again.)</p>
+
+  <h2 id="discuss">Two questions to discuss</h2>
+  <p>Neither has one right answer. Come with a side, and with a fact and its date.</p>
+  <ol>
+    <li>This module put your board on GitHub, because your code is there. Make the strongest case that you can for Linear, or for ClickUp, for the same team, with two dated facts from this page. Then say what you would have to see before you moved.</li>
+    <li>Take a ticket that an agent built and that went wrong. A month later, somebody asks who answers for it. What would the record in each tracker show? Is Linear's second field a reason to leave GitHub, or does one line in the text do the same work, if people keep it true? And does it matter that each company that keeps the record also sells an agent that does the work?</li>
+  </ol>
+
+  <h2 id="look-again">When to look again</h2>
+  <p>Look again on the day you choose, at the source of each fact that your choice rests on. Of the 71 sources here that carry a date of their own, 34 were written or changed in December 2026.</p>
+
+  <p class="meta">Read on 29 December 2026. Prices are in US dollars. Saltmere Ferries and its people are invented.</p>
+
+  <nav class="pager" aria-label="Related pages">
+    <a href="cheat-sheet.html"><span>Reference</span>Cheat sheet</a>
+    <a class="next" href="integration.html"><span>Reference</span>One ticket, four tools</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Agentic project management: a two-week module for graduate students who build with coding agents. The companies and people in its examples are invented.</p>
+    <p>Sources are linked where they are used, and the annotated list is on the <a href="../resources.html">Resources</a> page.</p>
+  </div>
+</footer>
+</body>
+</html>

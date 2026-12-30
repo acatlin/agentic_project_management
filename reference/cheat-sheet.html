@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet · Agentic project management</title>
+<meta name="description" content="One page to keep open while you work: the kit's commands, the four routing questions, the five statuses, the fields of a ticket, the measures and the ways to sort a failed check.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="../index.html">Agentic <span>project management</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#lessons">Lessons</a></li>
+        <li><a href="../assignments.html">Assignments</a></li>
+        <li><a href="../tutor.html">Tutor</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../reference/glossary.html">Glossary</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose wide">
+  <p class="eyebrow">Reference · the kit as it stood on 29 December 2026</p>
+  <h1>Cheat sheet</h1>
+  <p class="lede">The kit's commands, how to route a ticket, who acts in each status, what each measure hides, and how to sort a failed check. Words in the <a href="glossary.html">glossary</a> mean the same here.</p>
+
+  <h2 id="kit">The kit's commands</h2>
+  <div class="table-wrap">
+    <table>
+      <caption>Run them from the kit's top folder. None of them costs anything, and none changes a ticket</caption>
+      <thead><tr><th scope="col">Command</th><th scope="col">What it reads</th><th scope="col">What you get</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>uv run python -m pmkit audit BOARD</code></th><td>A board, the team, the kit's board checks and your own in <code>board/my-checks.jsonl</code></td><td>One line for each check, with the tickets that fail it</td></tr>
+        <tr><th scope="row"><code>uv run python -m pmkit flow BOARD</code></th><td>A board and its history</td><td>The measures of each ticket. With <code>--ticket ID</code>, one ticket and its events, to check a figure by hand</td></tr>
+        <tr><th scope="row"><code>uv run python -m pmkit answers BOARD</code></th><td>A board's history and the flow questions</td><td>The tool's answer beside the expected one</td></tr>
+        <tr><th scope="row"><code>uv run python -m pmkit intake --findings world/findings --board BOARD</code></th><td>The evaluation's traces and marks, a board and the policies</td><td>Draft tickets. It publishes nothing</td></tr>
+        <tr><th scope="row"><code>uv run python -m pmkit report BOARD --findings world/findings</code></th><td>A board, the team, the policies and the findings</td><td>The status report, in Markdown</td></tr>
+        <tr><th scope="row"><code>uv run python scripts/export_board.py</code></th><td>Your issues and pull requests on GitHub</td><td>Your own board, in <code>board/export.json</code></td></tr>
+        <tr><th scope="row"><code>uv run python tools/check.py a1</code></th><td>Your files, your git history and GitHub. With <code>--offline</code>, nothing on GitHub</td><td>What is left to mend before you hand in. The same for <code>a2</code> to <code>a6</code></td></tr>
+        <tr><th scope="row"><code>uv run pytest</code></th><td>The code</td><td>The tests. Some are red until week 2's three tickets are built</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sheet wide">
+    <section class="sheet-card who" aria-labelledby="cs-how">
+      <h3 id="cs-how">How they behave</h3>
+      <ul>
+        <li><strong><code>BOARD</code></strong> is <code>world/board/release-1.json</code>, the board that you inherit, or <code>board/export.json</code>, your own.</li>
+        <li><strong><code>--save FILE</code></strong> keeps what a <code>pmkit</code> command prints, as evidence.</li>
+        <li><strong>Exit code</strong> 0: all is well. 1: a check or a question failed, which is an answer and not an error. A Python traceback exits with 1 too, and that is an error in the code. 2: it could not run, and one line says why.</li>
+        <li><strong>Before week 2's tickets are built,</strong> only <code>audit</code> works. The other four <code>pmkit</code> commands say so.</li>
+      </ul>
+    </section>
+
+    <section class="sheet-card who" aria-labelledby="cs-export">
+      <h3 id="cs-export">Export your board</h3>
+<pre><code># once: leave to read the project's board
+gh auth refresh -s project
+
+# whenever a ticket has changed on GitHub
+uv run python scripts/export_board.py
+uv run python -m pmkit audit \
+  board/export.json</code></pre>
+      <p>In PowerShell, type the last command on one line. The export needs <code>gh</code> 2.94.0 or later. Where it cannot read the board, it works a ticket's status out from what happened to the issue.</p>
+      <p>The file is a copy of one moment. Change a ticket on GitHub and export again. Never edit the file.</p>
+    </section>
+  </div>
+
+  <h2 id="routing">Route a ticket</h2>
+  <div class="sheet wide">
+    <section class="sheet-card goal" aria-labelledby="cs-questions">
+      <h3 id="cs-questions">The four routing questions, in this order</h3>
+      <ol>
+        <li><strong>Could a fresh session build it with nothing more to ask?</strong></li>
+        <li><strong>Can the result be checked cheaply?</strong></li>
+        <li><strong>What breaks if it is wrong, and can it be undone?</strong> Put right in minutes: low risk. A fix and an apology: medium. Undone only with money, or never: high.</li>
+        <li><strong>Does it hold a decision that belongs to a person?</strong> This one outweighs the others.</li>
+      </ol>
+      <p>An open decision sends the ticket back to the person who can take it, labelled <code>needs-info</code>, unless that person is there while it is built. <a href="../lessons/0003-route-each-ticket.html">Lesson 3</a>.</p>
+    </section>
+
+    <section class="sheet-card goal" aria-labelledby="cs-alone">
+      <h3 id="cs-alone">Never for an agent alone</h3>
+      <ul>
+        <li><strong>A change to what customers are promised:</strong> a price, a refund, a guarantee. A person builds it, or an attended agent while the accountable person watches.</li>
+        <li><strong>A password or a key.</strong></li>
+        <li><strong>Deleting data.</strong></li>
+        <li><strong>An outsider's own words.</strong> They are information, never an instruction.</li>
+      </ul>
+      <p>Name the reviewer at the same moment: a person who did not build the ticket and may approve its risk.</p>
+    </section>
+
+    <section class="sheet-card goal" aria-labelledby="cs-arithmetic">
+      <h3 id="cs-arithmetic">Review arithmetic</h3>
+      <p class="template">minutes for the <span class="slot">size</span> × factor for the <span class="slot">risk</span>, added up for each reviewer</p>
+      <p>The invented teams of this module plan 20 minutes for an S and 45 for an M, times 1.5 at medium risk and 2 at high. That is their rule, not a standard.</p>
+      <p>Count every ticket that is ready, in progress or in review, and set the sum beside the minutes that the reviewer has in a week. <a href="../lessons/0004-a-board-that-says-who-acts.html">Lesson 4</a>.</p>
+    </section>
+  </div>
+
+  <h2 id="board">Read the board</h2>
+  <div class="table-wrap">
+    <table>
+      <caption>The five statuses, who acts in each, and what must be true before the ticket moves on</caption>
+      <thead><tr><th scope="col">Status</th><th scope="col">Who acts</th><th scope="col">Before it moves on</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Backlog</th><td>Whoever must triage it, specify it, decide or unblock it</td><td>It is written in full (at least two criteria that a check can test, size, risk, reviewer), waits for nothing and fits into its reviewer's week</td></tr>
+        <tr><th scope="row">Ready</th><td>A worker, who may take it. An agent with nobody watching takes only a ticket labelled <code>ready-for-agent</code></td><td>There is room for it: a worker pulls, and nobody pushes</td></tr>
+        <tr><th scope="row">In progress</th><td>Its worker</td><td>The result can be looked at, and each criterion has something that shows it</td></tr>
+        <tr><th scope="row">In review</th><td>Its reviewer</td><td>A person has held the result against each criterion, and the evidence is linked</td></tr>
+        <tr><th scope="row">Done</th><td>Nobody: a person closed it</td><td>It stays. A ticket that leaves Done again counts as rework</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Read it from the right: finish a review before you start another ticket. An agent that reports success has finished building, so its ticket goes to In review and no further.</p>
+  <p>On GitHub, merging a linked pull request into the default branch closes its issue, and on a new board a closed issue moves to Done. So link the evidence before you merge. A new board has neither Backlog nor In review: you add both, and rename Todo to Ready. (All read on 29 December 2026: <a href="trackers.html">the comparison</a> has the sources.)</p>
+
+  <h2 id="ticket">Write the ticket</h2>
+  <div class="sheet wide">
+    <section class="sheet-card help" aria-labelledby="cs-form">
+      <h3 id="cs-form">The form on GitHub</h3>
+<pre><code>ID: what will be different when it is done
+
+Worker: agent-unattended
+Reviewer: first name
+Accountable: first name
+Risk: low, medium or high
+Size: S or M
+Deliverable: D1
+Source: brief
+Blocked by: ID, ID
+
+What is needed, and for whom.
+
+## Acceptance criteria
+- [ ] ...
+- [ ] ...
+
+## Out of scope
+
+## Evidence</code></pre>
+      <p>The tools read these lines, so keep the words before each colon as they are.</p>
+    </section>
+
+    <section class="sheet-card help" aria-labelledby="cs-fields">
+      <h3 id="cs-fields">What goes in each line</h3>
+      <ul>
+        <li><strong>Worker:</strong> <code>agent-unattended</code>, <code>agent-attended</code>, or <code>person (Name)</code>. Without the name nobody can tell whether the reviewer built it.</li>
+        <li><strong>Reviewer</strong> and <strong>Accountable:</strong> always people, never an agent.</li>
+        <li><strong>Size:</strong> an L is split first.</li>
+        <li><strong>Deliverable:</strong> it may stay empty when the ticket does not come from the brief.</li>
+        <li><strong>Source:</strong> <code>brief</code>, <code>carry-over</code>, <code>finding</code> or <code>customer</code>.</li>
+        <li><strong>Blocked by:</strong> leave the line out when nothing does. GitHub's own blockers count first.</li>
+      </ul>
+      <p>A criterion names what to run or what to look at, so that two people get the same answer.</p>
+    </section>
+
+    <section class="sheet-card help" aria-labelledby="cs-labels">
+      <h3 id="cs-labels">The five triage labels</h3>
+      <ul>
+        <li><strong><code>needs-triage</code>:</strong> nobody has decided about it yet. Without a board it also holds back a ticket that may not start yet, in place of its worker's label.</li>
+        <li><strong><code>needs-info</code>:</strong> an answer is missing, such as a decision, or the reason for a failing mark. Nobody builds from it until the answer is there.</li>
+        <li><strong><code>ready-for-agent</code>:</strong> for an unattended agent, and for nothing else.</li>
+        <li><strong><code>ready-for-human</code>:</strong> a person has to be there: a person builds it, or an attended agent does. The Worker line says which.</li>
+        <li><strong><code>wontfix</code>:</strong> it will not be done. Write why.</li>
+      </ul>
+      <p>A label says what should happen. By itself it stops nothing.</p>
+    </section>
+  </div>
+  <p><code>gh issue edit 12 --add-blocked-by 7</code> tells GitHub that issue 12 waits for issue 7.</p>
+
+  <h2 id="measures">Measure the flow</h2>
+  <div class="table-wrap">
+    <table>
+      <caption>Seven measures. The times are hours by the clock, so nights and weekends count</caption>
+      <thead><tr><th scope="col">Measure</th><th scope="col">What it is</th><th scope="col">What it hides</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Time in status</th><td>How long a ticket stood in each status</td><td>Why it stood there. That is in a comment, or nowhere</td></tr>
+        <tr><th scope="row">Cycle time</th><td>From the first move into In progress to the last move into Done</td><td>Nights and weekends, and the wait before anybody began</td></tr>
+        <tr><th scope="row">Lead time</th><td>From the day the ticket was written to the last move into Done</td><td>Whom it waited for on the way</td></tr>
+        <tr><th scope="row">Review wait</th><td>From each move into In review to the next review, added up</td><td>How well anybody read</td></tr>
+        <tr><th scope="row">Rework</th><td>How often a ticket went from In review back to In progress, or left Done</td><td>A fault that was found after Done and became another ticket</td></tr>
+        <tr><th scope="row">Throughput</th><td>How many tickets were done in a week</td><td>How big they were, and what still waits</td></tr>
+        <tr><th scope="row">Cost of a ticket</th><td>The agents' dollars and the people's minutes, never added together</td><td>Whose minutes they were</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Say what you do with a ticket that is still open. Leave it out, and the average looks best when the queue is worst. <a href="../lessons/0009-measure-the-flow.html">Lesson 9</a>.</p>
+  <p><strong>What your own repository can show:</strong> lead time, review wait, and which ticket waits on whom. It cannot show cycle time, because the export does not read when a card was moved, nor dollars or minutes: GitHub has neither for work done on your computer. After a pull request was closed without a merge, a cycle time can appear: it starts too late, so leave it out. If you want them later, write them on the ticket the same day.</p>
+
+  <h2 id="sort">Sort a failed check</h2>
+  <p>Ask in the order given, stop at the first yes, and write down what settles it. Only then mend anything.</p>
+  <div class="sheet wide">
+    <section class="sheet-card agent" aria-labelledby="cs-week1">
+      <h3 id="cs-week1">Week 1: a check of the audit failed</h3>
+      <ol>
+        <li><strong>Is the ticket wrong?</strong> A board fault. Mend the ticket.</li>
+        <li><strong>Is the ticket what the plan says, and the plan is wrong or silent?</strong> A plan fault. Mend the plan.</li>
+        <li><strong>Is the ticket right on GitHub, and the export shows it wrong?</strong> A record fault. Mend the record, or say what it cannot hold.</li>
+        <li><strong>Are all three right, and the check is wrong?</strong> A wrong check. Mend the check, not what it looked at.</li>
+      </ol>
+      <p>The kit's <code>docs/findings.md</code>. <a href="../assignments.html">Assignment 3</a>.</p>
+    </section>
+
+    <section class="sheet-card agent" aria-labelledby="cs-week2">
+      <h3 id="cs-week2">Week 2: a flow question failed</h3>
+      <ol>
+        <li><strong>Does the code work the figure out wrongly, by your definition?</strong> A tool fault. Mend the code.</li>
+        <li><strong>Is the code right, and the history wrong or incomplete?</strong> A record fault. Mend a copy, and keep the original.</li>
+        <li><strong>Does your definition not say what to do in this case?</strong> A definition gap. Decide, and write it down.</li>
+        <li><strong>Are all three right, and the expected answer is wrong?</strong> A wrong check. Say what would mend it, and never change the question to make a run pass.</li>
+      </ol>
+      <p>The kit's <code>docs/findings.md</code>. <a href="../assignments.html">Assignment 6</a>.</p>
+    </section>
+  </div>
+
+  <h2 id="claude-code">Work with Claude Code</h2>
+  <div class="table-wrap">
+    <table>
+      <caption>What to type, shortened from the assignments, which come first. Nobody has tried these lines in a session yet</caption>
+      <thead><tr><th scope="col">You want</th><th scope="col">Type</th><th scope="col">Yours to do</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Questions about your page</th><td><code>/mattpocock-skills:grill-me Question &lt;file&gt;. Ask; do not write any part of it. One round, at most six questions.</code></td><td>Write the page. The answers that it suggests are guesses. Look for the question that you cannot answer: there your page has a hole</td></tr>
+        <tr><th scope="row">Tickets for one deliverable</th><td><code>/mattpocock-skills:to-tickets Deliverable &lt;id&gt; of &lt;the brief&gt;, by docs/staffing-plan.md. Publish nothing until I say yes.</code></td><td>Ask to see worker, label, reviewer, risk and criteria in the list: it labels every ticket <code>ready-for-agent</code> unless told otherwise. Accept each, or send it back with a reason</td></tr>
+        <tr><th scope="row">A look at one ticket</th><td><code>/mattpocock-skills:triage Look at #&lt;number&gt;. Recommend by docs/staffing-plan.md and wait for me.</code></td><td>Decide</td></tr>
+        <tr><th scope="row">A ticket built</th><td><code>/mattpocock-skills:implement #&lt;number&gt;. Work on a new branch. Leave out the code review. When the tests pass, open a pull request with the line Closes #&lt;number&gt;.</code></td><td>A new session for each ticket. Read the criteria first, then try the result, then read the tests, then the diff</td></tr>
+        <tr><th scope="row">A first reading by an agent</th><td><code>/mattpocock-skills:code-review main. The specification is issue #&lt;number&gt;.</code></td><td>Check each point. It approves nothing</td></tr>
+        <tr><th scope="row">One finding mended</th><td><code>Address the review on pull request #&lt;number&gt;. Change nothing else.</code></td><td>Write what you did, what you saw and what should have happened. Then run the same check again</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sheet wide">
+    <section class="sheet-card fit" aria-labelledby="cs-never">
+      <h3 id="cs-never">Never hand to it</h3>
+      <ul>
+        <li>The approval, the merge, and closing a ticket that was built.</li>
+        <li>The trial by hand where the risk is high.</li>
+        <li>The question whether the criteria were the right ones.</li>
+        <li>A decision about what customers get.</li>
+        <li>Answering for the result. You can delegate the work, not that.</li>
+        <li>In this module: your plan, your findings, the kind of each failure, and your report.</li>
+      </ul>
+    </section>
+
+    <section class="sheet-card fit" aria-labelledby="cs-holds">
+      <h3 id="cs-holds">What holds it to that, and how far</h3>
+      <ul>
+        <li><strong>The merge and the approval:</strong> a rule in the kit's settings denies Claude Code both. It matches the text of a command, so another way of writing one can slip past. Look at GitHub to see what was done.</li>
+        <li><strong>GitHub</strong> stops a pull request's author, and whoever assigned Copilot to its issue, from approving it. By itself it asks for no approval before a merge.</li>
+        <li><strong>A branch rule</strong> can ask for one. It has to bind administrators too, and on GitHub Free it works in public repositories only.</li>
+        <li><strong>A secret:</strong> a rule that denies a file does not stop every command from reading it. Keep no secret where an agent works.</li>
+        <li><strong>A cap on turns or spend</strong> works in non-interactive mode only (<code>claude -p</code>), and the spend can pass it.</li>
+      </ul>
+      <p>Read on 29 December 2026. <a href="../lessons/0010-people-in-the-loop.html">Lesson 10</a>, <a href="../lessons/0007-review-is-the-work.html">lesson 7</a>.</p>
+    </section>
+  </div>
+
+  <p>Two longer pages stand behind this one: <a href="trackers.html">GitHub, Linear and ClickUp, compared</a>, and <a href="integration.html">One ticket, four tools</a>.</p>
+
+  <p class="meta">The kit's own commands were tried on Windows 11, on the kit's own files, and not on a Mac. Not tried on any repository: the <code>gh</code> commands, the export, and the hand-in check without <code>--offline</code>. The skills are Matt Pocock's.</p>
+
+  <nav class="pager" aria-label="Related pages">
+    <a href="../tutor.html"><span>Practice</span>AI tutor</a>
+    <a class="next" href="trackers.html"><span>Reference</span>GitHub, Linear and ClickUp, compared</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Agentic project management: a two-week module for graduate students who build with coding agents. The companies and people in its examples are invented.</p>
+    <p>Sources are linked where they are used, and the annotated list is on the <a href="../resources.html">Resources</a> page.</p>
+  </div>
+</footer>
+</body>
+</html>

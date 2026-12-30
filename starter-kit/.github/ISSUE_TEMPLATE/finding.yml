@@ -1,0 +1,80 @@
+name: Finding
+description: Something that the audit or the answers run turned up, sent back to be mended.
+title: "QE-"
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write this for somebody who has not seen the run: a teammate, or a coding agent in a fresh session. They should be able to see the failure, mend its cause, and show that the same check gives another result.
+
+        A finding is a ticket like any other. In the title, put the next free number after QE-, then a colon and what will be different when it is mended. When the ticket is complete, change its label: `ready-for-agent` for an unattended agent, and `ready-for-human` for a person, alone or with an attended agent. If you work without a project board, leave `needs-triage` on a ticket that has to wait for another one, or that does not fit into its reviewer's week, until it may start.
+  - type: textarea
+    id: lines
+    attributes:
+      label: Ticket
+      description: One answer after each colon. Worker is agent-unattended, agent-attended, or person with the name, such as person (Rahel). Risk is low, medium or high. Size is S or M. Deliverable is one of D1 to D6, or empty.
+      value: |
+        Worker:
+        Reviewer:
+        Accountable:
+        Risk:
+        Size:
+        Deliverable:
+        Source: finding
+        Blocked by:
+    validations:
+      required: true
+  - type: input
+    id: check
+    attributes:
+      label: What failed
+      description: The id of the check or the question, and its claim.
+      placeholder: "x01: ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Which kind of failure
+      description: docs/findings.md has the questions that sort a failure. Board fault and plan fault are for the audit, tool fault and definition gap for the answers run. The other two are for both.
+      options:
+        - "Board fault: the ticket is wrong"
+        - "Plan fault: the ticket is what the plan says, and the plan is wrong or silent about the case"
+        - "Record fault: the record does not show what is true"
+        - "Tool fault: the code works the figure out wrongly"
+        - "Definition gap: the definition does not say what to do in this case"
+        - "Wrong check: everything else is right, and the check or its expected answer is not"
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: What shows it
+      description: The line that the run printed, the name of the file in runs/, and the words of the ticket, the plan or the events that settle it.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: What will show that it is mended, and that nothing else broke. Name the command to run.
+      value: |
+        - [ ] ...
+        - [ ] No check that passed before fails now, or the pull request names it and says why.
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: What the change must leave alone, such as the kit's own checks, questions and tests.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Leave this empty now. The links are added when the work is reviewed.
+    validations:
+      required: false

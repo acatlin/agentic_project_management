@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The life of a ticket · Agentic project management</title>
+<meta name="description" content="Lesson 6 of 10. Trace one ticket from specification to evidence and name the gate and the record at each step.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="../index.html">Agentic <span>project management</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#lessons" aria-current="true">Lessons</a></li>
+        <li><a href="../assignments.html">Assignments</a></li>
+        <li><a href="../tutor.html">Tutor</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../reference/glossary.html">Glossary</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+  <ol class="lesson-steps" aria-hidden="true">
+    <li aria-current="step"></li><li></li><li></li><li></li><li></li>
+  </ol>
+  <p class="eyebrow">Lesson 6 of 10 · week 2 · about 10 minutes</p>
+  <h1>The life of a ticket</h1>
+  <p class="lede">The board says Done, and nobody can say who approved the change or what shows that it works. This lesson follows one <a href="../reference/glossary.html#ticket">ticket</a> from its specification to the evidence that closes it, and names who may let it pass at each step.</p>
+
+  <div class="callout win">
+    <p class="callout-title">By the end you can</p>
+    <p>Trace one ticket from specification to evidence and name the gate and the record at each step.</p>
+  </div>
+
+  <h2 id="one-tuesday">One ticket, one Tuesday</h2>
+  <p>Saltmere Ferries is an invented company whose chatbot answers passengers. Its ticket SF-02 asks for one change: when a question leaves out the day of travel, the chatbot asks for it. An agent starts on Tuesday 1 December at 09:00, and the board records the day:</p>
+<pre><code>[2 earlier events of that day are cut]
+09:28  comment   agent-unattended  Branch sf-02-day-of-travel, pull
+                                   request 13. Each of the three
+                                   criteria has a test.
+09:30  status    agent-unattended  In progress to In review
+09:37  work      agent-review      5 minutes, 0.12 dollars
+15:30  review    bashir            approved, 50 minutes
+15:34  comment   bashir            Merged pull request 13.
+15:58  work      yolanda           15 minutes
+16:00  evidence  yolanda           https://saltmere.example/runs/sf-02
+16:15  status    greta             In review to Done</code></pre>
+  <p>One agent built the change and another commented on it. Bashir, the engineer, approved and merged it; Yolanda, from customer service, linked the evidence; Greta, who leads operations, closed the ticket.</p>
+  <p>The steps from the specification to the <a href="../reference/glossary.html#evidence">evidence</a> that closes a ticket are the <strong><a href="../reference/glossary.html#life-of-a-ticket">life of a ticket</a></strong>. A step that only a named kind of worker may pass, on stated evidence, is a <strong><a href="../reference/glossary.html#gate">gate</a></strong>.</p>
+
+  <h2 id="gates">A gate and a record at each step</h2>
+  <div class="table-wrap">
+    <table>
+      <caption>SF-02 at Saltmere, step by step</caption>
+      <thead><tr><th scope="col">Step</th><th scope="col">The gate: what must be true</th><th scope="col">Who may pass it</th><th scope="col">Where the record is</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Specification, to Ready</th><td>At least two criteria that a check can test; size, risk and reviewer named; nothing blocks it</td><td>Greta</td><td>The ticket</td></tr>
+        <tr><th scope="row">Branch</th><td>The label says <code>ready-for-agent</code></td><td>The agent</td><td>The branch</td></tr>
+        <tr><th scope="row">Pull request, to In review</th><td>Each criterion has a test</td><td>The agent</td><td>The pull request</td></tr>
+        <tr><th scope="row">Review</th><td>The result meets the criteria</td><td>Bashir, who may approve this risk</td><td>The pull request</td></tr>
+        <tr><th scope="row">Merge</th><td>The approval is there</td><td>Bashir</td><td>The repository</td></tr>
+        <tr><th scope="row">Evaluation</th><td>Ten test questions still pass</td><td>Yolanda</td><td>The saved run</td></tr>
+        <tr><th scope="row">Evidence, to Done</th><td>Every criterion has its evidence linked</td><td>Greta</td><td>The ticket</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The review agent has no row: it approves nothing, so it holds no gate.</p>
+  <p>A program can hold a gate. On GitHub, a protected branch's required checks <q><a href="https://docs.github.com/en/pull-requests/reference/status-checks">must pass before the pull request can be merged</a></q>. By default that binds no administrator, and on GitHub Free it needs a public repository. Such a gate says that the tests passed, not that they were the right ones.</p>
+
+  <h2 id="one-place">One place that counts</h2>
+  <p>From 15:34 to 16:15 GitHub said that the pull request was merged, and the board said that SF-02 was in review. Both were right, but when Greta asks whether the ticket is done, only one may answer. For Saltmere that is the board, its <strong><a href="../reference/glossary.html#system-of-record">system of record</a></strong>: the one place whose status counts when two places disagree.</p>
+  <p>Every other place links to it. The ticket's id is in the branch's name, <code>sf-02-day-of-travel</code>, and belongs in the pull request's text too. GitHub's advice for boards: <q><a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects">To prevent information from getting out of sync, maintain a single source of truth.</a></q></p>
+
+  <h2 id="who-moves">Who moves the ticket?</h2>
+  <p>There are three choices, and each fails in its own way.</p>
+  <ul>
+    <li><strong>A person</strong> has to see that a move is due. On 11 December, SF-09 had stood In progress for eight days without an event. Its one criterion cannot fail, so nobody can say when it is done.</li>
+    <li><strong>A rule of the tracker</strong> never forgets, and knows only its trigger. On GitHub, merging a linked pull request into the default branch <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue">closes its issue</a>, and a new board <a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations">sets a closed issue to Done</a>. SF-02 would have been Done at 15:34, 26 minutes before its evidence.</li>
+    <li><strong>An agent</strong> is there when the work ends, but it reports on itself, and it may forget. In Claude Code's agent teams, an experimental feature that is off by default, agents <q><a href="https://code.claude.com/docs/en/agent-teams">sometimes fail to mark tasks as completed, which blocks dependent tasks</a></q>.</li>
+  </ul>
+  <p>At Saltmere an agent may move its ticket as far as In review: that move asks for a check and claims nothing. Only a person moves a ticket to Ready or to Done. If your tracker closes a ticket at the merge, evaluate and link the evidence before it. The course's <code>implement</code> skill ends at the commit and never touches the ticket: moving it is your job.</p>
+
+  <h2 id="more-tools">The same life in one tool, or in three</h2>
+  <figure>
+    <svg class="diagram" viewBox="0 0 620 336" role="img" aria-label="Two pictures of one ticket's life. In the first, GitHub alone holds five steps in a row: the issue with its specification, the branch named after it, the pull request with its review and its evaluation, the same issue with its evidence, and last the merge, which closes the issue. In the second, ClickUp holds the ticket and its status and is the system of record. An arrow with the ticket's id leads to GitHub, which holds the branch, the pull request, the review and the merge. An arrow leads on to Phoenix, which holds the traces of the evaluation. A last arrow brings the link of the evidence back to the ticket in ClickUp.">
+      <defs>
+        <marker id="l6-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker>
+        <marker id="l6-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="arrowhead-accent" d="M0 0L10 5L0 10z"/></marker>
+      </defs>
+      <text class="t-title" x="10" y="18">GitHub alone</text>
+      <rect class="box-plain" x="10" y="30" width="600" height="86" rx="6"/>
+      <rect class="box-accent" x="22" y="46" width="88" height="54" rx="6"/>
+      <text class="t-strong" x="66" y="69" text-anchor="middle">Issue</text>
+      <text class="t-small" x="66" y="87" text-anchor="middle">specification</text>
+      <path class="line" d="M110 73H129" marker-end="url(#l6-arrow)"/>
+      <rect class="box" x="130" y="46" width="92" height="54" rx="6"/>
+      <text class="t-strong" x="176" y="69" text-anchor="middle">Branch</text>
+      <text class="t-small" x="176" y="87" text-anchor="middle">named after it</text>
+      <path class="line" d="M222 73H241" marker-end="url(#l6-arrow)"/>
+      <rect class="box" x="242" y="46" width="116" height="54" rx="6"/>
+      <text class="t-strong" x="300" y="69" text-anchor="middle">Pull request</text>
+      <text class="t-small" x="300" y="87" text-anchor="middle">review, evaluation</text>
+      <path class="line" d="M358 73H377" marker-end="url(#l6-arrow)"/>
+      <rect class="box-accent" x="378" y="46" width="92" height="54" rx="6"/>
+      <text class="t-strong" x="424" y="69" text-anchor="middle">Same issue</text>
+      <text class="t-small" x="424" y="87" text-anchor="middle">evidence</text>
+      <path class="line" d="M470 73H489" marker-end="url(#l6-arrow)"/>
+      <rect class="box" x="490" y="46" width="108" height="54" rx="6"/>
+      <text class="t-strong" x="544" y="69" text-anchor="middle">Merge</text>
+      <text class="t-small" x="544" y="87" text-anchor="middle">closes the issue</text>
+
+      <text class="t-title" x="10" y="156">With ClickUp and Phoenix beside it</text>
+      <rect class="box-accent" x="10" y="172" width="164" height="96" rx="6"/>
+      <text class="t-strong" x="92" y="196" text-anchor="middle">ClickUp</text>
+      <text class="t-small" x="92" y="218" text-anchor="middle">the ticket, its status</text>
+      <text class="t-accent" x="92" y="246" text-anchor="middle">system of record</text>
+      <path class="line-accent" d="M174 220H227" marker-end="url(#l6-arrow-accent)"/>
+      <text class="t-small" x="200" y="211" text-anchor="middle">its id</text>
+      <rect class="box" x="228" y="172" width="164" height="96" rx="6"/>
+      <text class="t-strong" x="310" y="196" text-anchor="middle">GitHub</text>
+      <text class="t-small" x="310" y="218" text-anchor="middle">branch, pull request,</text>
+      <text class="t-small" x="310" y="236" text-anchor="middle">review, merge</text>
+      <path class="line-accent" d="M392 220H445" marker-end="url(#l6-arrow-accent)"/>
+      <text class="t-small" x="418" y="211" text-anchor="middle">a run</text>
+      <rect class="box" x="446" y="172" width="164" height="96" rx="6"/>
+      <text class="t-strong" x="528" y="196" text-anchor="middle">Phoenix</text>
+      <text class="t-small" x="528" y="218" text-anchor="middle">the traces</text>
+      <text class="t-small" x="528" y="236" text-anchor="middle">of the evaluation</text>
+      <path class="line-accent" d="M528 268V302H92V269" marker-end="url(#l6-arrow-accent)"/>
+      <text class="t-small" x="310" y="322" text-anchor="middle">the link of the evidence comes back to the ticket</text>
+    </svg>
+    <figcaption>The gates are the same, their order is not.</figcaption>
+  </figure>
+  <p>How the tools are joined is on the page <a href="../reference/integration.html">One ticket, four tools</a>.</p>
+  <p>GitHub records when an issue was opened and closed, and when its pull request was reviewed and merged. When the work began is there only if somebody moved the card that day, and your kit's tools do not read that move. What the agent's run cost is not there. If you want those figures later, write them on the ticket the same day.</p>
+  <p>The honest version: for a change that you can undo in a minute, seven steps are too many, and one pull request can hold it all.</p>
+
+  <div class="callout ds">
+    <p class="callout-title">In your language</p>
+    <p>A ticket's life is a data pipeline with a check between its stages: each stage logs what it did, and a batch that fails goes no further. It breaks down where a gate needs judgement: a schema check gives the same answer every time, and an approval is only as good as the look before it.</p>
+  </div>
+
+  <div class="reveal" id="l6-exercise" data-min-chars="100">
+    <p class="reveal-title">Your turn: place one gate</p>
+    <p>SF-10 will tell wheelchair users how boarding works at Varra, where the ramp is steep at low tide. Yolanda has written the words, and Bashir will review the pull request. One criterion says: <q>Somebody from the crew at Varra has read the words and agreed to them.</q> Where in the ticket's life does this gate stand, who may pass it, and where does its record go?</p>
+    <label for="l6-answer">Where it stands, who passes it, and its record</label>
+    <textarea id="l6-answer" rows="8"></textarea>
+    <p class="reveal-hint">The button unlocks once you have written a few lines. Writing it first is what makes the worked answer stick.</p>
+    <button type="button" class="button" data-reveal hidden>Compare with a worked answer</button>
+    <div class="reveal-answer">
+      <p>Before the merge, and best before Bashir's review. Once merged, the words reach passengers, and somebody can be hurt. Only a member of the crew may pass this gate: Yolanda wrote the words, and Bashir cannot judge the ramp. The record is a short message from that person, named and dated, linked on the ticket beside the criterion. It depends on how changes go out: if Saltmere merges on one day and releases on another, the gate can stand before the release.</p>
+    </div>
+  </div>
+
+  <div class="callout source">
+    <p class="callout-title">Read this next · 5 minutes</p>
+    <p>GitHub's own page on <a href="https://docs.github.com/en/get-started/using-github/github-flow">GitHub flow</a>, all of it. It is the maker's guide to the usual way of working in its product: clear, short, and not evidence that the way works for you. Its last step is <q>delete your branch</q>, right after the merge. Write down which gates of your own come later.</p>
+  </div>
+
+  <div class="callout ask">
+    <p class="callout-title">Ask the tutor</p>
+    <p>Describe your last change to a program to the <a href="../tutor.html">AI tutor</a>, and let it ask at each step who let it pass and where that is written. The terms on this page are in the <a href="../reference/glossary.html">glossary</a>.</p>
+  </div>
+
+  <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+    <h2 class="quiz-title" id="quiz-title">Check yourself</h2>
+    <p class="quiz-intro">Six questions; the last two come back from earlier lessons. You see why as soon as you answer.</p>
+    <script type="application/json">
+{
+  "id": "lesson-6",
+  "questions": [
+    {
+      "id": "l6-q1",
+      "prompt": "A rule of your tracker marks a ticket Done when its pull request is merged. The test questions are run an hour later. What do you change?",
+      "options": [
+        "Let the agent confirm Done",
+        "Run the questions once weekly",
+        "Merge only late on Fridays",
+        "Let a person set Done"
+      ],
+      "answer": 3,
+      "why": "The rule knows one thing: that the merge happened. Done also needs the evidence linked, and a person who has looked at it. An agent that confirms Done would be closing its own work."
+    },
+    {
+      "id": "l6-q2",
+      "prompt": "The tracker is your system of record, and it says In review. The agent's last message says that the ticket is finished. Somebody asks you for its status. What do you answer?",
+      "options": [
+        "In review, as the tracker says",
+        "Finished, as the agent itself says",
+        "Nearly done, as both might say",
+        "Unknown, until the two places agree"
+      ],
+      "answer": 0,
+      "why": "The system of record is the one place whose status counts when two places disagree. The agent's message is a reason to go and look at the evidence. If the evidence holds, a person moves the ticket, and then the answer changes."
+    },
+    {
+      "id": "l6-q3",
+      "prompt": "An agent works at night while nobody is there. Which move may it make on its own ticket without passing a gate that belongs to a person?",
+      "options": [
+        "From Backlog to the status Ready",
+        "From In progress to In review",
+        "From In review straight to Done",
+        "From Backlog straight to In progress"
+      ],
+      "answer": 1,
+      "why": "The move to In review asks for a check and claims nothing. Ready means that a person found the ticket complete, and Done means that a person saw the evidence, so an agent that sets either one, or skips one, passes a gate that is not its own."
+    },
+    {
+      "id": "l6-q4",
+      "prompt": "Bashir writes in a chat: the change is right, merge it. What is still missing from the ticket's life?",
+      "options": [
+        "A second message from Greta",
+        "The agent's own second opinion",
+        "The approval beside the code",
+        "A longer reason in chat"
+      ],
+      "answer": 2,
+      "why": "A gate leaves its record where the next person will look, and an approval belongs on the pull request. A chat message scrolls away, and in a month nobody can show who let the change pass."
+    },
+    {
+      "id": "l6-q5",
+      "prompt": "From lesson 4. Your limit is two tickets in review, and two are there. An agent finishes a third. What should the team do first?",
+      "options": [
+        "Raise the limit to three",
+        "Start a fourth ticket now",
+        "Merge the third without review",
+        "Review one of the two"
+      ],
+      "answer": 3,
+      "why": "A limit works by making the queue somebody's next job. Raising it only hides the queue, a fourth ticket makes the queue longer, and a merge without a review lets a change through that nobody has checked."
+    },
+    {
+      "id": "l6-q6",
+      "prompt": "From lesson 5. In your tracker an agent is assigned in the same field as a person, and on one ticket the agent stands there alone. What do you add to the ticket?",
+      "options": [
+        "Who answers for the result",
+        "Which model the agent runs",
+        "How long the agent worked",
+        "Where the agent's logs are"
+      ],
+      "answer": 0,
+      "why": "Where a person and an agent share one field, an agent that stands there alone leaves nobody named as accountable. The rest may be useful later, but none of it says who answers if the change is wrong."
+    }
+  ]
+}
+    </script>
+    <p class="quiz-fallback">The quiz needs JavaScript. Without it, cover the page and answer from memory: which steps lead a ticket from its specification to its evidence, and who may pass the gate at each one?</p>
+  </section>
+
+  <p class="meta">Sources were read on 29 December 2026. The skill comes in a plugin that updates itself, and was read that day in version 1.3.1. Saltmere Ferries, its people, its tickets and its figures are invented and describe no real team.</p>
+
+  <nav class="pager" aria-label="Related pages">
+    <a href="0005-three-trackers.html"><span>Lesson 5</span>Three trackers: GitHub, Linear, ClickUp</a>
+    <a class="next" href="0007-review-is-the-work.html"><span>Lesson 7</span>Review is the work</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Agentic project management: a two-week module for graduate students who build with coding agents. The companies and people in its examples are invented.</p>
+    <p>Sources are linked where they are used, and the annotated list is on the <a href="../resources.html">Resources</a> page.</p>
+  </div>
+</footer>
+</body>
+</html>

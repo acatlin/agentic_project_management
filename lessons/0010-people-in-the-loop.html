@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People in the loop, and on the hook · Agentic project management</title>
+<meta name="description" content="Lesson 10 of 10. Write the working agreement for a team of people and agents: who is accountable, what an agent may never do, and what the weekly report must show.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="../index.html">Agentic <span>project management</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#lessons" aria-current="true">Lessons</a></li>
+        <li><a href="../assignments.html">Assignments</a></li>
+        <li><a href="../tutor.html">Tutor</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../reference/glossary.html">Glossary</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+  <ol class="lesson-steps" aria-hidden="true">
+    <li class="past"></li><li class="past"></li><li class="past"></li><li class="past"></li><li aria-current="step"></li>
+  </ol>
+  <p class="eyebrow">Lesson 10 of 10 · week 2 · about 10 minutes</p>
+  <h1>People in the loop, and on the hook</h1>
+  <p class="lede">A wrong answer reaches a customer, and everybody points at the tool. This lesson writes the page that a team needs before that day, beginning with who is <a href="../reference/glossary.html#accountable">accountable</a>.</p>
+
+  <div class="callout win">
+    <p class="callout-title">By the end you can</p>
+    <p>Write the working agreement for a team of people and agents: who is accountable, what an agent may never do, and what the weekly report must show.</p>
+  </div>
+
+  <h2 id="who-answers">Who answers for a wrong answer?</h2>
+  <p>Saltmere Ferries is an invented company whose chatbot answers passengers. It told one, Noor, that she would get nothing back for a sailing that the company had cancelled. SF-06, the ticket that should have prevented this, was built by an agent and approved by Bashir. Greta, who leads operations, is its <strong><a href="../reference/glossary.html#accountable-person">accountable person</a></strong>, so she answers for it. She does so for eleven of the twelve tickets on the board, Bashir for one, and no agent for any. You can delegate work to a tool, not accountability.</p>
+  <p>GitHub, which sells an agent, says the same: <q><a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents">In every case, you remain responsible for defining the goal and constraints, granting appropriate access, and reviewing the agent's work.</a></q> What an agent does under your sign-in is recorded as yours, so <a href="0007-review-is-the-work.html">a second person approves it</a> or, where you work alone, you record a review yourself.</p>
+  <p>A name alone can be unfair. Madeleine Clare Elish studied accidents with automatic machines and found blame settling on people who had little control, <q><a href="https://estsjournal.org/index.php/ests/article/view/260">at the expense of the nearest human operator</a></q>. Whoever answers for a ticket needs the time to check it and the right to stop it.</p>
+
+  <h2 id="agreement">The agreement, on one page</h2>
+  <p>A <strong><a href="../reference/glossary.html#working-agreement">working agreement</a></strong> says who is accountable, who may approve what, and what an agent may never do. At Saltmere Greta answers for whatever passengers are told. Bashir or Yolanda may approve up to medium risk, Bashir alone high. Nobody approves a ticket that they built.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>What no agent does, and what holds it to that</caption>
+      <thead><tr><th scope="col">An agent never</th><th scope="col">What stands in the way</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">approves or merges</th><td>A rule in Claude Code's settings denies both commands, but another way of writing one can slip past. A team adds a <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">branch rule</a> that requires an approval and binds administrators too (on GitHub Free, in public repositories only)</td></tr>
+        <tr><th scope="row">spends past its cap</th><td>In non-interactive mode (<code>claude -p</code>), a <a href="https://code.claude.com/docs/en/best-practices">cap on turns or spend</a>, set low: spend can pass it</td></tr>
+        <tr><th scope="row">reads a secret</th><td>No secret where it works. Despite a <a href="https://code.claude.com/docs/en/permissions">rule that denies the file</a>, some commands can still read it</td></tr>
+        <tr><th scope="row">changes a promise to passengers</th><td>A person builds it, or an agent while the accountable person watches. The label <code>ready-for-human</code> only says so</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A sentence in a prompt is a wish, and a rule is a lock on one door: <q><a href="https://code.claude.com/docs/en/permissions">Permission rules are enforced by Claude Code, not by the model.</a></q></p>
+
+  <h2 id="weekly-report">The report on Friday</h2>
+  <p>On Friday 11 December Greta has five minutes. A <strong><a href="../reference/glossary.html#status-report">status report</a></strong> gives her four things:</p>
+  <ul>
+    <li><strong>Done, with its evidence.</strong> The words <em>SF-08 is done</em> are a claim. With a link to the run in which Noor's question gets the right answer, it is a result.</li>
+    <li><strong>Waiting, and on whom.</strong> Seven tickets wait: three for Bashir's review, and SF-07 for Greta.</li>
+    <li><strong>Risk.</strong> What could go wrong next, and what you are doing about it.</li>
+    <li><strong>The ask.</strong> One decision, from one person, by one day: may a child travel on the ten-trip card (SF-07)?</li>
+  </ul>
+  <p>How long the agents ran is effort, and not on the list.</p>
+
+  <h2 id="people">What it does to people</h2>
+  <ul>
+    <li><strong>Skill.</strong> In a small trial by Anthropic, which sells AI tools, 52 mostly junior developers used a Python library new to them, and those who worked with AI <q><a href="https://www.anthropic.com/research/AI-assistance-coding-skills">scored 17% lower than those who coded by hand</a></q> on a quiz minutes later. So give some small tickets to people who need to learn.</li>
+    <li><strong>Tired reviewers.</strong> Nobody can keep watching something <q><a href="https://ckrybus.com/static/papers/Bainbridge_1983_Automatica.pdf">on which very little happens, for more than about half an hour</a></q>, wrote Lisanne Bainbridge about automatic plant in 1983. Reading changes that are nearly always right comes close. Cap the hours of review in a day, and share them out.</li>
+    <li><strong>Trust.</strong> In Stack Overflow's survey of 2026, as the press reported it, about 7 percent of developers trusted AI output for important work decisions, and <a href="https://www.theregister.com/software/2026/10/10/stack-overflow-survey-finds-devs-hooked-on-ai-but-not-totally-sold-on-its-judgment/5301662">48 percent when they could easily verify it</a>. Trust grows ticket by ticket: start with work that is cheap to check, and widen it when your own record allows.</li>
+  </ul>
+
+  <h2 id="without-an-agent">When to leave the agent out</h2>
+  <ul>
+    <li><strong>Where the knowledge is not written down.</strong> What the crew at Varra do for wheelchair users is in no document, so Yolanda walked the ramp with them.</li>
+    <li><strong>Where the ticket is really a decision,</strong> such as SF-07. An agent would only make a guess look finished.</li>
+    <li><strong>Where checking costs more than building.</strong></li>
+  </ul>
+  <p>The honest version: one person with one agent needs three lines, not a page. This module's sources hold no study that tests such agreements: this one is reasoned, not proven.</p>
+
+  <div class="callout ds">
+    <p class="callout-title">In your language</p>
+    <p>A working agreement is the model card of a team: who answers for it, what it may be used for, and where it must not be used. It breaks down with time: a model card describes one frozen version, and a team changes, so date the agreement and read it again.</p>
+  </div>
+
+  <div class="reveal" id="l10-exercise" data-min-chars="100">
+    <p class="reveal-title">Your turn: write the missing line</p>
+    <p>It is Friday. Bashir, who alone may approve high risk, has been at the printers since Tuesday and is back on Monday. SF-10, about the steep ramp at Varra, waits for him. Yolanda built it, and Greta reviews nothing. The agreement does not say what happens when a reviewer is away. Write the missing line, and say what it means for SF-10 today.</p>
+    <label for="l10-answer">The line, and SF-10</label>
+    <textarea id="l10-answer" rows="8"></textarea>
+    <p class="reveal-hint">The button unlocks once you have written a few lines. Writing it first is what makes the worked answer stick.</p>
+    <button type="button" class="button" data-reveal hidden>Compare with a worked answer</button>
+    <div class="reveal-answer">
+      <p>For example: each risk tier has a second approver, who takes over when the first is away for more than a day. For SF-10 that person cannot be Yolanda, who built it, and never an agent. If the line comes too late for today, the ticket waits until Monday, and the report names that as a risk. It depends on what changed: for new words, somebody who knows the ramp may be a better stand-in than an engineer.</p>
+    </div>
+  </div>
+
+  <div class="callout source">
+    <p class="callout-title">Read this next · 4 minutes</p>
+    <p><a href="https://margaretstorey.com/blog/2026/02/09/cognitive-debt/">How Generative and Agentic AI Shift Concern from Technical Debt to Cognitive Debt</a>, by Margaret-Anne Storey, 9 February 2026, all of it. A professor of computer science tells of a student team that could no longer change its own product, because nobody could say why it was built as it was. It is an argument with one story, not a study. Ask who in your team could explain each part today.</p>
+  </div>
+
+  <div class="callout ask">
+    <p class="callout-title">Ask the tutor</p>
+    <p>Show the <a href="../tutor.html">AI tutor</a> your draft agreement, and let it play the agent that looks for a gap in each line. The terms on this page are in the <a href="../reference/glossary.html">glossary</a>.</p>
+  </div>
+
+  <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+    <h2 class="quiz-title" id="quiz-title">Check yourself</h2>
+    <p class="quiz-intro">Six questions; the last two come back from earlier lessons. You see why as soon as you answer.</p>
+    <script type="application/json">
+{
+  "id": "lesson-10",
+  "questions": [
+    {
+      "id": "l10-q1",
+      "prompt": "An agent built a wrong answer, one person approved it, and another watched. The client asks who answers for it. What should the ticket show her?",
+      "options": [
+        "The agent that wrote the code",
+        "The company that sells the agent",
+        "Everybody who worked on the ticket",
+        "The one person named as accountable"
+      ],
+      "answer": 3,
+      "why": "Exactly one person answers for a ticket's result, whoever did the work. A tool cannot answer, its seller says that you remain responsible, and a list of everybody names nobody."
+    },
+    {
+      "id": "l10-q2",
+      "prompt": "Your agreement says that no agent reads a secret. What makes that true at night, when nobody is watching?",
+      "options": [
+        "Keeping secrets out of its reach",
+        "A reminder in every agent's prompt",
+        "A promise from the agent itself",
+        "A report on the next morning"
+      ],
+      "answer": 0,
+      "why": "An agent cannot read what it cannot reach, whatever a text tells it to do. A reminder and a promise are words that a model may or may not follow, and a report comes after the damage."
+    },
+    {
+      "id": "l10-q3",
+      "prompt": "Your report says that nine tickets are done, with links to their evidence, that two wait for a reviewer, and what the risk is. The client reads it and does nothing. What was missing?",
+      "options": [
+        "The names of the models used",
+        "The decision you need from her",
+        "The hours of every single run",
+        "The full list of closed tickets"
+      ],
+      "answer": 1,
+      "why": "A status report ends with the ask: one decision, from one person, by one day. Without it the reader learns something and has nothing to do. Models, hours and a longer list describe effort, and they would not have moved her either."
+    },
+    {
+      "id": "l10-q4",
+      "prompt": "A new kind of ticket comes up that no agent has built for you before. How do you find out how far to trust one with it?",
+      "options": [
+        "Read the maker's test results",
+        "Ask the agent for certainty",
+        "Start where mistakes are cheap",
+        "Give it the largest ticket"
+      ],
+      "answer": 2,
+      "why": "Trust grows ticket by ticket, on your own kind of work. Start where a mistake is undone in minutes, check every result, and widen the work when your record allows it. The maker's tests were run on other work, and an agent's own certainty is no evidence."
+    },
+    {
+      "id": "l10-q5",
+      "prompt": "From lesson 8. A reviewer marks an answer as wrong, and an open ticket already covers the same cause. What do you do with the mark?",
+      "options": [
+        "Write a second ticket for it",
+        "Delete it as a plain duplicate",
+        "Keep it for the next report",
+        "Link its trace to that ticket"
+      ],
+      "answer": 3,
+      "why": "One cause gets one ticket. The new trace belongs on it as further evidence, and its question can be asked again after the change. A second ticket would bring a second review of the same work, and a deleted mark is evidence lost."
+    },
+    {
+      "id": "l10-q6",
+      "prompt": "From lesson 9. The team promised a shorter wait for review, and since then approvals come after two minutes. What do you look at next?",
+      "options": [
+        "Faults found after the approval",
+        "The average wait each month",
+        "The number of tickets approved",
+        "The speed of the agents"
+      ],
+      "answer": 0,
+      "why": "The wait became a target, and a reviewer can shorten it by looking less. What that hides shows up later, as faults in work that was already approved. A better average and a higher count would only repeat the good news."
+    }
+  ]
+}
+    </script>
+    <p class="quiz-fallback">The quiz needs JavaScript. Without it, cover the page and answer from memory: who answers for a ticket that an agent built, what may an agent never do, and which four things does the weekly report show?</p>
+  </section>
+
+  <p class="meta">Sources were read on 29 December 2026. Saltmere Ferries, its people, its tickets and its figures are invented and describe no real team.</p>
+
+  <nav class="pager" aria-label="Related pages">
+    <a href="0009-measure-the-flow.html"><span>Lesson 9</span>Measure the flow, not the output</a>
+    <a class="next" href="../assignments.html"><span>Then</span>Assignments</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Agentic project management: a two-week module for graduate students who build with coding agents. The companies and people in its examples are invented.</p>
+    <p>Sources are linked where they are used, and the annotated list is on the <a href="../resources.html">Resources</a> page.</p>
+  </div>
+</footer>
+</body>
+</html>

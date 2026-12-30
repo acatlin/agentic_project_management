@@ -1,0 +1,11 @@
+{
+  "deliverables": [
+    {"id": "D1", "title": "Answers from the manuals"},
+    {"id": "D2", "title": "Warranty answers by region"},
+    {"id": "D3", "title": "A hand-over that starts where the chat stopped"},
+    {"id": "D4", "title": "Answers in Italian"},
+    {"id": "D5", "title": "Personal details stay out of the record"},
+    {"id": "D6", "title": "The team's own reporting"}
+  ],
+  "carried_over": ["QE-116", "QE-124", "QE-127", "QE-128", "QE-129"]
+}
