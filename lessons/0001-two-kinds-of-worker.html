@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two kinds of worker · Agentic project management</title>
+<meta name="description" content="Lesson 1 of 10. Say what a person and an agent each bring to a ticket, and why review becomes the scarce thing.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="../index.html">Agentic <span>project management</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#lessons" aria-current="true">Lessons</a></li>
+        <li><a href="../assignments.html">Assignments</a></li>
+        <li><a href="../tutor.html">Tutor</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../reference/glossary.html">Glossary</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+  <ol class="lesson-steps" aria-hidden="true">
+    <li aria-current="step"></li><li></li><li></li><li></li><li></li>
+  </ol>
+  <p class="eyebrow">Lesson 1 of 10 · week 1 · about 10 minutes</p>
+  <h1>Two kinds of worker</h1>
+  <p class="lede">When work piles up, the obvious cure is another agent. This page shows why that can make the pile grow: much of it is finished work that waits for a person.</p>
+
+  <div class="callout win">
+    <p class="callout-title">By the end you can</p>
+    <p>Say what a person and an agent each bring to a ticket, and why review becomes the scarce thing.</p>
+  </div>
+
+  <h2 id="fifty-minutes">Twenty-four minutes to build, fifty to check</h2>
+  <p>Saltmere Ferries, an invented company, answers passengers' questions with a chatbot. Asked <q>When does the ferry to Holm leave?</q>, it gave a time without asking for the day, though summer and winter have different timetables. The team put that right on 1 December 2026:</p>
+<pre><code>SF-02: Ask for the day of travel when a question leaves it out
+[...]
+cost                0.67 dollars, and 65 minutes of people's time
+[...]
+2026-12-01T09:26:00+00:00  work      agent-unattended: 24 minutes, 0.55 dollars
+[...]
+2026-12-01T15:30:00+00:00  review    bashir: approved, 50 minutes
+[...]
+2026-12-01T15:58:00+00:00  work      yolanda: 15 minutes
+[...]</code></pre>
+  <p>SF-02 is a <a href="../reference/glossary.html#ticket">ticket</a>: one piece of work, with the statements that must be true before its result is accepted. Its <a href="../reference/glossary.html#worker">worker</a>, whoever builds it, was an agent: a program that takes a task, changes the files and hands back finished code. Then Bashir, the engineer, spent 50 minutes on the review, and Yolanda, from customer service, ran her test questions.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>The week's minutes, 30 November to 4 December 2026</caption>
+      <thead><tr><th scope="col">What</th><th scope="col">Who</th><th scope="col">Minutes</th></tr></thead>
+      <tbody>
+        <tr><td>Building</td><td>Agents</td><td>79</td></tr>
+        <tr><td>Commenting on it first</td><td>Another agent</td><td>5</td></tr>
+        <tr><td>Checking what agents built</td><td>Bashir</td><td><strong>162</strong></td></tr>
+        <tr><td>Running test questions</td><td>Yolanda</td><td>15</td></tr>
+        <tr><td>Watching an agent build</td><td>Greta</td><td>30</td></tr>
+        <tr><td>Building by hand</td><td>Yolanda</td><td>145</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>For each minute an agent built, Bashir spent two on checking. Agents bring speed: their whole week cost 2.13 dollars, and several can build at once. People bring judgement, and Bashir reads one pull request at a time.</p>
+
+  <h2 id="cheap-and-dear">Building got cheap, checking did not</h2>
+  <p>That week is invented, but a study of individual developers and one team's own account point the same way. A <a href="https://www.nber.org/papers/w35275">working paper from 2026</a> followed more than 500,000 developers on GitHub. By the time agents worked alone, commits had risen by 240 percent, and releases, the versions that users receive, by 30. The authors point to <q>human bottlenecks in the production chain</q>. (We read only the abstract; two of the three authors consult for Microsoft.)</p>
+  <p>A team at <a href="https://openai.com/index/harness-engineering/">OpenAI</a> built a product whose code, by their account, OpenAI's own agent wrote. They report: <q>As code throughput increased, our bottleneck became human QA capacity.</q> (QA: checking.) In the same article people need not review pull requests, and agents do nearly all of it.</p>
+  <p>Not everybody is there: in a <a href="https://blog.jetbrains.com/research/2026/08/26/how-much-code-do-developers-really-let-agents-write/">survey of over 15,000 professional developers</a>, about 22 percent let agents write more than 80 percent of their code.</p>
+
+  <h2 id="who-is-watching">Three kinds of agent, and who is watching</h2>
+  <ul>
+    <li>An <strong><a href="../reference/glossary.html#attended-agent">attended agent</a></strong> builds in a session that a person watches and answers. Greta, who leads operations, watched one for 30 minutes that week.</li>
+    <li>An <strong><a href="../reference/glossary.html#unattended-agent">unattended agent</a></strong> takes a ticket and comes back with a pull request, with nobody watching. SF-02's did, so its checking came afterwards.</li>
+    <li>A <strong><a href="../reference/glossary.html#review-agent">review agent</a></strong> comments on a pull request before a person reads it. It approves nothing.</li>
+  </ul>
+  <p>Go by what happened, not by what you meant. With Claude Code v2.1.283 or later, <a href="https://code.claude.com/docs/en/permission-modes">a terminal session starts in auto mode</a> unless, for example, a flag, a settings file or the model rules that out; there <q>a classifier model reviews actions instead of you</q>. Start one, go to lunch, and you have run an unattended agent.</p>
+
+  <h2 id="who-answers">Who answers when it is wrong?</h2>
+  <p>Suppose SF-02 is wrong and a passenger misses the last boat. The agent did the work, which makes it <strong><a href="../reference/glossary.html#responsible">responsible</a></strong>. To be <strong><a href="../reference/glossary.html#accountable">accountable</a></strong> is to answer for the result, whoever did the work. That is Greta, for everything passengers are told. An agent cannot face that passenger, and loses nothing by being wrong. <a href="https://linear.app/developers/aig">Linear, which sells software for tracking tickets</a>, makes it a heading: <q>An agent cannot be held accountable</q>.</p>
+  <p>Every ticket names one such person. <a href="https://www.atlassian.com/work-management/project-management/raci-chart">Atlassian's guide</a> asks for <q>exactly one accountable individual per task to avoid leadership conflicts</q>.</p>
+
+  <h2 id="three-jobs">Manage what waits for a person</h2>
+  <p>If building is cheap and checking is as dear as ever, keeping the builders busy is no longer the point. <strong><a href="../reference/glossary.html#agentic-project-management">Agentic project management</a></strong>, managing work done partly by people and partly by agents, comes down to three jobs:</p>
+  <ol>
+    <li><strong>Specify</strong> the result, so that somebody else can check it (<a href="0002-break-the-work-down.html">lesson 2</a>).</li>
+    <li><strong>Route</strong> each ticket to a worker by what it would cost to be wrong (<a href="0003-route-each-ticket.html">lesson 3</a>).</li>
+    <li><strong>Review</strong>: limit the work that waits for it, and close nothing without evidence (<a href="0004-a-board-that-says-who-acts.html">lesson 4</a>).</li>
+  </ol>
+  <p>The honest version: one person with one agent and a free afternoon needs none of this. It pays once finished work waits for somebody busy.</p>
+
+  <div class="callout ds">
+    <p class="callout-title">In your language</p>
+    <p>A model labels a million rows overnight for a few dollars. The dear part is the small set that people labelled by hand, without which you cannot say how often it is right. Agents did the same to code. The likeness breaks down in what a mistake costs: an unchecked label may harm nobody, while an unchecked ticket reaches passengers.</p>
+  </div>
+
+  <div class="reveal" id="l1-exercise" data-min-chars="100">
+    <p class="reveal-title">Your turn: five more, please</p>
+    <p>An unattended agent built SF-05: the chatbot tells foot passengers to check in 15 minutes before departure, and drivers 40. It took two runs, 17 minutes and 46 cents. After the first, every test passed. Bashir tried it by hand, saw a motorcyclist told 15 minutes, and sent it back. His two reviews took 90 minutes. Greta, who has seen only the 46 cents, wants five more like it this week. Bashir has two hours a week for reviews. What do you tell her, and what do you change first?</p>
+    <label for="l1-answer">Your answer</label>
+    <textarea id="l1-answer" rows="8"></textarea>
+    <p class="reveal-hint">The button unlocks once you have written a few lines. Writing it first is what makes the worked answer stick.</p>
+    <button type="button" class="button" data-reveal hidden>Compare with a worked answer</button>
+    <div class="reveal-answer">
+      <p>Tell her that the agents' part would cost under three dollars and the checking 450 minutes, of which Bashir has 120. At that rate one more is finished this week, and another agent would not help. Change the ticket first. It never mentioned motorcycles, so the agent could pass every test and still be wrong; one more line might have saved the second run and 35 minutes of review. Then share the checking: Yolanda has an hour a week for it. How many of the five then fit? It depends on what each would cost if it were wrong, and on how quickly a person can see that it is right.</p>
+    </div>
+  </div>
+
+  <div class="callout source">
+    <p class="callout-title">Read this next · 10 minutes</p>
+    <p>Ethan Mollick, <a href="https://www.oneusefulthing.org/p/management-as-ai-superpower">Management as AI superpower</a>. He weighs handing over a task by three quantities: how long it would take you, how likely the AI is to succeed, and how long you need to ask, wait and check. Read it for the third. He is a business school professor, and his evidence is one class of his own and a test by OpenAI: take the argument and be careful with the numbers.</p>
+  </div>
+
+  <div class="callout ask">
+    <p class="callout-title">Ask the tutor</p>
+    <p>Have it play Greta and argue for more agents, until you can say in two sentences why that may not help. The <a href="../tutor.html">AI tutor</a> will work through it with you. The terms on this page are in the <a href="../reference/glossary.html">glossary</a>.</p>
+  </div>
+
+  <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+    <h2 class="quiz-title" id="quiz-title">Check yourself</h2>
+    <p class="quiz-intro">Six questions; the last two come back from the course's first week. You see why as soon as you answer.</p>
+    <script type="application/json">
+{
+  "id": "lesson-1",
+  "questions": [
+    {
+      "id": "l1-q1",
+      "prompt": "At Saltmere three finished tickets wait for Bashir's review. Which change gets more of them to passengers this week?",
+      "options": [
+        "Start two more unattended agents",
+        "Ask the agents for speed",
+        "Let Yolanda review some too",
+        "Pay for a stronger model"
+      ],
+      "answer": 2,
+      "why": "The tickets are built already. What is missing is a person's time to check them, and only more of that time moves them on. More building makes the queue longer."
+    },
+    {
+      "id": "l1-q2",
+      "prompt": "You start an agent in a terminal, go to lunch, and read its work an hour later. What did you run?",
+      "options": [
+        "An attended agent, slowly answered",
+        "An attended agent, reviewed late",
+        "A review agent, working alone",
+        "An unattended agent, reviewed late"
+      ],
+      "answer": 3,
+      "why": "What counts is whether a person watched and answered while it built. Nobody did. Reading the result afterwards is review, not watching."
+    },
+    {
+      "id": "l1-q3",
+      "prompt": "An agent built a ticket, Bashir approved it, and passengers now read a wrong fare. Who answers for it?",
+      "options": [
+        "The accountable person on the ticket",
+        "The unattended agent that built it",
+        "The engineer who approved the change",
+        "The company that made the model"
+      ],
+      "answer": 0,
+      "why": "Every ticket names one person who answers for its result, whoever did the work. The agent was responsible for building it and Bashir checked it, but at Saltmere Greta answers for what passengers are told."
+    },
+    {
+      "id": "l1-q4",
+      "prompt": "A team's commits have doubled since it began to use agents. What do you ask for next?",
+      "options": [
+        "How many agents ran nightly",
+        "How many changes reached users",
+        "How many lines were written",
+        "How many tokens were used"
+      ],
+      "answer": 1,
+      "why": "A commit is work that was built, not work that anybody can use. In the paper on this page commits rose far more than releases did, so commits say little about what arrived."
+    },
+    {
+      "id": "l1-q5",
+      "prompt": "From week one. Your pull request for issue 12 is merged into main and its checks are green, yet the issue is still open. What was probably missing?",
+      "options": [
+        "A passing test for it",
+        "A second commit on main",
+        "A line saying Closes #12",
+        "A label on the branch"
+      ],
+      "answer": 2,
+      "why": "When a linked pull request is merged into the default branch, here main, GitHub closes the issue. A closing word in its description, such as Closes #12, makes that link, and so does linking the two by hand. Green checks say nothing about the issue."
+    },
+    {
+      "id": "l1-q6",
+      "prompt": "From week one. Every check on an agent's pull request is green, but one acceptance criterion has no test. What do you do?",
+      "options": [
+        "Merge, because every check is green",
+        "Merge, and open an issue later",
+        "Ask the agent whether it works",
+        "Try that criterion out by hand"
+      ],
+      "answer": 3,
+      "why": "Green says that the tests you have did pass. Nobody has checked a criterion without a test until a person tries it, and the agent's word that it works is not a check."
+    }
+  ]
+}
+    </script>
+    <p class="quiz-fallback">The quiz needs JavaScript. Without it, cover the page and answer from memory: why can one more agent make a team slower?</p>
+  </section>
+
+  <p class="meta">Sources were read on 29 December 2026. Saltmere Ferries, its people, its tickets and its figures are invented and describe no real team.</p>
+
+  <nav class="pager" aria-label="Related pages">
+    <a href="../index.html"><span>Back</span>Module home</a>
+    <a class="next" href="0002-break-the-work-down.html"><span>Lesson 2</span>Break the work down</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Agentic project management: a two-week module for graduate students who build with coding agents. The companies and people in its examples are invented.</p>
+    <p>Sources are linked where they are used, and the annotated list is on the <a href="../resources.html">Resources</a> page.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,58 @@
+name: Ticket
+description: One piece of release 2, for a person or an agent to build.
+title: "QE-"
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write this for somebody who was not in the conversation: a teammate, or a coding agent in a fresh session. From this issue alone they should be able to build it, and to know when they have finished.
+
+        In the title, put the next free number after QE-, then a colon and what will be different when it is done, such as `QE-298: Say on the page when the help centre was last read`. When the ticket is complete, change its label: `ready-for-agent` for an unattended agent, and `ready-for-human` for a person, alone or with an attended agent. If you work without a project board, leave `needs-triage` on a ticket that has to wait for another one, or that does not fit into its reviewer's week, until it may start.
+  - type: textarea
+    id: lines
+    attributes:
+      label: Ticket
+      description: One answer after each colon. Worker is agent-unattended, agent-attended, or person with the name, such as person (Rahel). Risk is low, medium or high. Size is S or M. Deliverable is one of D1 to D6. Source is brief, carry-over, finding or customer. After Blocked by, name the tickets that must be done first, or leave it empty.
+      value: |
+        Worker:
+        Reviewer:
+        Accountable:
+        Risk:
+        Size:
+        Deliverable:
+        Source: brief
+        Blocked by:
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What is needed, and for whom
+      description: Who is it for, what are they trying to get done, and what can they not do today? Say what is needed, not how to build it.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: At least two. Each one can be checked by running something or by reading one answer.
+      value: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: What this ticket leaves alone, so that nobody builds it by accident.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: What will show that it is done, such as the test file that must pass. The links are added when the work is reviewed.
+    validations:
+      required: false

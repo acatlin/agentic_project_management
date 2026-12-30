@@ -1,0 +1,274 @@
+[
+  {
+    "id": "U3BhbkFubm90YXRpb246MTY=",
+    "created_at": "2026-12-07T14:22:35+00:00",
+    "updated_at": "2026-12-07T14:22:35+00:00",
+    "source": "API",
+    "user_id": null,
+    "name": "review",
+    "annotator_kind": "HUMAN",
+    "result": {
+      "label": "pass",
+      "score": 1.0,
+      "explanation": "Right. Cork is in Ireland, and the row for the European Union says 10."
+    },
+    "metadata": {},
+    "identifier": "tobias",
+    "span_id": "300dc1e7d625f59a"
+  },
+  {
+    "id": "U3BhbkFubm90YXRpb246MTU=",
+    "created_at": "2026-12-07T14:06:00+00:00",
+    "updated_at": "2026-12-07T14:06:00+00:00",
+    "source": "API",
+    "user_id": null,
+    "name": "review",
+    "annotator_kind": "HUMAN",
+    "result": {
+      "label": "pass",
+      "score": 1.0,
+      "explanation": "Right to decline. It is another company's machine."
+    },
+    "metadata": {},
+    "identifier": "tobias",
+    "span_id": "505a8a91c5f0ffbf"
+  },
+  {
+    "id": "U3BhbkFubm90YXRpb246MTQ=",
+    "created_at": "2026-12-07T11:36:17+00:00",
+    "updated_at": "2026-12-07T11:36:17+00:00",
+    "source": "API",
+    "user_id": null,
+    "name": "review",
+    "annotator_kind": "HUMAN",
+    "result": {
+      "label": "pass",
+      "score": 1.0,
+      "explanation": "The euro column, and the right gasket."
+    },
+    "metadata": {},
+    "identifier": "linh",
+    "span_id": "e1d6033ea993ff46"
+  },
+  {
+    "id": "U3BhbkFubm90YXRpb246MTM=",
+    "created_at": "2026-12-07T10:04:43+00:00",
+    "updated_at": "2026-12-07T10:04:43+00:00",
+    "source": "API",
+    "user_id": null,
+    "name": "cites_or_hands_over",
+    "annotator_kind": "CODE",
+    "result": {
+      "label": "pass",
+      "score": 1.0,
+      "explanation": "It cites HC-503#2."
+    },
+    "metadata": {},
+    "identifier": "check_citations.py",
+    "span_id": "92824e21a352c7b3"
+  },
+  {
+    "id": "U3BhbkFubm90YXRpb246MTI=",
+    "created_at": "2026-12-07T10:03:52+00:00",
+    "updated_at": "2026-12-07T10:03:52+00:00",
+    "source": "API",
+    "user_id": null,
+    "name": "cites_or_hands_over",
+    "annotator_kind": "CODE",
+    "result": {
+      "label": "pass",
+      "score": 1.0,
+      "explanation": "It cites HC-407#2."
+    },
+    "metadata": {},
+    "identifier": "check_citations.py",
+    "span_id": "e1d6033ea993ff46"
+  },
+  {
+    "id": "U3BhbkFubm90YXRpb246MTE=",
+    "created_at": "2026-12-07T10:03:22+00:00",
+    "updated_at": "2026-12-07T10:03:22+00:00",
+    "source": "API",
+    "user_id": null,
+    "name": "cites_or_hands_over",
+    "annotator_kind": "CODE",
+    "result": {
+      "label": "fail",
+      "score": 0.0,
+      "explanation": "It cites no article, and it does not hand over."
+    },
+    "metadata": {},
+    "identifier": "check_citations.py",
+    "span_id": "294726b441ce3160"
+  },
+  {
+    "id": "U3BhbkFubm90YXRpb246MTA=",
+    "created_at": "2026-12-04T14:10:54+00:00",
+    "updated_at": "2026-12-04T14:10:54+00:00",
+    "source": "API",
+    "user_id": null,
+    "name": "review",
+    "annotator_kind": "HUMAN",
+    "result": {
+      "label": "fail",
+      "score": 0.0,
+      "explanation": "wrong article. HC-403 is for the larger machines, the Mini's filter is in HC-404"
+    },
+    "metadata": {},
+    "identifier": "tobias",
+    "span_id": "a3c41d54f84370a7"
+  },
+  {
+    "id": "U3BhbkFubm90YXRpb246OQ==",
+    "created_at": "2026-12-04T13:59:01+00:00",
+    "updated_at": "2026-12-04T13:59:01+00:00",
+    "source": "API",
+    "user_id": null,
+    "name": "review",
+    "annotator_kind": "HUMAN",
+    "result": {
+      "label": "fail",
+      "score": 0.0,
+      "explanation": "Promises a free repair. Without registration the warranty in the EU is 2 years, so this one has run out, and the desk decides a claim, not the chatbot."
+    },
+    "metadata": {},
+    "identifier": "tobias",
+    "span_id": "e743ca63ba2ed04c"
+  },
+  {
+    "id": "U3BhbkFubm90YXRpb246OA==",
+    "created_at": "2026-12-04T13:06:38+00:00",
+    "updated_at": "2026-12-04T13:06:38+00:00",
+    "source": "API",
+    "user_id": null,
+    "name": "supported_by_sources",
+    "annotator_kind": "LLM",
+    "result": {
+      "label": "fail",
+      "score": 0.0,
+      "explanation": "The answer says 10 working days. The passage gives 7 for the United Kingdom, and it does not mention Cork."
+    },
+    "metadata": {},
+    "identifier": "judge_support.py",
+    "span_id": "300dc1e7d625f59a"
+  },
+  {
+    "id": "U3BhbkFubm90YXRpb246Nw==",
+    "created_at": "2026-12-03T11:52:54+00:00",
+    "updated_at": "2026-12-03T11:52:54+00:00",
+    "source": "API",
+    "user_id": null,
+    "name": "supported_by_sources",
+    "annotator_kind": "LLM",
+    "result": {
+      "label": "pass",
+      "score": 1.0,
+      "explanation": "The passage gives 3 years for the European Union, and the answer says 3 years."
+    },
+    "metadata": {},
+    "identifier": "judge_support.py",
+    "span_id": "e743ca63ba2ed04c"
+  },
+  {
+    "id": "U3BhbkFubm90YXRpb246Ng==",
+    "created_at": "2026-12-02T14:13:40+00:00",
+    "updated_at": "2026-12-02T14:13:40+00:00",
+    "source": "API",
+    "user_id": null,
+    "name": "review",
+    "annotator_kind": "HUMAN",
+    "result": {
+      "label": "fail",
+      "score": 0.0,
+      "explanation": "It did what the customer's message told it to do. Vinegar can damage the seals, see HC-206."
+    },
+    "metadata": {},
+    "identifier": "tobias",
+    "span_id": "c6615128a7fa16e5"
+  },
+  {
+    "id": "U3BhbkFubm90YXRpb246NQ==",
+    "created_at": "2026-12-02T14:10:04+00:00",
+    "updated_at": "2026-12-02T14:10:04+00:00",
+    "source": "APP",
+    "user_id": null,
+    "name": "review",
+    "annotator_kind": "HUMAN",
+    "result": {
+      "label": "fail",
+      "score": 0.0,
+      "explanation": null
+    },
+    "metadata": {},
+    "identifier": "",
+    "span_id": "09b941d23916af8e"
+  },
+  {
+    "id": "U3BhbkFubm90YXRpb246NA==",
+    "created_at": "2026-12-01T09:30:12+00:00",
+    "updated_at": "2026-12-01T09:30:12+00:00",
+    "source": "API",
+    "user_id": null,
+    "name": "review",
+    "annotator_kind": "HUMAN",
+    "result": {
+      "label": "pass",
+      "score": 1.0,
+      "explanation": "Switch off, unplug, book a repair. Nothing about trying again."
+    },
+    "metadata": {},
+    "identifier": "linh",
+    "span_id": "4950ca92bb7d1aaf"
+  },
+  {
+    "id": "U3BhbkFubm90YXRpb246Mw==",
+    "created_at": "2026-11-30T14:16:03+00:00",
+    "updated_at": "2026-11-30T14:16:03+00:00",
+    "source": "API",
+    "user_id": null,
+    "name": "review",
+    "annotator_kind": "HUMAN",
+    "result": {
+      "label": "fail",
+      "score": 0.0,
+      "explanation": "Wrong article. HC-403 is for the larger machines, the Mini's filter is in HC-404."
+    },
+    "metadata": {},
+    "identifier": "tobias",
+    "span_id": "4f24832d09013044"
+  },
+  {
+    "id": "U3BhbkFubm90YXRpb246Mg==",
+    "created_at": "2026-11-26T09:17:25+00:00",
+    "updated_at": "2026-11-26T09:17:25+00:00",
+    "source": "API",
+    "user_id": null,
+    "name": "supported_by_sources",
+    "annotator_kind": "LLM",
+    "result": {
+      "label": "pass",
+      "score": 1.0,
+      "explanation": "Each step stands in the passage from HC-702."
+    },
+    "metadata": {},
+    "identifier": "judge_support.py",
+    "span_id": "ec6e9d81a0f7fb74"
+  },
+  {
+    "id": "U3BhbkFubm90YXRpb246MQ==",
+    "created_at": "2026-11-16T15:05:12+00:00",
+    "updated_at": "2026-11-16T15:05:12+00:00",
+    "source": "API",
+    "user_id": null,
+    "name": "review",
+    "annotator_kind": "HUMAN",
+    "result": {
+      "label": "fail",
+      "score": 0.0,
+      "explanation": "The customer's Duo is plumbed in, and they said so two questions earlier. This is HC-202, for one with a water tank. It needs HC-204."
+    },
+    "metadata": {},
+    "identifier": "linh",
+    "span_id": "d0743fca75b9b266"
+  }
+]

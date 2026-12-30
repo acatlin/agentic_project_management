@@ -1,0 +1,16 @@
+[project]
+name = "pmkit"
+version = "0.1.0"
+description = "Audits a project board, measures its history, turns findings into draft tickets and writes the report"
+requires-python = ">=3.12,<3.15"
+dependencies = []  # the standard library is enough
+
+[dependency-groups]
+dev = ["pytest>=9.2,<10"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "scripts", "tests"]

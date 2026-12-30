@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A board that says who acts · Agentic project management</title>
+<meta name="description" content="Lesson 4 of 10. Read a board and say who must act next on every ticket and where work is piling up.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="../index.html">Agentic <span>project management</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#lessons" aria-current="true">Lessons</a></li>
+        <li><a href="../assignments.html">Assignments</a></li>
+        <li><a href="../tutor.html">Tutor</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../reference/glossary.html">Glossary</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+  <ol class="lesson-steps" aria-hidden="true">
+    <li class="past"></li><li class="past"></li><li class="past"></li><li aria-current="step"></li><li></li>
+  </ol>
+  <p class="eyebrow">Lesson 4 of 10 · week 1 · about 10 minutes</p>
+  <h1>A board that says who acts</h1>
+  <p class="lede">Most boards say where each ticket stands. What moves the work is another question: who has to act now, and is it always the same person?</p>
+
+  <div class="callout win">
+    <p class="callout-title">By the end you can</p>
+    <p>Read a board and say who must act next on every ticket and where work is piling up.</p>
+  </div>
+
+  <h2 id="friday">Friday at five</h2>
+  <p>Saltmere Ferries is an invented company with a chatbot to improve. This is its <strong><a href="../reference/glossary.html#board">board</a></strong>, a view of the tickets by <a href="../reference/glossary.html#status">status</a>, on Friday 11 December 2026 at 17:00:</p>
+  <div class="table-wrap">
+    <table>
+      <caption>Five statuses, and who must act in each</caption>
+      <thead><tr><th scope="col">Status</th><th scope="col">Who must act</th><th scope="col">Tickets</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Backlog</th><td>Whoever must write, decide or unblock it</td><td>SF-04, SF-07</td></tr>
+        <tr><th scope="row">Ready</th><td>A worker, who may take it</td><td>SF-12</td></tr>
+        <tr><th scope="row">In progress</th><td>Its worker</td><td>SF-09</td></tr>
+        <tr><th scope="row">In review</th><td>Its reviewer</td><td>SF-03, SF-10, SF-11</td></tr>
+        <tr><th scope="row">Done</th><td>Nobody: a person closed it</td><td>Five more</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="who-acts">Who acts next?</h2>
+  <p>Now open the seven tickets that are not done.</p>
+  <ul>
+    <li><strong>SF-03, SF-10 and SF-11</strong> wait for Bashir, the engineer, to review them: for 102, 76 and 55 hours, nights included.</li>
+    <li><strong>SF-04</strong> is <strong><a href="../reference/glossary.html#blocked">blocked</a></strong>: it has a <a href="../reference/glossary.html#dependency">dependency</a> on SF-03 and cannot start until that is done. So it waits for Bashir too.</li>
+    <li><strong>SF-12</strong> is ready and has no open blocker. It is the whole <strong><a href="../reference/glossary.html#frontier">frontier</a></strong>, everything that could be started now. An agent could build it tonight, and Bashir would have a fourth review.</li>
+    <li><strong>SF-09</strong> is Yolanda's, and nothing has happened to it for eight days. After five days the team calls a ticket <strong><a href="../reference/glossary.html#stale-ticket">stale</a></strong> and raises it at its weekly review.</li>
+    <li><strong>SF-07</strong> needs Greta, who leads operations, to decide a fare.</li>
+  </ul>
+  <p>Four of the seven wait for one person, and SF-12 would be the fifth: that is where the work piles up. A comment on SF-03 says why he is not reviewing: <q>The printers in the ticket office are down. I am there until Monday.</q> No column shows that. So read a board from the right: finishing the review of SF-03 unblocks SF-04, while starting SF-12 gives Bashir a fourth review.</p>
+
+  <h2 id="limit">Limit what waits for review</h2>
+  <p>Saltmere's rule: nobody pushes a ticket into a full column. A worker takes the next ready ticket when there is room for it, which is called <strong><a href="../reference/glossary.html#pull">pull</a></strong>. The <a href="https://kanbanguides.org/the-kanban-guide/2025.5/">Kanban Guide</a>, a short definition of this way of working, has people start an item <q>only when there is a clear signal that there is capacity to do so</q>. The signal is a number, the <strong><a href="../reference/glossary.html#limit-on-work-in-progress">limit on work in progress</a></strong>.</p>
+  <p>Which column needs one most? The one where people are short. <a href="https://www.scrum.org/resources/blog/do-wip-limits-still-make-sense-when-agents-write-code">Yuval Yeret</a>, who coaches teams, writes that human attention <q>is usually more scarce than agent runtime</q>. So Saltmere lets two tickets wait for each reviewer. Bashir's <a href="../reference/glossary.html#review-queue">review queue</a> holds three, one too many.</p>
+  <p>Count minutes as well. The team plans 20 for reviewing a small ticket and 45 for a medium one, half as much again at medium risk and double at high. This is the <strong><a href="../reference/glossary.html#review-arithmetic">review arithmetic</a></strong> for every ticket that is ready, in progress or in review:</p>
+<pre><code>The board on 11 December 2026
+SF-03  M medium  45 x 1.5 = 67.5
+SF-09  M low     45 x 1   = 45
+SF-10  S high    20 x 2   = 40
+SF-11  S low     20 x 1   = 20
+SF-12  S low     20 x 1   = 20
+Bashir: 192.5 minutes asked for, 120 in a week, 3 in review
+[...]</code></pre>
+  <p>Neither GitHub nor ClickUp will stop you. <a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-board-layout">GitHub</a> says of a column's limit that it <q>does not restrict anyone from adding cards</q>, and <a href="https://help.clickup.com/hc/en-us/articles/6304619369623-Work-in-Progress-Limits">ClickUp</a>, which has limits from its Business plan up, lets you move tasks <q>even if it makes a particular column go over the limit</q> (both read on 29 December 2026). The limit is the team's own rule. Yeret again: <q>The number is not the policy. The policy is what happens when the number is reached.</q> <a href="https://dora.dev/capabilities/wip-limits/">DORA's advice</a> is not to raise it because somebody is idle, and an idle agent draws no wages.</p>
+
+  <h2 id="audit">What a script can see</h2>
+  <p>A script can put some of these questions to a board. This is the audit from your starter kit, run on Saltmere's board with two checks written as examples for this page:</p>
+<pre><code>[...]
+s1  FAIL  SF-09: Every ticket in progress or in review has had an event in the last five days.
+s2  FAIL  SF-03, SF-10: Every ticket in review has had an event in the last three days.
+
+2 checks: 0 pass, 2 fail (s1, s2)</code></pre>
+  <p>Each line is a claim, with the tickets that break it. The script knows nothing of printers, and it counts Bashir's comment as an event. What a failure means is for a person to say.</p>
+
+  <h2 id="done">Done means shown</h2>
+  <p>An agent that reports success has finished building, and its ticket goes to In review. At Saltmere a ticket is done when each criterion has evidence linked, such as a test run that anybody can open, and a person has closed it. That is the team's <strong><a href="../reference/glossary.html#definition-of-done">definition of done</a></strong>.</p>
+  <p>The honest version: for one person with three tickets, a list will do, and a board is one more thing to keep true. It pays when work passes from hand to hand.</p>
+
+  <div class="callout ds">
+    <p class="callout-title">In your language</p>
+    <p>A pipeline gives out as much as its slowest step lets through. Read the files faster, and rows pile up before the join. The likeness breaks down because the slow step here is a person: a join gives the same answer at midnight, and a tired reviewer approves what they would have sent back in the morning.</p>
+  </div>
+
+  <div class="reveal" id="l4-exercise" data-min-chars="100">
+    <p class="reveal-title">Your turn: before you go home</p>
+    <p>You manage this project, and it is still Friday. Yolanda, from customer service, has an hour for reviews and an empty queue, and may approve low and medium risk. She watched the agent that built SF-03, and she built SF-10 herself, which is high risk. SF-11 and SF-12 are small and low. What do you change today, and what do you leave with Bashir?</p>
+    <label for="l4-answer">Your answer</label>
+    <textarea id="l4-answer" rows="8"></textarea>
+    <p class="reveal-hint">The button unlocks once you have written a few lines. Writing it first is what makes the worked answer stick.</p>
+    <button type="button" class="button" data-reveal hidden>Compare with a worked answer</button>
+    <div class="reveal-answer">
+      <p>Make Yolanda the reviewer of SF-11 and SF-12: 40 of her 60 minutes, and an agent may now build SF-12. She cannot take SF-03, because Saltmere rules out whoever sat with the agent, nor SF-10, which she built and may not approve. Bashir then has two tickets in review, which is the limit, and 152.5 minutes. Next, send SF-09 back to Backlog, to be written as a result: that takes 45 minutes off him, and 107.5 fit into his 120. Ask Greta about the fare too, since her answer needs no review. Start nothing else that Bashir would have to review. It depends on Monday: if the printers keep Bashir longer, SF-10 waits for the only person who may approve it, and that belongs on Greta's desk.</p>
+    </div>
+  </div>
+
+  <div class="callout source">
+    <p class="callout-title">Read this next · 23 minutes</p>
+    <p>Yuval Yeret, <a href="https://www.scrum.org/resources/blog/do-wip-limits-still-make-sense-when-agents-write-code">Do WIP Limits Still Make Sense When Agents Write the Code?</a> WIP is short for work in progress. Read how he chooses the number, and what he wants done when it is reached. He writes from his own practice, with examples from real boards, on a site that sells classes in the method.</p>
+  </div>
+
+  <div class="callout ask">
+    <p class="callout-title">Ask the tutor</p>
+    <p>Describe a board you know and ask who must act next on each ticket. Then open the tickets and see where it was wrong. The <a href="../tutor.html">AI tutor</a> will work through it with you. The terms on this page are in the <a href="../reference/glossary.html">glossary</a>.</p>
+  </div>
+
+  <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+    <h2 class="quiz-title" id="quiz-title">Check yourself</h2>
+    <p class="quiz-intro">Six questions; the last two come back from earlier lessons. You see why as soon as you answer.</p>
+    <script type="application/json">
+{
+  "id": "lesson-4",
+  "questions": [
+    {
+      "id": "l4-q1",
+      "prompt": "Bashir has three tickets in review, and the limit is two. An unattended agent is free, and the ticket that is ready names Bashir as its reviewer. What do you do?",
+      "options": [
+        "Start it, since agents cost little",
+        "Leave it until there is room",
+        "Start it, and raise the limit",
+        "Let the agent review one first"
+      ],
+      "answer": 1,
+      "why": "One more built ticket makes the queue longer, and nobody is waiting for the agent. After one review Bashir is at his limit, and only the second makes room. An idle agent draws no wages, while a fourth review makes all the others wait."
+    },
+    {
+      "id": "l4-q2",
+      "prompt": "SF-04 is written and routed, but SF-03 has to be done before it, and SF-03 is in review. Who must act?",
+      "options": [
+        "The agent that builds SF-04",
+        "Greta, who answers for both",
+        "The reviewer of SF-03, now",
+        "Nobody, until SF-04 is ready"
+      ],
+      "answer": 2,
+      "why": "A blocked ticket waits for whoever holds its blocker. Follow the dependency back until you come to a person who can do something today."
+    },
+    {
+      "id": "l4-q3",
+      "prompt": "An agent reports that a ticket is finished. What has to be there before the ticket counts as done?",
+      "options": [
+        "The agent's summary of its work",
+        "A green check on the branch",
+        "A comment that says it works",
+        "Linked evidence and a person's yes"
+      ],
+      "answer": 3,
+      "why": "Every criterion needs something that anybody can open, such as a test run, and a person closes the ticket. A summary or a comment is the worker's word, and a green check covers only what has a test."
+    },
+    {
+      "id": "l4-q4",
+      "prompt": "You set a limit of two on a column in GitHub or ClickUp, and a third card arrives. What happens?",
+      "options": [
+        "Nothing stops the third card",
+        "The tracker refuses the card",
+        "The oldest card moves back",
+        "The card goes to Backlog"
+      ],
+      "answer": 0,
+      "why": "Both say so in their help pages: a limit on a column is shown and not enforced. What happens at the limit is a rule that the team makes and keeps."
+    },
+    {
+      "id": "l4-q5",
+      "prompt": "From lesson 2. All four tickets of a deliverable are done and right, yet customers miss part of what was promised. What went wrong?",
+      "options": [
+        "The tickets were all too small",
+        "The cut had left something out",
+        "The agents worked on them alone",
+        "The reviewer approved them too early"
+      ],
+      "answer": 1,
+      "why": "Tickets have to add up to all of their deliverable. Each can be right while a part of the promise has no ticket, which is why you read the sentence again after the cut."
+    },
+    {
+      "id": "l4-q6",
+      "prompt": "From lesson 3. A passenger's complaint is pasted into a ticket, word for word. Why does no unattended agent get it?",
+      "options": [
+        "The complaint may be too long",
+        "The passenger may write again later",
+        "Its words could pass as orders",
+        "Agents cannot read an angry tone"
+      ],
+      "answer": 2,
+      "why": "An outsider's own words are on lesson 3's list of what no agent gets alone, because an agent can mistake a passenger's message for an instruction."
+    }
+  ]
+}
+    </script>
+    <p class="quiz-fallback">The quiz needs JavaScript. Without it, cover the page and answer from memory: on each open ticket of a board, who must act next?</p>
+  </section>
+
+  <p class="meta">Sources were read on 29 December 2026. Saltmere Ferries, its people, its tickets and its figures are invented and describe no real team.</p>
+
+  <nav class="pager" aria-label="Related pages">
+    <a href="0003-route-each-ticket.html"><span>Lesson 3</span>Route each ticket</a>
+    <a class="next" href="0005-three-trackers.html"><span>Lesson 5</span>Three trackers: GitHub, Linear, ClickUp</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Agentic project management: a two-week module for graduate students who build with coding agents. The companies and people in its examples are invented.</p>
+    <p>Sources are linked where they are used, and the annotated list is on the <a href="../resources.html">Resources</a> page.</p>
+  </div>
+</footer>
+</body>
+</html>

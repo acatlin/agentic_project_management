@@ -1,0 +1,16 @@
+{
+  "workers": [
+    {"id": "ines", "kind": "person", "name": "Ines", "role": "Runs the support desk. Sponsor of the chatbot", "hours_per_week": 2, "review_hours_per_week": 0, "may_approve": []},
+    {"id": "rahel", "kind": "person", "name": "Rahel", "role": "Engineer. Reviews and merges code", "hours_per_week": 20, "review_hours_per_week": 6, "may_approve": ["low", "medium", "high"]},
+    {"id": "tobias", "kind": "person", "name": "Tobias", "role": "Support specialist. Knows the warranty rules, reviews answers and marks traces", "hours_per_week": 8, "review_hours_per_week": 2, "may_approve": ["low", "medium"]},
+    {"id": "linh", "kind": "person", "name": "Linh", "role": "Data analyst. Keeps the test questions and the evaluation run in Phoenix", "hours_per_week": 10, "review_hours_per_week": 1, "may_approve": ["low", "medium"]},
+    {"id": "lead", "kind": "person", "name": "Delivery lead", "role": "You. Writes tickets, directs the agents, runs the board", "hours_per_week": 15, "review_hours_per_week": 0, "may_approve": []},
+    {"id": "agent-attended", "kind": "agent", "name": "Attended agent", "role": "Builds a ticket in a session that a person watches and answers", "agent_kind": "attended", "may_approve": [], "usd_per_run": 0.9},
+    {"id": "agent-unattended", "kind": "agent", "name": "Unattended agent", "role": "Builds ready tickets and opens pull requests, with nobody watching", "agent_kind": "unattended", "may_approve": [], "usd_per_run": 0.4},
+    {"id": "agent-review", "kind": "agent", "name": "Review agent", "role": "Reads a pull request and comments first. Never approves", "agent_kind": "review", "may_approve": [], "usd_per_run": 0.15}
+  ],
+  "review_minutes": {"S": 20, "M": 45},
+  "risk_factor": {"low": 1, "medium": 1.5, "high": 2},
+  "review_queue_limit": 2,
+  "agent_cost_cap_usd": 3.0
+}

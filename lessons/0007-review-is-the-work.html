@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review is the work · Agentic project management</title>
+<meta name="description" content="Lesson 7 of 10. Set up the review of an agent's pull request so that a person's hour goes where the risk is.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="../index.html">Agentic <span>project management</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#lessons" aria-current="true">Lessons</a></li>
+        <li><a href="../assignments.html">Assignments</a></li>
+        <li><a href="../tutor.html">Tutor</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../reference/glossary.html">Glossary</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+  <ol class="lesson-steps" aria-hidden="true">
+    <li class="past"></li><li aria-current="step"></li><li></li><li></li><li></li>
+  </ol>
+  <p class="eyebrow">Lesson 7 of 10 · week 2 · about 10 minutes</p>
+  <h1>Review is the work</h1>
+  <p class="lede">An agent's change arrives with clean code, passing tests and a confident description, and one person has two hours a week to say whether it is right. This lesson sets up that <a href="../reference/glossary.html#reviewer">reviewer's</a> work so that the time goes where a mistake would cost most.</p>
+
+  <div class="callout win">
+    <p class="callout-title">By the end you can</p>
+    <p>Set up the review of an agent's pull request so that a person's hour goes where the risk is.</p>
+  </div>
+
+  <h2 id="two-minutes">Two minutes on a promise about money</h2>
+  <p>Saltmere Ferries is an invented company whose chatbot answers passengers. The team plans review time from a ticket's size and its <a href="../reference/glossary.html#risk-tier">risk tier</a>. These are the reviews of its five finished tickets; SF-05 had two:</p>
+  <div class="table-wrap">
+    <table>
+      <caption>Minutes of review, planned and taken</caption>
+      <thead><tr><th scope="col">Ticket</th><th scope="col">Size and risk</th><th scope="col">Planned</th><th scope="col">Taken</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">SF-01, timetables</th><td>S, low</td><td>20</td><td>20</td></tr>
+        <tr><th scope="row">SF-02, ask for the day</th><td>M, medium</td><td>67.5</td><td>50</td></tr>
+        <tr><th scope="row">SF-05, check-in times</th><td>S, medium</td><td>30</td><td>90</td></tr>
+        <tr><th scope="row">SF-06, money back when we cancel</th><td>S, high</td><td>40</td><td>2</td></tr>
+        <tr><th scope="row">SF-08, a wrong answer mended</th><td>S, high</td><td>40</td><td>35</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Bashir approved SF-06 after two minutes. He had already spent 160 minutes on reviews that week, of a planned 120. The next day a passenger was told the wrong rule about her fare, and SF-08 had to mend it. Nobody can say that forty minutes would have found the fault. The record shows that nobody gave it forty.</p>
+
+  <h2 id="looks-finished">Why it looks finished</h2>
+  <p>An agent writes the code, the tests and the description from one reading of the ticket, so the three agree with each other. GitHub's guide opens with the result: <q><a href="https://github.blog/ai-and-ml/generative-ai/agent-pull-requests-are-everywhere-heres-how-to-review-them/">The tests passed. The code was clean. You merged it.</a></q></p>
+  <p>Researchers at Microsoft interviewed 17 developers, 12 from Microsoft itself. Participants <q><a href="https://arxiv.org/html/2606.05391">often outsourced verification to the test suite</a></q> and showed <q>signs of automation bias</q>: they trusted the agent where the subject was new to them. An approval given that way is a rubber stamp.</p>
+  <p>Agents may not be the cause. A study of 669 developers in 103 repositories saw reviews <q><a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol394-esem2026/LIPIcs.ESEM.2026.67/LIPIcs.ESEM.2026.67.pdf">become faster, less detailed, and more permissive</a></q> in the seven months after agents arrived, and the same among 228 developers without them.</p>
+
+  <h2 id="run-then-diff">The run first, then the diff</h2>
+  <p>SF-05 gives foot passengers and drivers their own check-in times. Its tests passed:</p>
+<pre><code>[3 earlier events of that day are cut]
+11:10  status    agent-unattended  In progress to In review
+16:40  review    bashir            changes requested, 55 minutes
+16:41  comment   bashir            The tests pass. I tried it by hand,
+                                   and a motorcyclist was told 15
+                                   minutes.
+16:42  status    bashir            In review to In progress
+16:52  work      agent-unattended  9 minutes, 0.22 dollars
+16:55  status    agent-unattended  In progress to In review</code></pre>
+  <p>A motorcyclist is a driver, and drivers check in 40 minutes before. Bashir found that by asking the chatbot, not by reading code. Review in this order:</p>
+  <ol>
+    <li><strong>The ticket's criteria,</strong> before anything that the agent wrote.</li>
+    <li><strong>The run.</strong> Do what a passenger would do.</li>
+    <li><strong>The tests.</strong> Which case is missing? Was one deleted or made weaker?</li>
+    <li><strong>The diff,</strong> starting where a mistake would cost most.</li>
+  </ol>
+  <p>The risk tier says how far to go. This scale is ours, not a standard:</p>
+  <ul>
+    <li><strong>Low:</strong> try it once and skim the diff.</li>
+    <li><strong>Medium:</strong> try every criterion, and one case that the ticket forgot.</li>
+    <li><strong>High:</strong> all four steps, every changed line, and somebody who knows the rule beside you.</li>
+  </ul>
+
+  <h2 id="machine-first">A machine may read first, never last</h2>
+  <p>On SF-02 a <a href="../reference/glossary.html#review-agent">review agent</a> commented before Bashir began: 5 minutes, 0.12 dollars. It clears away slips first. Claude Code's documentation says of its own automatic review, for Team and Enterprise plans: <q><a href="https://code.claude.com/docs/en/code-review">By itself, a review doesn't approve or block the pull request.</a></q> The course's <code>code-review</code> skill approves nothing either.</p>
+  <p>Three things you never hand to an agent: the approval, the trial by hand where the risk is high, and the question whether the criteria were the right ones.</p>
+  <p>For the first, GitHub stops the author (read on 29 December 2026): <q><a href="https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/approving-a-pull-request-with-required-reviews">Pull request authors cannot approve their own pull requests.</a></q> Nor can you approve one that Copilot raised because you assigned it. On Claude's Team and Enterprise plans, a team can let Claude's approval count (a public beta). In your kit, a rule in Claude Code's settings denies the commands that approve and merge. It matches their text, so another way of writing one can slip past. Under your sign-in the agent's pull request is yours, so a second person approves it or, where you work alone, you record a review yourself: what you tried, what you saw, how long it took.</p>
+
+  <h2 id="second-pass">A short queue and a second pass</h2>
+  <p>Saltmere allows two tickets in a <a href="../reference/glossary.html#review-queue">review queue</a>. When it is full, reviewing comes before building, because a reviewer with ten tickets waiting may give each of them two minutes.</p>
+  <p>When you find something, send back one finding: what you did, what you saw, what should have happened. Bashir's comment has the first two. The criteria hold the third, 40 minutes for a driver, but never say that a motorcyclist is one. The agent mends the fault. Then you run the same check again. That is a <strong><a href="../reference/glossary.html#second-pass">second pass</a></strong>.</p>
+  <p>The honest version: a review finds what the reviewer thought of trying, and proves nothing about the rest.</p>
+
+  <div class="callout ds">
+    <p class="callout-title">In your language</p>
+    <p>An agent's own tests are like a score on the training data: one author set the exam and sat it. Your trial by hand is the held-out example. It breaks down at size: a held-out set gives you a rate, and three trials give you none.</p>
+  </div>
+
+  <div class="reveal" id="l7-exercise" data-min-chars="100">
+    <p class="reveal-title">Your turn: one hour on Monday</p>
+    <p>Bashir is back on Monday 14 December with one hour for reviews. SF-11 has gone to Yolanda, and two tickets wait for him. SF-03 (M, medium) gives the sailings of the day of travel, and SF-04 cannot start without it. SF-10 (S, high) tells wheelchair users about the ramp at Varra. Yolanda built SF-10 and watched SF-03 being built, so both are his. A small ticket is planned at 20 minutes and a medium one at 45, times 1.5 for medium risk and 2 for high. What does he do with the hour?</p>
+    <label for="l7-answer">The hour, and what he leaves</label>
+    <textarea id="l7-answer" rows="8"></textarea>
+    <p class="reveal-hint">The button unlocks once you have written a few lines. Writing it first is what makes the worked answer stick.</p>
+    <button type="button" class="button" data-reveal hidden>Compare with a worked answer</button>
+    <div class="reveal-answer">
+      <p>SF-10 first, for its full 40 minutes (20 x 2): a mistake there can hurt somebody. SF-03 needs 67.5 minutes (45 x 1.5), and 20 are left. He spends them on the run, not on the diff: he asks the chatbot about the three journeys in its criteria and writes down what he saw. If one answer is wrong, the finding goes back today. It depends on the release: if everything waits for SF-04, he may start with SF-03.</p>
+    </div>
+  </div>
+
+  <div class="callout source">
+    <p class="callout-title">Read this next · 9 minutes</p>
+    <p><a href="https://github.blog/ai-and-ml/generative-ai/agent-pull-requests-are-everywhere-heres-how-to-review-them/">Agent pull requests are everywhere. Here's how to review them</a>, by Andrea Griffiths, 7 May 2026, all of it. It lists the warning signs in an agent's change, with a plan for ten minutes of review. GitHub sells such an agent and hosts the pull requests, so take the list and test the promise. Ask which of its signs would have caught the motorcyclist.</p>
+  </div>
+
+  <div class="callout ask">
+    <p class="callout-title">Ask the tutor</p>
+    <p>Paste the description of a pull request, your own or a public one, and let the <a href="../tutor.html">AI tutor</a> defend it while you ask for evidence. The terms on this page are in the <a href="../reference/glossary.html">glossary</a>.</p>
+  </div>
+
+  <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+    <h2 class="quiz-title" id="quiz-title">Check yourself</h2>
+    <p class="quiz-intro">Six questions; the last two come back from earlier lessons. You see why as soon as you answer.</p>
+    <script type="application/json">
+{
+  "id": "lesson-7",
+  "questions": [
+    {
+      "id": "l7-q1",
+      "prompt": "An agent's pull request has clean code, passing tests and a clear description. What do you read first?",
+      "options": [
+        "The ticket's acceptance criteria",
+        "The pull request's description",
+        "The longest changed file",
+        "The test run's summary"
+      ],
+      "answer": 0,
+      "why": "Read what was asked for before you read what the agent says it did. The description, the tests and the code come from one author, and they agree with each other even where all of them miss the same case."
+    },
+    {
+      "id": "l7-q2",
+      "prompt": "Two changes wait for you. One mends a spelling mistake on the help page, and one changes what passengers get back. You have thirty minutes. How do you share them out?",
+      "options": [
+        "Fifteen minutes for each one",
+        "Nearly all for the money",
+        "The older change gets everything",
+        "The longer diff gets more"
+      ],
+      "answer": 1,
+      "why": "Depth follows risk. A spelling mistake is undone in a minute, and a wrong promise about money is undone only with money. The age of a change and the length of its diff say nothing about what a mistake would cost."
+    },
+    {
+      "id": "l7-q3",
+      "prompt": "A review agent has read a high-risk change and found nothing. What does that tell you?",
+      "options": [
+        "The change may be merged",
+        "A person can skim it",
+        "The first reading is done",
+        "The criteria were complete ones"
+      ],
+      "answer": 2,
+      "why": "An automatic first review clears away slips before a person starts. Its silence is no approval, and it cannot say whether the criteria were the right ones, so the person's review still lies ahead at its full depth."
+    },
+    {
+      "id": "l7-q4",
+      "prompt": "You work alone on GitHub, and the agent opened its pull request under your sign-in. How do you leave a review that somebody can check later?",
+      "options": [
+        "Let the agent approve it",
+        "Approve it from your account",
+        "Merge it and say nothing",
+        "Record your own dated review"
+      ],
+      "answer": 3,
+      "why": "GitHub lets nobody approve a pull request that was opened under their own account, and the agent's counts as yours. A note on the pull request, with what you tried, what you saw and how long it took, is a record that a second person can check."
+    },
+    {
+      "id": "l7-q5",
+      "prompt": "From lesson 1. Three agents build your tickets side by side, and your team wants to finish more each week. Whose hours do you plan first?",
+      "options": [
+        "The people who check results",
+        "The agents that build tickets",
+        "The client who asks questions",
+        "The person who writes prompts"
+      ],
+      "answer": 0,
+      "why": "Agents made building cheap and parallel, and people still do the checking. The hours of those who check decide how much can be finished, however many agents build."
+    },
+    {
+      "id": "l7-q6",
+      "prompt": "From lesson 3. Yolanda sat beside an agent, answered its questions, and the ticket is ready for review. Who reviews it at Saltmere?",
+      "options": [
+        "Yolanda, who knows it best",
+        "Somebody who did not watch",
+        "A second agent, freshly started",
+        "Nobody, because Yolanda was there"
+      ],
+      "answer": 1,
+      "why": "At Saltmere whoever answered the agent's questions does not review the result, because they have already seen the work as the agent showed it. An agent may comment first, but the approval belongs to a person who comes to the result fresh."
+    }
+  ]
+}
+    </script>
+    <p class="quiz-fallback">The quiz needs JavaScript. Without it, cover the page and answer from memory: in which order do you review an agent's change, how does the risk tier change the depth, and what do you never hand to an agent?</p>
+  </section>
+
+  <p class="meta">Sources were read on 29 December 2026. The skill comes in a plugin that updates itself, and was read that day in version 1.3.1. Saltmere Ferries, its people, its tickets and its figures are invented and describe no real team.</p>
+
+  <nav class="pager" aria-label="Related pages">
+    <a href="0006-the-life-of-a-ticket.html"><span>Lesson 6</span>The life of a ticket</a>
+    <a class="next" href="0008-findings-become-tickets.html"><span>Lesson 8</span>Findings become tickets</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Agentic project management: a two-week module for graduate students who build with coding agents. The companies and people in its examples are invented.</p>
+    <p>Sources are linked where they are used, and the annotated list is on the <a href="../resources.html">Resources</a> page.</p>
+  </div>
+</footer>
+</body>
+</html>

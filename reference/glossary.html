@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary · Agentic project management</title>
+<meta name="description" content="Every term of a module on managing work that people and AI agents do together, each with one meaning, the other names that sources use for it, and, for nearly all, the lesson, the page or the part of the kit that teaches it.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="../index.html">Agentic <span>project management</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#lessons">Lessons</a></li>
+        <li><a href="../assignments.html">Assignments</a></li>
+        <li><a href="../tutor.html">Tutor</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../reference/glossary.html" aria-current="page">Glossary</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+  <p class="eyebrow">Reference</p>
+  <h1>Glossary</h1>
+  <p class="lede">The terms of the module, each with one meaning. The lessons, the assignments, the kit and the tutor use them this way, so that a word never shifts under you. Where other writers use another name for the same thing, it is given here, once.</p>
+
+  <h2 id="workers">Who does the work, and who answers for it</h2>
+  <dl class="glossary">
+    <dt id="agentic-project-management">Agentic project management</dt>
+    <dd>Managing work that is done partly by people and partly by AI agents. <span class="see">Lesson <a href="../lessons/0001-two-kinds-of-worker.html">1</a>.</span></dd>
+
+    <dt id="worker">Worker</dt>
+    <dd>Whoever builds a ticket: a person or an agent. <span class="see">Lesson <a href="../lessons/0001-two-kinds-of-worker.html">1</a>.</span></dd>
+
+    <dt id="kind-of-worker">Kind of worker</dt>
+    <dd>One of three: a person, an attended agent or an unattended agent, written in the files as <code>person</code>, <code>agent-attended</code> and <code>agent-unattended</code>. Lesson 1's title counts two, people and agents; a board needs all three, because who watches an agent decides what it may be given. <span class="see">Lessons <a href="../lessons/0001-two-kinds-of-worker.html">1</a>, <a href="../lessons/0003-route-each-ticket.html">3</a>.</span></dd>
+
+    <dt id="attended-agent">Attended agent</dt>
+    <dd>A coding agent in a session that a person watches and answers. <span class="see">The course's agent skills say <q>HITL</q>, human in the loop: a person is in the exchange. Lessons <a href="../lessons/0001-two-kinds-of-worker.html">1</a>, <a href="../lessons/0003-route-each-ticket.html">3</a>.</span></dd>
+
+    <dt id="unattended-agent">Unattended agent</dt>
+    <dd>A coding agent that takes a ready ticket and comes back with a pull request, with nobody watching. <span class="see">The same skills say <q>AFK</q>, away from the keyboard: the agent works alone. Sources also say <q>background agent</q> or <q>autonomous agent</q>. Lessons <a href="../lessons/0001-two-kinds-of-worker.html">1</a>, <a href="../lessons/0003-route-each-ticket.html">3</a>.</span></dd>
+
+    <dt id="review-agent">Review agent</dt>
+    <dd>An agent that reads a pull request and comments on it before a person does. It never approves, and it is never a ticket's worker or its reviewer. <span class="see">Lesson <a href="../lessons/0007-review-is-the-work.html">7</a>.</span></dd>
+
+    <dt id="responsible">Responsible</dt>
+    <dd>Doing the work. A person can be responsible for a ticket, and so can an agent. <span class="see">Lesson <a href="../lessons/0001-two-kinds-of-worker.html">1</a>.</span></dd>
+
+    <dt id="accountable">Accountable</dt>
+    <dd>Answering for the result, whoever did the work. Only a person can be accountable, and never an agent. <span class="see">Lessons <a href="../lessons/0001-two-kinds-of-worker.html">1</a>, <a href="../lessons/0010-people-in-the-loop.html">10</a>.</span></dd>
+
+    <dt id="accountable-person">Accountable person</dt>
+    <dd>The one person who answers for a ticket's result. Every ticket has exactly one, named on the ticket. <span class="see">Lessons <a href="../lessons/0001-two-kinds-of-worker.html">1</a>, <a href="../lessons/0010-people-in-the-loop.html">10</a>.</span></dd>
+
+    <dt id="reviewer">Reviewer</dt>
+    <dd>The person who checks a ticket's result against its acceptance criteria and may approve it: always a person, and never the ticket's worker. In the lessons' example the team also rules out the person who sat with an attended agent. <span class="see">Lessons <a href="../lessons/0003-route-each-ticket.html">3</a>, <a href="../lessons/0007-review-is-the-work.html">7</a>.</span></dd>
+  </dl>
+
+  <p><strong>What staffs each kind of agent today.</strong> The three kinds are this module's own words. What can fill them comes from Claude Code's documentation, as read on 29 December 2026. An attended agent is an interactive session that a person reads and answers. An unattended agent is a <a href="https://code.claude.com/docs/en/agent-view">background session</a>, a <a href="https://code.claude.com/docs/en/claude-code-on-the-web">cloud session</a>, a <a href="https://code.claude.com/docs/en/routines">cloud scheduled task</a>, a <a href="https://code.claude.com/docs/en/github-actions">mention on GitHub</a>, or a <a href="https://code.claude.com/docs/en/headless">non-interactive run</a> in a script. A review agent is a review <a href="https://code.claude.com/docs/en/skills">skill</a> run in a session, or <a href="https://code.claude.com/docs/en/code-review">automatic review on GitHub</a> where the plan has it. Whether an agent is attended depends on the <a href="https://code.claude.com/docs/en/permission-modes">permission mode</a> as much as on who sits there: a session that asks for nothing, with nobody reading, is unattended.</p>
+
+  <h2 id="work">The work, cut into tickets</h2>
+  <dl class="glossary">
+    <dt id="release">Release</dt>
+    <dd>What a team finishes and hands over at one time. It is made of deliverables. <span class="see">Lesson <a href="../lessons/0002-break-the-work-down.html">2</a>.</span></dd>
+
+    <dt id="deliverable">Deliverable</dt>
+    <dd>A part of a release that a customer or the team would recognise as a thing. It names a result, not an activity. <span class="see">Lesson <a href="../lessons/0002-break-the-work-down.html">2</a>.</span></dd>
+
+    <dt id="work-breakdown">Work breakdown</dt>
+    <dd>A release cut into its deliverables, and each deliverable cut into its tickets. <span class="see">Sources also say <q>work breakdown structure</q> or <q>WBS</q>. Lesson <a href="../lessons/0002-break-the-work-down.html">2</a>.</span></dd>
+
+    <dt id="hundred-percent-rule">The 100 percent rule</dt>
+    <dd>The tickets under a deliverable add up to all of it, and to no more. A missing piece breaks the rule, and so does an extra one. <span class="see">Lesson <a href="../lessons/0002-break-the-work-down.html">2</a>.</span></dd>
+
+    <dt id="ticket">Ticket</dt>
+    <dd>One piece of work with acceptance criteria. <span class="see">GitHub and Linear say <q>issue</q>; ClickUp says <q>task</q>. Lesson <a href="../lessons/0002-break-the-work-down.html">2</a>.</span></dd>
+
+    <dt id="sub-ticket">Sub-ticket</dt>
+    <dd>A ticket that a tracker keeps inside another ticket. The module uses the word only when it names a tracker's feature. <span class="see">GitHub and Linear say <q>sub-issue</q>; ClickUp says <q>subtask</q>. Lesson <a href="../lessons/0005-three-trackers.html">5</a>.</span></dd>
+
+    <dt id="acceptance-criteria">Acceptance criteria</dt>
+    <dd>The statements that must be true before a ticket's result is accepted. Each can be checked by running something or by looking. <span class="see">Lesson <a href="../lessons/0002-break-the-work-down.html">2</a>.</span></dd>
+
+    <dt id="out-of-scope">Out of scope</dt>
+    <dd>What a ticket leaves out on purpose, written on the ticket. It keeps a willing worker from building more than was asked for. <span class="see">Lesson <a href="../lessons/0002-break-the-work-down.html">2</a>.</span></dd>
+
+    <dt id="evidence">Evidence</dt>
+    <dd>What shows that an acceptance criterion is met: a test run, a trace, a file or a screen. It is linked from the ticket, and where not everybody can open the link, as with a trace, the ticket also says in words what it shows. <span class="see">Lessons <a href="../lessons/0002-break-the-work-down.html">2</a>, <a href="../lessons/0006-the-life-of-a-ticket.html">6</a>.</span></dd>
+
+    <dt id="definition-of-ready">Definition of ready</dt>
+    <dd>What must be true of any ticket before a worker may take it. A team writes it once and holds every ticket to it. <span class="see">Lesson <a href="../lessons/0002-break-the-work-down.html">2</a>.</span></dd>
+
+    <dt id="definition-of-done">Definition of done</dt>
+    <dd>What must be true of any ticket before it counts as done. Here it always asks for linked evidence, and for a person who closes the ticket. <span class="see">Lesson <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a>.</span></dd>
+
+    <dt id="size">Size</dt>
+    <dd>How much a ticket asks for: S, M or L. An S or an M fits one sitting to build and one sitting to review, and an L is split before it starts. <span class="see">Lesson <a href="../lessons/0002-break-the-work-down.html">2</a>.</span></dd>
+  </dl>
+
+  <h2 id="routing-terms">Routing</h2>
+  <dl class="glossary">
+    <dt id="risk-tier">Risk tier</dt>
+    <dd>Low, medium or high: set by what breaks if the ticket is wrong and by what it costs to undo. <span class="see">Lesson <a href="../lessons/0003-route-each-ticket.html">3</a>.</span></dd>
+
+    <dt id="routing">Routing</dt>
+    <dd>Deciding who builds a ticket and who reviews it. The worker comes out as an unattended agent, an attended agent or a person, or as nobody yet, when the ticket must go back first. <span class="see">Lesson <a href="../lessons/0003-route-each-ticket.html">3</a>.</span></dd>
+
+    <dt id="four-routing-questions">The four routing questions</dt>
+    <dd>In this order: whether a fresh session could build the ticket with nothing more to ask; whether the result can be checked cheaply; what breaks if it is wrong, and whether that can be undone; and whether it holds a decision that belongs to a person. <span class="see">Lesson <a href="../lessons/0003-route-each-ticket.html">3</a>.</span></dd>
+
+    <dt id="triage-label">Triage label</dt>
+    <dd>One of the five labels that the course's agent skills use: <code>needs-triage</code>, <code>needs-info</code>, <code>ready-for-agent</code>, <code>ready-for-human</code> and <code>wontfix</code>. The label <code>ready-for-agent</code> marks an unattended agent's ticket and nothing else, so a ticket that a person builds, alone or with an attended agent, carries <code>ready-for-human</code>, and its <code>Worker</code> line says which of the two. <span class="see">Lesson <a href="../lessons/0003-route-each-ticket.html">3</a>.</span></dd>
+  </dl>
+
+  <h2 id="board-terms">The board</h2>
+  <p>The five statuses stand here in the order in which a ticket meets them. The files write them as <code>backlog</code>, <code>ready</code>, <code>in_progress</code>, <code>in_review</code> and <code>done</code>.</p>
+  <dl class="glossary">
+    <dt id="board">Board</dt>
+    <dd>A tracker's view of its tickets by status. <span class="see">Lesson <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a>.</span></dd>
+
+    <dt id="status">Status</dt>
+    <dd>Where a ticket stands: one of five, and each but Done says who must act. On a student's GitHub Projects board the Status field carries these five names, once the student has renamed Todo to Ready and added Backlog and In review. <span class="see">Lesson <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a>.</span></dd>
+
+    <dt id="backlog">Backlog</dt>
+    <dd>The status of a ticket that may not start yet. It is not written in full, it waits for something, or it does not fit into its reviewer's week. <span class="see">Lesson <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a>.</span></dd>
+
+    <dt id="ready">Ready</dt>
+    <dd>The status of a ticket that can be started. A worker may pull it, and its label says whether an agent may take it with nobody watching. <span class="see">Lesson <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a>.</span></dd>
+
+    <dt id="in-progress">In progress</dt>
+    <dd>The status of a ticket that its worker is building. <span class="see">Lesson <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a>.</span></dd>
+
+    <dt id="in-review">In review</dt>
+    <dd>The status of a ticket that is built and waits for a person. Its reviewer must act. <span class="see">Lesson <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a>.</span></dd>
+
+    <dt id="done">Done</dt>
+    <dd>The status of a ticket that a person has closed, with its evidence linked. <span class="see">Lesson <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a>.</span></dd>
+
+    <dt id="pull">Pull</dt>
+    <dd>A worker takes the next ready ticket when there is room for it. Nobody pushes work into a column that is full. <span class="see">Lesson <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a>.</span></dd>
+
+    <dt id="limit-on-work-in-progress">Limit on work in progress</dt>
+    <dd>The most tickets that a team lets stand in one status at a time. Once it is reached, something has to be finished before anything new is started. <span class="see">Sources say <q>WIP limit</q>. Lesson <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a>.</span></dd>
+
+    <dt id="review-queue">Review queue</dt>
+    <dd>The tickets that are in review. <span class="see">Lessons <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a>, <a href="../lessons/0007-review-is-the-work.html">7</a>.</span></dd>
+
+    <dt id="review-arithmetic">The review arithmetic</dt>
+    <dd>The minutes of review that the tickets demand, set against the hours that the reviewers have. It says how much a team can finish, however fast its agents build. <span class="see">Lesson <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a>.</span></dd>
+
+    <dt id="dependency">Dependency</dt>
+    <dd>A tie between two tickets: one cannot start until the other, its blocker, is done. <span class="see">Lesson <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a>.</span></dd>
+
+    <dt id="blocked">Blocked</dt>
+    <dd>Said of a ticket whose blocker is not done. <span class="see">Lesson <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a>.</span></dd>
+
+    <dt id="frontier">The frontier</dt>
+    <dd>The ready tickets with no open blocker: everything that could be started now. <span class="see">The word comes from the course's agent skills. Lesson <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a>.</span></dd>
+
+    <dt id="stale-ticket">Stale ticket</dt>
+    <dd>A ticket in progress or in review to which nothing has happened for five days. <span class="see">Lesson <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a>.</span></dd>
+
+    <dt id="tracker">Tracker</dt>
+    <dd>The product that holds a team's tickets, such as GitHub, Linear or ClickUp. <span class="see">Lesson <a href="../lessons/0005-three-trackers.html">5</a>.</span></dd>
+
+    <dt id="system-of-record">System of record</dt>
+    <dd>The one place whose status counts when two places disagree. <span class="see">Lesson <a href="../lessons/0006-the-life-of-a-ticket.html">6</a>.</span></dd>
+
+    <dt id="mcp-server">MCP server</dt>
+    <dd>A program that offers an agent a list of named tools for reading and changing a product's data, such as a tracker's tickets. MCP stands for Model Context Protocol, the open standard that such servers follow. <span class="see">Lesson <a href="../lessons/0005-three-trackers.html">5</a>.</span></dd>
+
+    <dt id="webhook">Webhook</dt>
+    <dd>A message that a product sends to an address of yours when something in it changes, such as a ticket's status. It reports changes from the day you start to listen, and none from before. <span class="see">The page <a href="trackers.html">on the three trackers</a>.</span></dd>
+  </dl>
+
+  <h2 id="tracker-words">The trackers' own words</h2>
+  <p>You will meet these three on the trackers' screens. They are the products' words and not terms of this module, which says worker, reviewer and accountable person, and status.</p>
+  <dl class="glossary">
+    <dt id="assignee">Assignee</dt>
+    <dd>GitHub's, Linear's and ClickUp's word for whoever the tracker names on a ticket. On GitHub and in ClickUp some agents can be the assignee; in Linear the assignee is always a person. <span class="see">Lesson <a href="../lessons/0005-three-trackers.html">5</a>.</span></dd>
+
+    <dt id="delegate">Delegate</dt>
+    <dd>Linear's word for the agent that works a ticket on its assignee's behalf. <span class="see">Lesson <a href="../lessons/0005-three-trackers.html">5</a>.</span></dd>
+
+    <dt id="status-field">Status field</dt>
+    <dd>GitHub's name for the setting that says which column of a Projects board a card stands in. The newer issue status, which the issue itself carries, was in public preview on 29 December 2026 and is not used in this module. <span class="see">Lesson <a href="../lessons/0005-three-trackers.html">5</a>.</span></dd>
+  </dl>
+
+  <h2 id="life">The life of a ticket</h2>
+  <dl class="glossary">
+    <dt id="life-of-a-ticket">The life of a ticket</dt>
+    <dd>The steps that a ticket goes through, from its specification to the evidence that closes it. <span class="see">Sources also say <q>lifecycle</q>. Lesson <a href="../lessons/0006-the-life-of-a-ticket.html">6</a>.</span></dd>
+
+    <dt id="gate">Gate</dt>
+    <dd>A step that only a named kind of worker may pass, on stated evidence. <span class="see">Lesson <a href="../lessons/0006-the-life-of-a-ticket.html">6</a>.</span></dd>
+
+    <dt id="rubber-stamp">Rubber stamp</dt>
+    <dd>An approval given without the checking that it stands for. On a board it looks like any other approval. <span class="see">Lesson <a href="../lessons/0007-review-is-the-work.html">7</a>.</span></dd>
+
+    <dt id="automation-bias">Automation bias</dt>
+    <dd>Trusting what an automated tool produces too readily, and so checking it less than it needs. <span class="see">Lesson <a href="../lessons/0007-review-is-the-work.html">7</a>.</span></dd>
+
+    <dt id="trace">Trace</dt>
+    <dd>The record of one request through the chatbot. <span class="see">Lesson <a href="../lessons/0008-findings-become-tickets.html">8</a>.</span></dd>
+
+    <dt id="span">Span</dt>
+    <dd>One step of a trace: the search, the writing of the answer. <span class="see">Lesson <a href="../lessons/0008-findings-become-tickets.html">8</a>.</span></dd>
+
+    <dt id="mark">Mark</dt>
+    <dd>A judgement attached to one span of a trace: a label, and a reason where its maker wrote one. It is made by a person, by a check in code or by a model, and the record says which. <span class="see">Phoenix, the tool that keeps the traces in this module, says <q>annotation</q>. Lesson <a href="../lessons/0008-findings-become-tickets.html">8</a>.</span></dd>
+
+    <dt id="finding">Finding</dt>
+    <dd>Something a check turns up that the build or the specification does not yet handle. <span class="see">Lesson <a href="../lessons/0008-findings-become-tickets.html">8</a>.</span></dd>
+
+    <dt id="second-pass">Second pass</dt>
+    <dd>One finding goes back to the agent as an issue, and the same check is run again. <span class="see">Lessons <a href="../lessons/0007-review-is-the-work.html">7</a>, <a href="../lessons/0008-findings-become-tickets.html">8</a>.</span></dd>
+  </dl>
+
+  <h2 id="measures">The measures</h2>
+  <p>All of them are read from the events on a board. The durations are hours by the clock, so they count nights and weekends too.</p>
+  <dl class="glossary">
+    <dt id="time-in-status">Time in status</dt>
+    <dd>How long a ticket has stood in each of the five statuses. <span class="see">Lesson <a href="../lessons/0009-measure-the-flow.html">9</a>.</span></dd>
+
+    <dt id="cycle-time">Cycle time</dt>
+    <dd>The time from a ticket's first entry into In progress to its last entry into Done. <span class="see">Lesson <a href="../lessons/0009-measure-the-flow.html">9</a>.</span></dd>
+
+    <dt id="lead-time">Lead time</dt>
+    <dd>The time from a ticket's creation to its last entry into Done. <span class="see">Lesson <a href="../lessons/0009-measure-the-flow.html">9</a>.</span></dd>
+
+    <dt id="review-wait">Review wait</dt>
+    <dd>The time from a ticket's entry into In review to the next review. A ticket that comes back for review waits again, and its waits are added up. <span class="see">Lesson <a href="../lessons/0009-measure-the-flow.html">9</a>.</span></dd>
+
+    <dt id="rework">Rework</dt>
+    <dd>The times a ticket goes from In review back to In progress, plus the times it leaves Done. It is the name of a measure, and not another word for a <a href="#second-pass">second pass</a>. <span class="see">Lesson <a href="../lessons/0009-measure-the-flow.html">9</a>.</span></dd>
+
+    <dt id="throughput">Throughput</dt>
+    <dd>The number of tickets that are done in a week. <span class="see">Lesson <a href="../lessons/0009-measure-the-flow.html">9</a>.</span></dd>
+
+    <dt id="cost-of-a-ticket">Cost of a ticket</dt>
+    <dd>The agents' dollars and the people's minutes that a ticket took. The two are kept apart, because a ticket that was cheap to build can still take a reviewer's afternoon. <span class="see">Lesson <a href="../lessons/0009-measure-the-flow.html">9</a>.</span></dd>
+  </dl>
+
+  <h2 id="checking">Checks, and why they fail</h2>
+  <p>When a check fails, sort the failure before you mend anything. In week 1 it is a board fault, a plan fault, a record fault or a wrong check. In week 2 it is a tool fault, a record fault, a definition gap or a wrong check.</p>
+  <dl class="glossary">
+    <dt id="board-check">Board check</dt>
+    <dd>One claim that a board must satisfy, with the words of the company's own documents that justify it. <span class="see">The kit's <code>world/README.md</code>, and <a href="../assignments.html">assignment 1</a>. Lesson <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a> shows two of them run.</span></dd>
+
+    <dt id="audit">Audit</dt>
+    <dd>One run of every board check over a board. It says which claims hold, and which tickets break the others. <span class="see">Lesson <a href="../lessons/0004-a-board-that-says-who-acts.html">4</a>.</span></dd>
+
+    <dt id="flow-question">Flow question</dt>
+    <dd>One question about a board's history, with the answer that is expected. <span class="see">The kit's <code>world/README.md</code>, and <a href="../assignments.html">assignments 4 and 6</a>. Lesson <a href="../lessons/0009-measure-the-flow.html">9</a> teaches the measures that the questions ask about.</span></dd>
+
+    <dt id="answers-run">Answers run</dt>
+    <dd>One run of every flow question through the tools that measure the board. It sets each answer beside the expected one. <span class="see"><a href="../assignments.html">Assignment 6</a>.</span></dd>
+
+    <dt id="board-fault">Board fault</dt>
+    <dd>The check failed because a ticket is wrong. <span class="see">The kit's <code>docs/findings.md</code>. <a href="../assignments.html">Assignment 3</a>.</span></dd>
+
+    <dt id="plan-fault">Plan fault</dt>
+    <dd>The check failed because a rule of the staffing plan is wrong, or says nothing about the case. <span class="see">The kit's <code>docs/findings.md</code>. <a href="../assignments.html">Assignment 3</a>.</span></dd>
+
+    <dt id="record-fault">Record fault</dt>
+    <dd>The check failed because the record does not show what is true: the export in week 1, the history in week 2. <span class="see">The kit's <code>docs/findings.md</code>. <a href="../assignments.html">Assignments 3 and 6</a>.</span></dd>
+
+    <dt id="tool-fault">Tool fault</dt>
+    <dd>The check failed because the code works the answer out wrongly. <span class="see">The kit's <code>docs/findings.md</code>. <a href="../assignments.html">Assignment 6</a>.</span></dd>
+
+    <dt id="definition-gap">Definition gap</dt>
+    <dd>The check failed because the measure's definition does not say what to do with the case. <span class="see">The kit's <code>docs/findings.md</code>. <a href="../assignments.html">Assignment 6</a>.</span></dd>
+
+    <dt id="wrong-check">Wrong check</dt>
+    <dd>The check failed, or passed, and should not have. The check needs mending, and not the thing that it looked at. <span class="see">The kit's <code>docs/findings.md</code>. <a href="../assignments.html">Assignments 3 and 6</a>.</span></dd>
+  </dl>
+
+  <h2 id="documents">What a manager writes</h2>
+  <dl class="glossary">
+    <dt id="staffing-plan">Staffing plan</dt>
+    <dd>How the work of a release is shared out between people and agents: what is delivered, the rule for routing, what ready and done mean, the limits and the order. <span class="see">Written in <a href="../assignments.html">assignment 1</a>, in the kit's <code>docs/staffing-plan.md</code>. Lesson <a href="../lessons/0003-route-each-ticket.html">3</a> teaches the routing that it rules on.</span></dd>
+
+    <dt id="working-agreement">Working agreement</dt>
+    <dd>What a team of people and agents has agreed: who is accountable, who may approve what, and what an agent may never do. <span class="see">Lesson <a href="../lessons/0010-people-in-the-loop.html">10</a>.</span></dd>
+
+    <dt id="status-report">Status report</dt>
+    <dd>What is done, with its evidence, what waits and on whom, the risks, and what is asked for. In this module every claim in it can be opened. <span class="see">Written in <a href="../assignments.html">assignment 6</a>. Lesson <a href="../lessons/0010-people-in-the-loop.html">10</a>.</span></dd>
+  </dl>
+
+  <h2 id="homework-terms">The course's own words</h2>
+  <dl class="glossary">
+    <dt id="homework">Homework</dt>
+    <dd>A week's three assignments taken together, done in order. <span class="see"><a href="../assignments.html">Assignments</a>.</span></dd>
+
+    <dt id="assignment">Assignment</dt>
+    <dd>One of the three ordered parts of a week's homework: specify, direct or check. <span class="see"><a href="../assignments.html">Assignments</a>.</span></dd>
+
+    <dt id="video-explainer">Video explainer</dt>
+    <dd>A recording of three to seven minutes, screen and voice, that ends a week's homework. It shows the work, the evidence, and what changed between the first pass and the second. <span class="see"><a href="../assignments.html">Assignments</a>.</span></dd>
+
+    <dt id="class-meeting">Class meeting</dt>
+    <dd>The hour a week in which the instructor teaches from that week's deck. Coming live is optional, and the meeting is recorded.</dd>
+
+    <dt id="teaching-deck">Teaching deck</dt>
+    <dd>The slides from which the instructor teaches a week's class meeting.</dd>
+  </dl>
+
+  <div class="callout ask">
+    <p class="callout-title">Not sure you have it?</p>
+    <p>A definition you can repeat is not yet a concept you can use. The <a href="../tutor.html">AI tutor</a> will ask you to predict something with it.</p>
+  </div>
+
+  <p class="meta">What the page says about Claude Code, GitHub, Linear and Phoenix was read in their own documentation on 29 December 2026. The rest are this module's own definitions. The companies in the module's examples are invented.</p>
+
+  <nav class="pager" aria-label="Related pages">
+    <a href="integration.html"><span>Reference</span>One ticket, four tools</a>
+    <a class="next" href="looking-ahead.html"><span>Then</span>Looking ahead</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Agentic project management: a two-week module for graduate students who build with coding agents. The companies and people in its examples are invented.</p>
+    <p>Sources are linked where they are used, and the annotated list is on the <a href="../resources.html">Resources</a> page.</p>
+  </div>
+</footer>
+</body>
+</html>

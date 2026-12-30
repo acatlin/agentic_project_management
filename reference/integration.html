@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One ticket, four tools · Agentic project management</title>
+<meta name="description" content="How ClickUp, GitHub, the course's agent skills and Phoenix fit together around one change to a chatbot, and what each joint between them needs.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="../index.html">Agentic <span>project management</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#lessons">Lessons</a></li>
+        <li><a href="../assignments.html">Assignments</a></li>
+        <li><a href="../tutor.html">Tutor</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../reference/glossary.html">Glossary</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+  <p class="eyebrow">Reference · how the parts fit</p>
+  <h1>One ticket, four tools</h1>
+  <p class="lede">One change to a chatbot that answers from documents can pass through four tools: ClickUp for the ticket, GitHub for the code, an agent for the work, and Phoenix for the evidence. This page follows one change, and says what each joint between two tools needs.</p>
+
+  <p>The steps and their gates are in <a href="../lessons/0006-the-life-of-a-ticket.html">lesson 6</a>. The example is Velorie Cycles, an invented shop that sells bicycles online.</p>
+
+  <figure>
+    <svg class="diagram" viewBox="0 0 620 336" role="img" aria-label="ClickUp stands in the middle and holds the ticket and its status. Four numbered joints connect it. One: the task's number ties it to GitHub, which holds the branch, the pull request, the review and the merge. Two: the agent, Claude Code with the course's skills, reads the ticket and proposes. Three: a failing mark in Phoenix, which holds a trace of each answer, becomes a ticket. Four: each move of the card, kept, becomes the report, which is a file. Two grey arrows show the work: the agent builds in GitHub, and the changed chatbot answers again in Phoenix.">
+      <defs>
+        <marker id="int-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker>
+        <marker id="int-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="arrowhead-accent" d="M0 0L10 5L0 10z"/></marker>
+      </defs>
+      <rect class="box" x="10" y="12" width="172" height="80" rx="6"/>
+      <text class="t-strong" x="96" y="38" text-anchor="middle">GitHub</text>
+      <text class="t-small" x="96" y="58" text-anchor="middle">branch, pull request,</text>
+      <text class="t-small" x="96" y="75" text-anchor="middle">review, merge</text>
+
+      <rect class="box" x="438" y="12" width="172" height="80" rx="6"/>
+      <text class="t-strong" x="524" y="38" text-anchor="middle">The agent</text>
+      <text class="t-small" x="524" y="58" text-anchor="middle">Claude Code with</text>
+      <text class="t-small" x="524" y="75" text-anchor="middle">the course's skills</text>
+
+      <rect class="box-accent" x="224" y="122" width="172" height="92" rx="6"/>
+      <text class="t-strong" x="310" y="150" text-anchor="middle">ClickUp</text>
+      <text class="t-small" x="310" y="171" text-anchor="middle">the ticket, its status</text>
+      <text class="t-accent" x="310" y="195" text-anchor="middle">system of record</text>
+
+      <rect class="box" x="10" y="244" width="172" height="80" rx="6"/>
+      <text class="t-strong" x="96" y="270" text-anchor="middle">Phoenix</text>
+      <text class="t-small" x="96" y="290" text-anchor="middle">a trace of each answer,</text>
+      <text class="t-small" x="96" y="307" text-anchor="middle">and the marks</text>
+
+      <rect class="box-plain" x="438" y="244" width="172" height="80" rx="6"/>
+      <text class="t-strong" x="524" y="270" text-anchor="middle">The report</text>
+      <text class="t-small" x="524" y="290" text-anchor="middle">a file,</text>
+      <text class="t-small" x="524" y="307" text-anchor="middle">no fifth tool</text>
+
+      <path class="line" d="M438 44H184" marker-end="url(#int-arrow)"/>
+      <text class="t-small" x="310" y="36" text-anchor="middle">builds there</text>
+      <path class="line" d="M24 92V242" marker-end="url(#int-arrow)"/>
+      <text class="t-small" x="32" y="165">the chatbot,</text>
+      <text class="t-small" x="32" y="181">asked again</text>
+
+      <path class="line-accent" d="M224 142H124V94" marker-end="url(#int-arrow-accent)"/>
+      <text class="t-accent" x="134" y="116">1</text>
+      <text class="t-small" x="146" y="116">the task's</text>
+      <text class="t-small" x="146" y="131">number</text>
+
+      <path class="line-accent" d="M496 92V142H398" marker-end="url(#int-arrow-accent)"/>
+      <text class="t-accent" x="408" y="116">2</text>
+      <text class="t-small" x="420" y="116">reads, and</text>
+      <text class="t-small" x="420" y="131">proposes</text>
+
+      <path class="line-accent" d="M124 244V196H222" marker-end="url(#int-arrow-accent)"/>
+      <text class="t-accent" x="134" y="215">3</text>
+      <text class="t-small" x="146" y="215">a failing</text>
+      <text class="t-small" x="146" y="230">mark</text>
+
+      <path class="line-accent" d="M396 196H496V242" marker-end="url(#int-arrow-accent)"/>
+      <text class="t-accent" x="408" y="215">4</text>
+      <text class="t-small" x="420" y="215">each move,</text>
+      <text class="t-small" x="420" y="230">kept</text>
+    </svg>
+    <figcaption>The four joints are numbered. The grey arrows are the work itself.</figcaption>
+  </figure>
+
+  <h2 id="one-change">The life of one change</h2>
+  <p>A customer's bicycle had arrived with a bent wheel, and the chatbot explained how to assemble one. The table follows the road from such an answer to its repair, and says what the builders of this module did with each step. No one ticket went the whole way here: six of the eight steps were run, one of them only in part, on different tickets of Velorie's, and two were only read about. A <em>stand-in</em> is a small program that answers as ClickUp's documentation describes. Nothing ran on ClickUp itself.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>Eight steps, and which of them were run for this module on 29 December 2026</caption>
+      <thead><tr><th scope="col">Step</th><th scope="col">Who acts</th><th scope="col">Where</th><th scope="col">For this module</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1. The answer is marked as failed, with a reason</th><td>A person who knows the subject</td><td>Phoenix</td><td>Run. Scripts wrote our eight marks. The video says whether it shows one of them made by hand</td></tr>
+        <tr><th scope="row">2. The mark becomes a draft</th><td>A program. It groups the marks and proposes a label</td><td>A file</td><td>Run</td></tr>
+        <tr><th scope="row">3. The draft becomes a ticket</th><td>A person decides</td><td>ClickUp</td><td>Run against a stand-in</td></tr>
+        <tr><th scope="row">4. The ticket is specified, and taken</th><td>A person. An agent may propose</td><td>ClickUp</td><td>Run against a stand-in, without an agent</td></tr>
+        <tr><th scope="row">5. The change is built</th><td>The agent, and a person directs it</td><td>GitHub</td><td>Only read about</td></tr>
+        <tr><th scope="row">6. It is reviewed and merged</th><td>The reviewer, a person</td><td>GitHub</td><td>Only read about</td></tr>
+        <tr><th scope="row">7. The same question is asked again, and the evidence is linked</th><td>A person reads the new answer</td><td>Phoenix, then ClickUp</td><td>Run in Phoenix, on an unchanged chatbot. No script of ours put the new link on a card</td></tr>
+        <tr><th scope="row">8. The card moves to Done, and into the report</th><td>A person</td><td>ClickUp, then a file</td><td>Run against a stand-in</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A program has one step to itself. The agent builds at one, and a person directs it. People act at seven of the eight.</p>
+
+  <h2 id="joints">The four joints</h2>
+
+  <h3 id="joint-1">1. ClickUp and GitHub</h3>
+  <p>Write the task's number into the branch, the commit or the pull request, and ClickUp lists it on the task (<a href="https://help.clickup.com/hc/en-us/articles/6305771568791-GitHub-integration" target="_blank" rel="noopener">GitHub integration</a>, edited 8 December 2026).</p>
+  <ul>
+    <li><strong>It needs</strong> an administrator of the repository and an owner or admin of the ClickUp Workspace, who connect the two once. Every ClickUp plan has it.</li>
+    <li><strong>It lacks</strong> a sure last move. A merge by itself moves a card only through an automation, from ClickUp's Business plan up (<a href="https://help.clickup.com/hc/en-us/articles/6305836061463-Use-GitHub-Automations" target="_blank" rel="noopener">GitHub automations</a>, edited 5 December 2026). The integration's page gives another road, which nobody here tried: a status in square brackets straight after the number, in a commit or a pull request, sets the task's status.</li>
+    <li><strong>The agent needs</strong> to be told the number, to be kept from merging, and to be told never to write a status in those brackets. In this module a rule in Claude Code's settings refuses the command that merges, <code>gh pr merge</code>. Such a rule matches the text of a command, so another way of writing one can slip past (<a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener">permission rules</a>, read 29 December 2026): look at GitHub to see what was done. A team with a second person can add a rule on the branch that requires an approval. That rule must bind administrators too, because an agent under your sign-in has your permissions, and on GitHub Free it works in public repositories only (<a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches" target="_blank" rel="noopener">protected branches</a>, read 29 December 2026).</li>
+    <li><strong>For this module</strong> it was only read about, on the pages named here. Nobody connected a ClickUp Workspace to a repository.</li>
+  </ul>
+
+  <h3 id="joint-2">2. ClickUp and the agent</h3>
+  <p>Claude Code reaches the ticket through ClickUp's <a href="glossary.html#mcp-server">MCP server</a>. There <q>Every tool acts as the signed-in user</q>, so the agent can do what you can (<a href="https://developer.clickup.com/docs/mcp-tools" target="_blank" rel="noopener">supported tools</a>, updated 16 December 2026).</p>
+  <ul>
+    <li><strong>It needs</strong> a sign-in in the browser. The free plan allows 100 calls in 24 hours. That page gives them to each person (<a href="https://help.clickup.com/hc/en-us/articles/20686299081879-ClickUp-AI-feature-availability-and-limits" target="_blank" rel="noopener">limits</a>, edited 28 December 2026), and ClickUp's <a href="https://clickup.com/blog/how-to-use-clickup-mcp-server/" target="_blank" rel="noopener">blog</a> of 8 September 2026 to the whole Workspace.</li>
+    <li><strong>It lacks</strong> a way, as far as we found, to assign a task to Claude Code. A person takes the task, and tells the agent to read it.</li>
+    <li><strong>The agent needs</strong> rules, and a file that tells the course's skills where the tickets are. In our example five things are refused without asking, among them a change of status and a deletion, and every other call asks first. The rule on the status rests on a field's name that we guessed, because ClickUp's page does not give it.</li>
+    <li><strong>For this module</strong> it was read about and not tried. A script of ours held eight invented calls against the rules. No session of Claude Code has read them, so test them on a task that does not matter.</li>
+  </ul>
+
+  <h3 id="joint-3">3. Phoenix and ClickUp</h3>
+  <p>We found no ready link between the two, so a small program of this module reads the <a href="glossary.html#trace">traces</a> and the <a href="glossary.html#mark">marks</a> that Phoenix exports, and drafts one ticket for each cause.</p>
+  <ul>
+    <li><strong>It needs</strong> Phoenix on your own computer, with no account, and a token for ClickUp's API, which every plan has (<a href="https://developer.clickup.com/docs/apis-available-by-plan" target="_blank" rel="noopener">API by plan</a>, updated 13 April 2026).</li>
+    <li><strong>It lacks</strong> a link for everybody. A trace opens only on the computer that runs Phoenix, so the draft repeats the question, the answer and the reason in words.</li>
+    <li><strong>The agent needs</strong> only the exported file. A person decides whether a <a href="glossary.html#finding">finding</a> is a ticket.</li>
+    <li><strong>For this module</strong> Phoenix, the export and the drafts were run. The task was made in a stand-in for ClickUp.</li>
+  </ul>
+
+  <h3 id="joint-4">4. ClickUp and the report</h3>
+  <p>ClickUp's API says where a task stands now, and when it was created and closed. It does not say how the task moved between statuses. The moves stand in the task's activity, where a person reads them by eye, without the quick ones (<a href="https://help.clickup.com/hc/en-us/articles/6309921223191-Search-and-filter-task-activity" target="_blank" rel="noopener">task activity</a>, edited 19 November 2026). A program gets them from a <a href="glossary.html#webhook">webhook</a>, from the day it starts to listen. From the Business plan up, ClickUp adds up the time in each status, and those totals are no moves (<a href="https://help.clickup.com/hc/en-us/articles/6304185469719-Display-Total-time-in-Status" target="_blank" rel="noopener">total time in status</a>, edited 25 November 2026).</p>
+  <p>A log of ClickUp's status events knows moves, and a review is not a move. GitHub is different: it records each review of a pull request with its time. For this module such a log was kept by a stand-in for ClickUp. For one of Velorie's tickets it gave the <a href="glossary.html#cycle-time">cycle time</a>, 5 hours. It could not give the <a href="glossary.html#review-wait">review wait</a>, 4 hours, or the cost of the agent's runs. Write those down on the day.</p>
+
+  <h2 id="graph">If the chatbot answers from a graph</h2>
+  <p>Some chatbots also search a graph: a model reads the documents once, and writes down the things in them and the links between them. We built none, so this is read and concluded. The board, the gates and the joints stay. The evidence grows, because an answer then rests on links as well as passages, and a link can be wrong: a model wrote it. The graph also has its price. Microsoft's guide warns that <q>GraphRAG can consume a lot of LLM resources!</q> (<a href="https://microsoft.github.io/graphrag/get_started/" target="_blank" rel="noopener">Getting started</a>, read 29 December 2026).</p>
+
+  <h2 id="fewer">When four tools are too many</h2>
+  <p>Every joint has to be set up, and mended when a product changes. With GitHub alone the first joint is there from the start, and that is enough for your assignments. ClickUp earns its place when the people who read the board never open GitHub. That is our judgement. The facts are on the page <a href="trackers.html">GitHub, Linear and ClickUp, compared</a>.</p>
+
+  <nav class="pager" aria-label="Related pages">
+    <a href="trackers.html"><span>Reference</span>GitHub, Linear and ClickUp, compared</a>
+    <a class="next" href="glossary.html"><span>Reference</span>Glossary</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Agentic project management: a two-week module for graduate students who build with coding agents. The companies and people in its examples are invented.</p>
+    <p>Sources are linked where they are used, and the annotated list is on the <a href="../resources.html">Resources</a> page.</p>
+  </div>
+</footer>
+</body>
+</html>

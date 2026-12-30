@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic project management</title>
+<meta name="description" content="A two-week module for graduate students who build with coding agents: plan, staff, run and measure a project whose tickets are built by people and by AI agents.">
+<link rel="stylesheet" href="assets/css/course.css">
+<script src="assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="index.html">Agentic <span>project management</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="index.html#lessons">Lessons</a></li>
+        <li><a href="assignments.html">Assignments</a></li>
+        <li><a href="tutor.html">Tutor</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="reference/glossary.html">Glossary</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose wide">
+  <div class="hero">
+    <p class="eyebrow">A two-week module for graduate students who build with coding agents</p>
+    <h1>Manage work done by people and agents</h1>
+    <p class="lede">Agents make building cheap and leave checking as dear as ever. In this module you plan, staff, run and measure a project whose tickets are built by people and by AI agents, and you learn to see what is waiting for a person.</p>
+  </div>
+
+  <p>So far you have planned work for yourself and one session of a coding agent. A real project has several people, several agents at work at once, and more finished-looking work arriving each day than anybody has time to check. It does not run short of building. It runs short of the hours of the people who review. So it is managed by what waits for a person, and three rules follow: <a href="reference/glossary.html#routing">route</a> each <a href="reference/glossary.html#ticket">ticket</a> by what it would cost to be wrong, limit the work that waits for review, and close nothing without <a href="reference/glossary.html#evidence">evidence</a>.</p>
+
+  <p>The project you manage is the second release of a support chatbot that answers from a company's documents. In week 1 you plan and staff the work: you cut the release into tickets, decide who builds each one and who reviews it, make the board, and audit it. In week 2 you run and measure the work: you follow a ticket from its specification to its evidence, direct an agent through three tickets, turn findings into tickets, and report where the first release's time and money went. Claude Code writes all the code.</p>
+
+  <p><a class="button" href="lessons/0001-two-kinds-of-worker.html">Start with lesson 1</a> <a class="button secondary" href="assignments.html">See the assignments</a></p>
+
+  <h2 id="who">Who it is for</h2>
+  <p>You study data science, and you already direct a coding agent: an issue goes in, a pull request comes back, and you decide whether to merge it. You have planned work for nobody but yourself. You have not used a project board, decided which work an agent may take alone, or written a status report, and you may never have worked on a software team. Nothing here assumes that you have.</p>
+
+  <h3 id="before-you-start">What you need before you start</h3>
+  <ul class="checklist">
+    <li>Claude Code, signed in with a subscription</li>
+    <li>A GitHub account, with the GitHub command line (<code>gh</code>) signed in, and Git</li>
+    <li>Python and <code>uv</code>, as in the course's first week</li>
+    <li>Matt Pocock's skills for Claude Code, from the same week: <code>claude plugin list</code> shows <code>mattpocock-skills</code> as enabled</li>
+    <li>The habit from that week: one issue, one branch, one pull request</li>
+    <li>A way to record your screen with your voice, as for every week's video explainer</li>
+  </ul>
+  <p>There is nothing new to install, no new account and no key, and nothing to pay beyond the plan you already have, because nothing that you build here calls a model. It helps to have seen a chatbot answer from a help centre. You need not have built one.</p>
+
+  <h3 id="wins">What you can do at the end</h3>
+  <p>After week 1:</p>
+  <ol>
+    <li>Say what a person and an agent each bring to a ticket, and why review becomes the scarce thing.</li>
+    <li>Cut a release into tickets that a person or an agent could take.</li>
+    <li>Decide for any ticket whether an agent takes it alone, an agent takes it with a person watching, or a person does it, and who reviews it.</li>
+    <li>Read a board and say who must act next on every ticket and where work is piling up.</li>
+    <li>Say what GitHub, Linear and ClickUp each give a team that works with agents, and choose one for a named team.</li>
+  </ol>
+  <p>After week 2:</p>
+  <ol start="6">
+    <li>Trace one ticket from specification to evidence and name the gate and the record at each step.</li>
+    <li>Set up the review of an agent's pull request so that a person's hour goes where the risk is.</li>
+    <li>Turn an evaluation finding into a ticket that carries its evidence.</li>
+    <li>Work out cycle time, review wait, rework and cost per ticket from a board's history, and say what each hides.</li>
+    <li>Write the working agreement for a team of people and agents: who is accountable, what an agent may never do, and what the weekly report must show.</li>
+  </ol>
+
+  <h2 id="plan">How the two weeks run</h2>
+  <p>Both weeks have the same shape, so you learn it once.</p>
+  <ol class="path wide">
+    <li><strong>Before the class meeting</strong>Read the week's first two lessons (<a href="lessons/0001-two-kinds-of-worker.html">1</a> and <a href="lessons/0002-break-the-work-down.html">2</a>, then <a href="lessons/0006-the-life-of-a-ticket.html">6</a> and <a href="lessons/0007-review-is-the-work.html">7</a>), and do <a href="resources.html#readings">the technical reading</a>.</li>
+    <li><strong>In the class meeting · 60 minutes</strong>The week's ideas, worked through together on a small project. Coming live is optional, and the meeting is recorded.</li>
+    <li><strong>After the class meeting</strong>Read the other three lessons and do <a href="resources.html#readings">the second reading</a> before you finish the week's first assignment, because it rests on them. Then do <a href="assignments.html">the week's three assignments</a> in order: specify, direct, check. The demonstrations are recordings that your course posts beside this site: watch each one as you reach the assignment it prepares. The fourth of week 1 prepares none and goes with lesson 5: watch it after the third.</li>
+    <li><strong>At any time</strong>The <a href="tutor.html">AI tutor</a> for practice on any concept, the <a href="reference/cheat-sheet.html">cheat sheet</a> beside your work, and the <a href="reference/glossary.html">glossary</a> when a word is new.</li>
+  </ol>
+
+  <h3 id="week">Each week in parts and minutes</h3>
+  <div class="table-wrap">
+    <table>
+      <caption>Where the time goes, in minutes. These are estimates, and yours will differ</caption>
+      <thead><tr><th scope="col">Part</th><th scope="col">What it is</th><th scope="col">Week 1</th><th scope="col">Week 2</th><th scope="col">Both</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Two readings</th><td>One technical, one about people and products</td><td>52</td><td>50</td><td>102</td></tr>
+        <tr><th scope="row">Lessons</th><td>Five short lessons a week on this site, each with an exercise and a quiz</td><td>50</td><td>50</td><td>100</td></tr>
+        <tr><th scope="row">Demonstrations</th><td>Four short recordings a week, on a second invented company</td><td>30</td><td>30</td><td>60</td></tr>
+        <tr><th scope="row">Class meeting</th><td>One a week, optional and recorded</td><td>60</td><td>60</td><td>120</td></tr>
+        <tr><th scope="row">Specify</th><td>Week 1, the staffing plan. Week 2, the life of a ticket</td><td>60</td><td>60</td><td>120</td></tr>
+        <tr><th scope="row">Direct</th><td>Week 1, the board. Week 2, three tickets and three pull requests</td><td>90</td><td>90</td><td>180</td></tr>
+        <tr><th scope="row">Check</th><td>Sort the failures, send one back, and record a short video explainer. In week 2, the status report too</td><td>120</td><td>120</td><td>240</td></tr>
+        <tr><th scope="row">Quizzes and discussion</th><td>Two quizzes and two discussion prompts a week</td><td>50</td><td>50</td><td>100</td></tr>
+        <tr><th scope="row">Everything</th><td>About eight and a half hours a week, seventeen in all</td><td>512</td><td>510</td><td>1,022</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="lessons">Week 1: plan and staff the work</h2>
+  <p>Before anyone starts, every ticket has a worker, a reviewer, an order and a proof. Each lesson takes about ten minutes and leaves you able to do one thing you could not do before. Each ends with a short quiz, and from lesson 2 on the quiz brings back questions from earlier lessons, because recalling is what makes it stay.</p>
+  <ol class="cards wide">
+    <li class="card" data-quiz-id="lesson-1">
+      <h3><a href="lessons/0001-two-kinds-of-worker.html">1. Two kinds of worker</a></h3>
+      <p>An agent can build a ticket. Only a person can answer for it, so the scarce thing on a mixed team is somebody's time to check.</p>
+      <p class="meta">People, agents, and who answers <span class="done-badge"></span></p>
+    </li>
+    <li class="card" data-quiz-id="lesson-2">
+      <h3><a href="lessons/0002-break-the-work-down.html">2. Break the work down</a></h3>
+      <p>From a release to deliverables to tickets: small enough to build in one sitting and review in another, and clear enough that nobody has to ask.</p>
+      <p class="meta">Deliverables, tickets, criteria <span class="done-badge"></span></p>
+    </li>
+    <li class="card" data-quiz-id="lesson-3">
+      <h3><a href="lessons/0003-route-each-ticket.html">3. Route each ticket</a></h3>
+      <p>Four questions that decide whether an agent takes a ticket alone, takes it with a person watching, or leaves it to a person.</p>
+      <p class="meta">Risk, undo, and the reviewer <span class="done-badge"></span></p>
+    </li>
+    <li class="card" data-quiz-id="lesson-4">
+      <h3><a href="lessons/0004-a-board-that-says-who-acts.html">4. A board that says who acts</a></h3>
+      <p>Five statuses that each say whose turn it is, and why the limit that matters is the one on review.</p>
+      <p class="meta">Statuses, limits, the review arithmetic <span class="done-badge"></span></p>
+    </li>
+    <li class="card" data-quiz-id="lesson-5">
+      <h3><a href="lessons/0005-three-trackers.html">5. Three trackers: GitHub, Linear, ClickUp</a></h3>
+      <p>What each of the three calls a ticket, how an agent reaches it, and three questions for choosing one for a team.</p>
+      <p class="meta">Names, agents, choosing <span class="done-badge"></span></p>
+    </li>
+  </ol>
+
+  <h2 id="lessons-week-2">Week 2: run and measure the work</h2>
+  <p>A ticket is done when its evidence says so, and a team of people and agents is measured by what waits for a person, not by what the agents produce.</p>
+  <ol class="cards wide">
+    <li class="card" data-quiz-id="lesson-6">
+      <h3><a href="lessons/0006-the-life-of-a-ticket.html">6. The life of a ticket</a></h3>
+      <p>One change to a chatbot, from specification to done: who may pass each step, and where the record is kept.</p>
+      <p class="meta">Gates and records <span class="done-badge"></span></p>
+    </li>
+    <li class="card" data-quiz-id="lesson-7">
+      <h3><a href="lessons/0007-review-is-the-work.html">7. Review is the work</a></h3>
+      <p>An agent's pull request arrives looking finished. How to look hardest where being wrong would cost most.</p>
+      <p class="meta">Risk, evidence, the second pass <span class="done-badge"></span></p>
+    </li>
+    <li class="card" data-quiz-id="lesson-8">
+      <h3><a href="lessons/0008-findings-become-tickets.html">8. Findings become tickets</a></h3>
+      <p>A reviewer marks an answer as wrong. How that mark becomes one ticket for one cause, with its evidence.</p>
+      <p class="meta">Traces, marks, causes <span class="done-badge"></span></p>
+    </li>
+    <li class="card" data-quiz-id="lesson-9">
+      <h3><a href="lessons/0009-measure-the-flow.html">9. Measure the flow, not the output</a></h3>
+      <p>Where the time and the money went, read from the board's own history, and what each figure hides.</p>
+      <p class="meta">Cycle time, review wait, rework, cost <span class="done-badge"></span></p>
+    </li>
+    <li class="card" data-quiz-id="lesson-10">
+      <h3><a href="lessons/0010-people-in-the-loop.html">10. People in the loop, and on the hook</a></h3>
+      <p>The agreement that a team of people and agents works by: who answers, who approves, and what an agent may never do.</p>
+      <p class="meta">Accountability and the weekly report <span class="done-badge"></span></p>
+    </li>
+  </ol>
+
+  <h2 id="practice">Then do it</h2>
+  <ul class="cards wide">
+    <li class="card">
+      <h3><a href="assignments.html">Six assignments, one company</a></h3>
+      <p>Plan a release, direct an agent to put it on a board, and audit the board. The week after, specify how its tickets move, direct three of them, and report from the record.</p>
+      <p class="meta">Each week: specify 60 minutes · direct 90 · check 120</p>
+    </li>
+    <li class="card">
+      <h3><a href="tutor.html">An AI tutor that asks first</a></h3>
+      <p>One prompt turns an AI assistant into a tutor for any of sixteen concepts. It asks you to predict before it explains, and gives you a case of its own to practise on.</p>
+      <p class="meta">Twenty minutes a concept</p>
+    </li>
+    <li class="card">
+      <h3><a href="reference/trackers.html">GitHub, Linear and ClickUp, compared</a></h3>
+      <p>What each of the three gives a team that works with agents, with a date and a link for every fact, and three questions for choosing one.</p>
+      <p class="meta">Reference · goes with lesson 5</p>
+    </li>
+    <li class="card">
+      <h3><a href="reference/integration.html">One ticket, four tools</a></h3>
+      <p>How ClickUp, GitHub, the course's agent skills and Phoenix fit together around one change to a chatbot, and what each joint between them needs.</p>
+      <p class="meta">Reference · goes with lesson 6</p>
+    </li>
+    <li class="card">
+      <h3><a href="reference/cheat-sheet.html">Cheat sheet</a></h3>
+      <p>The kit's commands, the four routing questions, the five statuses, the measures, and the ways to sort a failed check.</p>
+      <p class="meta">Reference · one page</p>
+    </li>
+    <li class="card">
+      <h3><a href="reference/glossary.html">Glossary</a></h3>
+      <p>Every term of the module with one meaning, and the other names that sources use for it.</p>
+      <p class="meta">Reference</p>
+    </li>
+    <li class="card">
+      <h3><a href="reference/looking-ahead.html">Looking ahead</a></h3>
+      <p>What this module does not teach, and when a board and a report are more than the job needs.</p>
+      <p class="meta">Reference</p>
+    </li>
+    <li class="card">
+      <h3><a href="resources.html">Resources</a></h3>
+      <p>The sources behind the module, each with its minutes and a note on how far to trust it.</p>
+      <p class="meta">Annotated list</p>
+    </li>
+  </ul>
+
+  <div class="callout ds">
+    <p class="callout-title">If agents do the building, what is left for you?</p>
+    <p>Three jobs. You specify: a ticket says what has to be true when it is finished, and what will show it. You route: you decide which work an agent may take alone, which it takes with a person watching and which a person keeps, and you name the reviewer in the same moment. And you review, or see to it that somebody does, because an agent can build a ticket and cannot answer for it.</p>
+  </div>
+
+  <p class="meta">The companies, people, tickets and figures in this module's examples are invented. Sources were read on 29 December 2026.</p>
+
+  <nav class="pager" aria-label="Related pages">
+    <a class="next" href="lessons/0001-two-kinds-of-worker.html"><span>Start</span>Lesson 1: Two kinds of worker</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Agentic project management: a two-week module for graduate students who build with coding agents. The companies and people in its examples are invented.</p>
+    <p>Sources are linked where they are used, and the annotated list is on the <a href="resources.html">Resources</a> page.</p>
+  </div>
+</footer>
+</body>
+</html>

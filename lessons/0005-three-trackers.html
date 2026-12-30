@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three trackers: GitHub, Linear, ClickUp · Agentic project management</title>
+<meta name="description" content="Lesson 5 of 10. Say what GitHub, Linear and ClickUp each give a team that works with agents, and choose one for a named team.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="../index.html">Agentic <span>project management</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#lessons" aria-current="true">Lessons</a></li>
+        <li><a href="../assignments.html">Assignments</a></li>
+        <li><a href="../tutor.html">Tutor</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../reference/glossary.html">Glossary</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+  <ol class="lesson-steps" aria-hidden="true">
+    <li class="past"></li><li class="past"></li><li class="past"></li><li class="past"></li><li aria-current="step"></li>
+  </ol>
+  <p class="eyebrow">Lesson 5 of 10 · week 1 · about 10 minutes</p>
+  <h1>Three trackers: GitHub, Linear, ClickUp</h1>
+  <p class="lede">A team that chooses a <a href="../reference/glossary.html#tracker">tracker</a> by its looks finds out later what the free plan stops, or that nobody can say how long work waited.</p>
+
+  <div class="callout win">
+    <p class="callout-title">By the end you can</p>
+    <p>Say what GitHub, Linear and ClickUp each give a team that works with agents, and choose one for a named team.</p>
+  </div>
+
+  <h2 id="one-ticket">One ticket, three shapes</h2>
+  <p>Saltmere Ferries is an invented company whose chatbot answers passengers. Its <a href="../reference/glossary.html#ticket">ticket</a> SF-03: answer with the sailings of the day of travel. An agent builds it while Yolanda watches.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>SF-03 in three trackers, written by hand</caption>
+      <thead><tr><td></td><th scope="col">GitHub</th><th scope="col">Linear</th><th scope="col">ClickUp</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The ticket</th><td>An <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues">issue</a>, with <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues">sub-issues</a></td><td>An <a href="https://linear.app/docs/conceptual-model">issue</a>, with sub-issues</td><td>A <a href="https://help.clickup.com/hc/en-us/articles/13856392825367-Intro-to-the-Hierarchy">task</a>, with subtasks</td></tr>
+        <tr><th scope="row">Its status</th><td>In review, in the board's Status field</td><td>In Review, from the team's set</td><td>HUMAN REVIEW, from the List's set</td></tr>
+        <tr><th scope="row">The agent</th><td>A line: <code>Worker: agent-attended</code></td><td>The delegate</td><td>A tag: <code>worker-agent-attended</code></td></tr>
+        <tr><th scope="row">Yolanda, who directs it</th><td>Assignee</td><td>Assignee</td><td>Assignee</td></tr>
+        <tr><th scope="row">Bashir, who reviews it</th><td>A line: <code>Reviewer: Bashir</code></td><td>A label: <code>reviewer-bashir</code></td><td>A tag: <code>reviewer-bashir</code></td></tr>
+        <tr><th scope="row">Greta, who is accountable</th><td>A line: <code>Accountable: Greta</code></td><td>A label: <code>accountable-greta</code></td><td>A tag: <code>accountable-greta</code></td></tr>
+        <tr><th scope="row">How its pull request finds it</th><td>A <a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue">word and a number</a>: <code>Closes #3</code></td><td><a href="https://linear.app/docs/github">Its id</a> in the branch or title</td><td><a href="https://help.clickup.com/hc/en-us/articles/6305771568791-GitHub-integration">Its id</a> in the branch or title</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>We signed in to neither Linear nor ClickUp: their columns rest on published schemas and examples. Each fact was read on 29 December 2026.</p>
+  <p>A new <a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations">Projects board on GitHub</a>, <a href="https://linear.app/docs/issue-property">team in Linear</a> or <a href="https://help.clickup.com/hc/en-us/articles/10636005013271-Set-up-your-team-s-Workspace-from-scratch">Space in ClickUp</a> has no review status: you add it. This module skips their <a href="../reference/trackers.html#vocabulary">time boxes</a> (iteration, cycle, sprint).</p>
+
+  <h2 id="the-word">The word for giving it to an agent</h2>
+  <p>On GitHub you <strong>assign</strong>: you <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/kick-off-a-task">pick Copilot from the list of assignees</a>. That takes <q><a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/troubleshoot-cloud-agent">a paid Copilot plan</a></q>, though GitHub's pages <a href="../reference/trackers.html#disagree">disagree</a> about the free ones. One field holds people and agents, so an issue with the agent alone names nobody who answers for it.</p>
+  <p>In Linear you <strong>delegate</strong>. An agent <a href="https://linear.app/docs/agents-in-linear">installed in the workspace</a> gets a field of its own, and a person can stay the assignee: <q><a href="https://linear.app/docs/assigning-issues">The assignee remains responsible for the work, while the agent contributes on their behalf.</a></q> Linear's own agent <a href="https://linear.app/docs/linear-cloud-coding-agent">can run Claude Code</a> on every plan, for AI credits, and a person can <a href="https://linear.app/docs/assigning-issues">open an issue</a> in Claude Code.</p>
+  <p>In ClickUp you assign <a href="https://help.clickup.com/hc/en-us/articles/36960637050135-Manage-Super-Agents-and-create-templates">its Super Agents</a> (<a href="https://help.clickup.com/hc/en-us/articles/44297094474391-AI-Credits-availability-and-limits">on a paid plan</a>), its <a href="https://clickup.com/brain/cloud-agents">Cloud Agents</a> (no plan named) or <a href="https://help.clickup.com/hc/en-us/articles/37621387938711-Use-Cursor-AI-agents">Cursor's agent</a> (in beta, with a paid Cursor plan). We found no way to assign Claude Code, so Yolanda takes the task and has the agent read it.</p>
+  <p>By our reading, no field in any of them says whether anybody watches the agent. Your team writes down whether it is <a href="../reference/glossary.html#attended-agent">attended</a>, and who is <a href="../reference/glossary.html#accountable-person">accountable</a>.</p>
+
+  <h2 id="the-history">Where each move is kept</h2>
+  <p>Greta asks how long SF-03 has waited for Bashir. That takes the time of each move.</p>
+  <ul>
+    <li><strong>GitHub</strong> writes each change of status <a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/managing-items-in-your-project/adding-items-to-your-project">on the issue</a>. You work out the times.</li>
+    <li><strong>Linear</strong> <a href="https://linear.app/changelog/2026-01-29-time-in-status">shows the time in each status</a> on the issue. Neither page names a plan. Linear's charts of <a href="../reference/glossary.html#cycle-time">cycle time</a> <a href="https://linear.app/docs/insights">start at Business</a>.</li>
+    <li><strong>ClickUp</strong> works out time in status <a href="https://help.clickup.com/hc/en-us/articles/6304185469719-Display-Total-time-in-Status">from Business</a>. Below that, a program of yours has to <a href="https://developer.clickup.com/docs/webhooktaskpayloads">listen for each move</a>, because a task's activity <a href="https://help.clickup.com/hc/en-us/articles/6309921223191-Search-and-filter-task-activity">leaves out quick ones</a>.</li>
+  </ul>
+  <p>What nobody recorded cannot be counted later: see lesson <a href="0009-measure-the-flow.html">9</a>.</p>
+
+  <h2 id="doors-and-limits">The way in, and what the free plan stops</h2>
+  <p>All three have an <a href="../reference/glossary.html#mcp-server">MCP server</a>, made for agents, and an API. GitHub adds the <a href="https://cli.github.com/manual/gh_project_item-edit">command line <code>gh</code></a>. Linear has a second address that <q><a href="https://linear.app/docs/mcp">only ever exposes read tools</a></q>, GitHub's server has <a href="https://raw.githubusercontent.com/github/github-mcp-server/main/README.md">a setting for the same</a>, and for ClickUp we found none. Its tools <a href="https://developer.clickup.com/docs/mcp-tools">act with all your rights</a>, so the agent's own permission rules must hold it.</p>
+  <p>What each free plan stops first:</p>
+  <ul>
+    <li><strong>GitHub</strong>: in a private repository, <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">the rules that hold back a merge</a>.</li>
+    <li><strong>Linear</strong>: more than <q><a href="https://linear.app/startups">250 issues (plus unlimited archived issues)</a></q>. It <a href="https://linear.app/docs/delete-archive-issues">archives closed ones by itself</a>, after a time that you set.</li>
+    <li><strong>ClickUp</strong>: <a href="https://help.clickup.com/hc/en-us/articles/20686299081879-ClickUp-AI-feature-availability-and-limits">100 MCP calls a day</a>, and <a href="https://help.clickup.com/hc/en-us/articles/10993484102167-Custom-Fields-uses">60 values in your own fields</a>, ever.</li>
+  </ul>
+  <p>The honest version: such facts spoil quickly, and a product's own pages disagree. ClickUp's <a href="https://help.clickup.com/hc/en-us/articles/20686299081879-ClickUp-AI-feature-availability-and-limits">help of 28 December 2026</a> gives those 100 calls to each person, <a href="https://clickup.com/blog/how-to-use-clickup-mcp-server/">its blog of 8 September 2026</a> to the whole Workspace. Look again before you choose.</p>
+
+  <h2 id="three-questions">Three questions for one team</h2>
+  <ol>
+    <li><strong>Who has to see and move the tickets, and where do they work already?</strong> If everybody works in the repository, GitHub leaves nothing to join up.</li>
+    <li><strong>How does each kind of agent get its work, and who stays named beside it?</strong> An agent that runs at night needs a key that works with nobody there. ClickUp's server <a href="https://developer.clickup.com/docs/connect-an-ai-assistant-to-clickups-mcp-server">takes only a person's sign-in</a>.</li>
+    <li><strong>What must you show from the record, and what may it cost?</strong> At 15 new tickets a week, Linear's 250 free issues last about 17 weeks if none is archived.</li>
+  </ol>
+
+  <p>Every fact, with its source and date: <a href="../reference/trackers.html">GitHub, Linear and ClickUp, compared</a>.</p>
+
+  <div class="callout ds">
+    <p class="callout-title">In your language</p>
+    <p>Moving a board to another tracker is like loading a data frame into another schema: some columns end up in a text field. It breaks down at the gaps: a database can refuse a row that lacks a value, and a tracker takes a ticket with no accountable person.</p>
+  </div>
+
+  <div class="reveal" id="l5-exercise" data-min-chars="100">
+    <p class="reveal-title">Your turn: choose for Saltmere</p>
+    <p>Suppose Greta never opens GitHub, Bashir works in it all day, and Yolanda keeps her notes in ClickUp, on the free plan. One agent works while Yolanda watches, and another takes small tickets at night. Choose a tracker. Say which question decided it, what you give up, and what would change your mind.</p>
+    <label for="l5-answer">Your choice, and why</label>
+    <textarea id="l5-answer" rows="8"></textarea>
+    <p class="reveal-hint">The button unlocks once you have written a few lines. Writing it first is what makes the worked answer stick.</p>
+    <button type="button" class="button" data-reveal hidden>Compare with a worked answer</button>
+    <div class="reveal-answer">
+      <p>Linear is a good start, and the second question decides it: the night agent gets a key, and a person can stay the assignee. You give up having ticket, code and review in one place, so the ticket's id must go into each branch or pull request title. ClickUp has Yolanda's notes, but the night agent would need a program of yours. It depends on Greta: if she would open a board on GitHub each Friday, GitHub is the better choice.</p>
+    </div>
+  </div>
+
+  <div class="callout source">
+    <p class="callout-title">Read this next · 2 minutes</p>
+    <p>Linear's <a href="https://linear.app/developers/aig">Agent Interaction Guidelines</a>, all of it. The last of its rules is <q>An agent cannot be held accountable</q>. They are a seller's advice, not findings. For each rule, ask what in your own tracker would show that it was broken.</p>
+  </div>
+
+  <div class="callout ask">
+    <p class="callout-title">Ask the tutor</p>
+    <p>Let the <a href="../tutor.html">AI tutor</a> put the three questions to you about a team you know, and argue back. The terms on this page are in the <a href="../reference/glossary.html">glossary</a>.</p>
+  </div>
+
+  <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+    <h2 class="quiz-title" id="quiz-title">Check yourself</h2>
+    <p class="quiz-intro">Six questions; the last two come back from earlier lessons. You see why as soon as you answer.</p>
+    <script type="application/json">
+{
+  "id": "lesson-5",
+  "questions": [
+    {
+      "id": "l5-q1",
+      "prompt": "For every ticket, your board should show the agent that builds and the person who directs it, each in a field of its own. Which tracker comes with both fields?",
+      "options": [
+        "GitHub, because agents are assignees",
+        "ClickUp, because tags name workers",
+        "Linear, because agents are delegates",
+        "Any, because all name assignees"
+      ],
+      "answer": 2,
+      "why": "In Linear an agent is the delegate while a person can stay the assignee, so both can be on the issue. On GitHub people and agents share one field, and in ClickUp a tag is only a word that your team adds. As they come, none of the three makes anybody name the person who answers for the ticket."
+    },
+    {
+      "id": "l5-q2",
+      "prompt": "A team has no money for tools, and its agents will write 20 new tickets a week for a year. Which of these must it plan for?",
+      "options": [
+        "GitHub's price for private repositories",
+        "ClickUp's charge for each guest",
+        "GitHub's cap on open issues",
+        "Linear's limit of 250 issues"
+      ],
+      "answer": 3,
+      "why": "That is 1,040 tickets in a year, and Linear's free plan holds 250, with unlimited archived ones on top. An issue is archived only some time after it is closed, so the free plan is enough only if most of them are closed and archived in time. A private repository costs nothing on GitHub, and guests cost nothing on ClickUp's free plan."
+    },
+    {
+      "id": "l5-q3",
+      "prompt": "Your team uses ClickUp on the free plan. In March somebody will ask how long work waited for review. What do you do today?",
+      "options": [
+        "Start recording each move now",
+        "Export the board in March",
+        "Ask the reviewers in March",
+        "Count the finished tasks weekly"
+      ],
+      "answer": 0,
+      "why": "On the free plan ClickUp works out no time in status, and the activity on a task leaves out quick moves. What nobody recorded cannot be counted later, and a count of finished tasks says nothing about waiting."
+    },
+    {
+      "id": "l5-q4",
+      "prompt": "An agent should read your tickets and change none of them. Which choice makes the tracker itself hold it to that?",
+      "options": [
+        "ClickUp's server with your sign-in",
+        "Linear's address that only reads",
+        "GitHub's server with default settings",
+        "One strict sentence in prompts"
+      ],
+      "answer": 1,
+      "why": "At that address Linear's server offers no tool that writes. ClickUp's tools act with all your rights, GitHub's default set includes tools that write, and a sentence in a prompt is a request, not a lock."
+    },
+    {
+      "id": "l5-q5",
+      "prompt": "From lesson 3. A fresh session could build a ticket and a test could check it, but the ticket sets a price that nobody has decided, and whoever decides prices is away. What comes next?",
+      "options": [
+        "An unattended agent builds it",
+        "An attended agent sets it",
+        "A person decides it first",
+        "The reviewer corrects it later"
+      ],
+      "answer": 2,
+      "why": "The fourth routing question asks whether a ticket holds a decision that belongs to a person. A price is one, and an open decision outweighs how easy the rest is to build and to check."
+    },
+    {
+      "id": "l5-q6",
+      "prompt": "From lesson 4. A ticket has its criteria, a worker and a reviewer, and the ticket that blocks it is still in review. Who must act next?",
+      "options": [
+        "The agent named as worker",
+        "Whoever opened the board first",
+        "The person who wrote it",
+        "The reviewer of the blocker"
+      ],
+      "answer": 3,
+      "why": "A blocked ticket cannot start, however complete it is. What moves it is the review of the ticket that blocks it, and that waits for one named person."
+    }
+  ]
+}
+    </script>
+    <p class="quiz-fallback">The quiz needs JavaScript. Without it, cover the page and answer from memory: what is the word for giving a ticket to an agent on GitHub, in Linear and in ClickUp, and who stays named beside the agent in each?</p>
+  </section>
+
+  <p class="meta">Sources were read on 29 December 2026. Saltmere Ferries, its people, its tickets and its figures are invented and describe no real team.</p>
+
+  <nav class="pager" aria-label="Related pages">
+    <a href="0004-a-board-that-says-who-acts.html"><span>Lesson 4</span>A board that says who acts</a>
+    <a class="next" href="0006-the-life-of-a-ticket.html"><span>Lesson 6</span>The life of a ticket</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Agentic project management: a two-week module for graduate students who build with coding agents. The companies and people in its examples are invented.</p>
+    <p>Sources are linked where they are used, and the annotated list is on the <a href="../resources.html">Resources</a> page.</p>
+  </div>
+</footer>
+</body>
+</html>

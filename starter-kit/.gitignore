@@ -1,0 +1,20 @@
+# The kit needs no key. If you ever make a .env for something else, it stays on your computer.
+.env
+.env.*
+
+# What export_board.py --raw keeps: GitHub's own answers, with account names in them
+board/raw*.json
+
+# One person's own settings for Claude Code
+.claude/settings.local.json
+
+# Python and its tools
+.venv/
+__pycache__/
+.pytest_cache/
+
+# What the computer leaves behind
+.DS_Store
+Thumbs.db
+
+# runs/ is not in this list on purpose: the printouts in it are part of what you hand in.

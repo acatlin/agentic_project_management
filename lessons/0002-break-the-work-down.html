@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break the work down · Agentic project management</title>
+<meta name="description" content="Lesson 2 of 10. Cut a release into tickets that a person or an agent could take.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="../index.html">Agentic <span>project management</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#lessons" aria-current="true">Lessons</a></li>
+        <li><a href="../assignments.html">Assignments</a></li>
+        <li><a href="../tutor.html">Tutor</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../reference/glossary.html">Glossary</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+  <ol class="lesson-steps" aria-hidden="true">
+    <li class="past"></li><li aria-current="step"></li><li></li><li></li><li></li>
+  </ol>
+  <p class="eyebrow">Lesson 2 of 10 · week 1 · about 10 minutes</p>
+  <h1>Break the work down</h1>
+  <p class="lede">Ask an agent to <q>improve the chatbot</q> and it will improve something. Cut the job into pieces that each show a result, and a person or an agent can take one, and somebody else can check it.</p>
+
+  <div class="callout win">
+    <p class="callout-title">By the end you can</p>
+    <p>Cut a release into tickets that a person or an agent could take.</p>
+  </div>
+
+  <h2 id="one-sentence">One sentence, four tickets</h2>
+  <p>Saltmere Ferries, our invented company, promises this for its winter <a href="../reference/glossary.html#release">release</a>, the work it hands over at one time: <q>A passenger who asks about a sailing is answered for the day they travel, and sees which timetable the answer comes from.</q> Nobody builds that in one sitting, so the team cut it up:</p>
+  <figure>
+    <svg class="diagram" viewBox="0 0 640 262" role="img" aria-label="A tree. The winter release has two deliverables. D1, the right sailing for the day of travel, has four tickets: SF-01, two timetables, each with its months; SF-02, the chatbot knows the day; SF-03, the answer is for that day; SF-04, the answer names its timetable. D2, answers that save a call, has eight tickets, SF-05 to SF-12.">
+      <rect class="box" x="190" y="1" width="230" height="44" rx="6"/>
+      <text class="t-accent" x="202" y="19">Release</text>
+      <text class="t-small" x="202" y="36">Support chatbot, winter release</text>
+      <path class="line" d="M305 45V62M240 84V62H550V84"/>
+      <rect class="box-accent" x="90" y="84" width="300" height="48" rx="6"/>
+      <text class="t-strong" x="102" y="103">Deliverable D1</text>
+      <text class="t-small" x="102" y="121">The right sailing for the day of travel</text>
+      <rect class="box" x="464" y="84" width="174" height="48" rx="6"/>
+      <text class="t-strong" x="476" y="103">Deliverable D2</text>
+      <text class="t-small" x="476" y="121">Answers that save a call</text>
+      <path class="line" d="M240 132V150M57 168V150H396V168M170 150V168M283 150V168M550 132V168"/>
+      <rect class="box" x="1" y="168" width="106" height="92" rx="6"/>
+      <text class="t-strong" x="11" y="188">SF-01</text>
+      <text class="t-small" x="11" y="207">Two timetables,</text>
+      <text class="t-small" x="11" y="223">each with its</text>
+      <text class="t-small" x="11" y="239">months</text>
+      <rect class="box" x="115" y="168" width="106" height="92" rx="6"/>
+      <text class="t-strong" x="125" y="188">SF-02</text>
+      <text class="t-small" x="125" y="207">The chatbot</text>
+      <text class="t-small" x="125" y="223">knows the day</text>
+      <rect class="box" x="229" y="168" width="106" height="92" rx="6"/>
+      <text class="t-strong" x="239" y="188">SF-03</text>
+      <text class="t-small" x="239" y="207">The answer is</text>
+      <text class="t-small" x="239" y="223">for that day</text>
+      <rect class="box" x="343" y="168" width="106" height="92" rx="6"/>
+      <text class="t-strong" x="353" y="188">SF-04</text>
+      <text class="t-small" x="353" y="207">The answer</text>
+      <text class="t-small" x="353" y="223">names its</text>
+      <text class="t-small" x="353" y="239">timetable</text>
+      <rect class="box-plain" x="464" y="168" width="174" height="92" rx="6"/>
+      <text class="t-strong" x="476" y="188">SF-05 to SF-12</text>
+      <text class="t-small" x="476" y="207">Eight tickets</text>
+    </svg>
+    <figcaption>Titles shortened.</figcaption>
+  </figure>
+  <p>D1 is a <strong><a href="../reference/glossary.html#deliverable">deliverable</a></strong>, a part that a customer would recognise as a thing. The whole tree is a <strong><a href="../reference/glossary.html#work-breakdown">work breakdown</a></strong>. Without SF-04, nobody sees which timetable they are reading. With a fifth ticket, <q>Show whether today's boat runs</q>, the team would build what the sentence never promised. Tickets add up to all of their deliverable and to no more. <a href="https://kirkwood.pressbooks.pub/projectmanagementbasics/chapter/work-breakdown-structure/">Project managers call this</a> the <strong><a href="../reference/glossary.html#hundred-percent-rule">100 percent rule</a></strong>. <a href="https://www.nasa.gov/wp-content/uploads/2023/08/nasa-work-breakdown-structure-handbook.pdf">NASA's handbook</a> puts the second half bluntly: <q>Work scope not contained in the project WBS should not be considered part of the project.</q> (WBS: the breakdown.)</p>
+
+  <h2 id="result">A result, not an activity</h2>
+  <p>Yolanda took SF-09, <q>Look into the answers about dogs</q>, on 3 December. It is done when <q>The answers about dogs have been looked at.</q> She worked for 75 minutes, and then nothing moved for eight days. How would she know that she is done?</p>
+  <div class="table-wrap">
+    <table>
+      <caption>SF-09 as it stands, and the same work as a result</caption>
+      <thead><tr><th scope="col">Part</th><th scope="col">An activity</th><th scope="col">A result</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Title</th><td>Look into the answers about dogs</td><td>Say where a dog may go on board</td></tr>
+        <tr><th scope="row">Done when</th><td>The answers about dogs have been looked at.</td><td>Asked whether a dog may come into the cafe, the chatbot says that only assistance dogs may, and names the open deck and the rear lounge.<br>Asked about a cat, it says: in a closed carrier.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Those two lines are <strong><a href="../reference/glossary.html#acceptance-criteria">acceptance criteria</a></strong>: statements that must be true before the result is accepted, each checked by running something or by looking. <a href="https://xp123.com/invest-in-good-stories-and-smart-tasks/">Bill Wake's test from 2003</a> still works. Can you say, <q>I understand what I want well enough that I could write a test for it</q>?</p>
+
+  <h2 id="thin-slices">Thin slices, not layers</h2>
+  <p>It is tempting to cut D1 into the data, the search and the screen. Then a passenger can try nothing until the last piece lands, and Bashir reviews three parts that nobody can use. <a href="https://basecamp.com/shapeup/3.2-chapter-11">Basecamp's book on how it works</a> knows the feeling: <q>Lots of things are done but nothing is really done.</q> SF-02, SF-03 and SF-04 are thin slices instead: each can be tried with a question to the chatbot on the day it lands. SF-01 is a layer, the data, kept small: SF-03 needs it, and a search can test it.</p>
+  <p>The honest version: a cut can be too fine. The course's skill <code>to-tickets</code> also cuts thin slices, and <a href="https://www.aihero.dev/skills-to-tickets">its own page</a> tells of twelve tickets for a three-line change. What fits in one sitting is one ticket.</p>
+
+  <h2 id="anatomy">What a ticket says</h2>
+  <p>SF-02 as an issue on GitHub, with cuts marked:</p>
+<pre><code>SF-02: Ask for the day of travel when a question leaves it out
+labels: ready-for-agent
+
+Worker: agent-unattended
+Reviewer: Bashir
+Accountable: Greta
+Risk: medium
+Size: M
+[...]
+'When does the ferry to Holm leave?' has two right answers, one for each timetable. The chatbot has to know the day before it answers. Out of scope: picking the sailing for that day (SF-03).
+
+## Acceptance criteria
+- [ ] Asked 'When does the ferry to Holm leave?', the chatbot asks for the day and gives no time.
+- [ ] Asked the same with a date in it, it does not ask for the day.
+- [ ] The ten test questions about sailings pass as they did before.
+[...]
+## Evidence
+- https://saltmere.example/runs/sf-02</code></pre>
+  <ul>
+    <li>The one paragraph gives the context, for somebody who was not in the room.</li>
+    <li>Each criterion can be tried on the chatbot.</li>
+    <li><strong><a href="../reference/glossary.html#out-of-scope">Out of scope</a></strong> stops a willing worker from building SF-03 as well.</li>
+    <li><strong><a href="../reference/glossary.html#evidence">Evidence</a></strong>, here a test run, shows that the criteria are met. Its place is there from the start.</li>
+  </ul>
+  <p>The lines on top are for <a href="0003-route-each-ticket.html">lesson 3</a>.</p>
+
+  <h2 id="ready">Small enough, and ready</h2>
+  <p><strong><a href="../reference/glossary.html#size">Size</a></strong> is S, M or L. An S or an M takes one sitting to build and one to review; an L is split before it starts. <a href="https://dora.dev/capabilities/working-in-small-batches/">DORA, a research programme at Google,</a> warns that machine-written code may tire a reviewer more, line for line, than a colleague's.</p>
+  <p>Saltmere's rule: start no ticket without two criteria that a check can test, a reviewer, a size and a risk, nor while another ticket blocks it. Such a rule, written once for all tickets, is a <strong><a href="../reference/glossary.html#definition-of-ready">definition of ready</a></strong>. SF-09 slipped past it.</p>
+  <p>An agent working alone needs one thing more: could a fresh session build it with nothing more to ask? SF-02 passes. SF-03 does not. A journey out in October and back in November needs both timetables, but nobody has settled the words, and an agent alone would guess. GitHub's advice helps people too: <q><a href="https://github.blog/ai-and-ml/github-copilot/wrap-up-your-backlog-with-github-copilot-coding-agent/">Write an issue as though it’s for someone brand new to the codebase.</a></q></p>
+
+  <div class="callout ds">
+    <p class="callout-title">In your language</p>
+    <p>Splitting data into folds puts every row in exactly one fold: none missing, none twice. A work breakdown asks the same of a deliverable. It breaks down because rows can be counted and a promise cannot. No script finds the missing ticket; somebody has to read the sentence again.</p>
+  </div>
+
+  <div class="reveal" id="l2-exercise" data-min-chars="100">
+    <p class="reveal-title">Your turn: cut a deliverable</p>
+    <p>Suppose the release had a third deliverable: <q>Before leaving home, a passenger knows what luggage they may bring, what it costs and where it goes on board.</q> The help article has the rules. Two bags and one small item travel free. A bag longer than 1.5 metres, such as a surfboard, costs 4 pounds and goes on the vehicle deck. Large bags stand on the racks by the entrance, not on the stairs. Cut it into tickets: for each, a title and two criteria.</p>
+    <label for="l2-answer">Your answer</label>
+    <textarea id="l2-answer" rows="8"></textarea>
+    <p class="reveal-hint">The button unlocks once you have written a few lines. Writing it first is what makes the worked answer stick.</p>
+    <button type="button" class="button" data-reveal hidden>Compare with a worked answer</button>
+    <div class="reveal-answer">
+      <p>Three tickets cover it. <q>Say what travels free</q>: asked how many bags, the chatbot says two and one small item; asked the price, it says none. <q>Say what a long bag costs</q>: asked what a surfboard costs, it says 4 pounds; asked where it goes, it names the vehicle deck. <q>Say where large bags stand</q>: asked about a suitcase, it names the racks; asked about the stairs, it says no. Hold them against the sentence: what, how much and where are covered, and nothing else is. It depends on size: all three rest on one short article, and if together they take one sitting to build and one to review, a single ticket with all six criteria is better.</p>
+    </div>
+  </div>
+
+  <div class="callout source">
+    <p class="callout-title">Read this next · 7 minutes</p>
+    <p>GitHub, <a href="https://github.blog/ai-and-ml/github-copilot/wrap-up-your-backlog-with-github-copilot-coding-agent/">WRAP up your backlog with GitHub Copilot coding agent</a>. Read how it words an issue for an agent, and the before and after. GitHub sells the agent, so trust it on what a ticket needs and less on how well the agent does.</p>
+  </div>
+
+  <div class="callout ask">
+    <p class="callout-title">Ask the tutor</p>
+    <p>Give it one ticket from your own work and ask it to play a fresh session that may only ask questions. The <a href="../tutor.html">AI tutor</a> will work through it with you. The terms on this page are in the <a href="../reference/glossary.html">glossary</a>.</p>
+  </div>
+
+  <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+    <h2 class="quiz-title" id="quiz-title">Check yourself</h2>
+    <p class="quiz-intro">Six questions; the last two come back from earlier lessons. You see why as soon as you answer.</p>
+    <script type="application/json">
+{
+  "id": "lesson-2",
+  "questions": [
+    {
+      "id": "l2-q1",
+      "prompt": "Which of these could a person or an agent finish, so that anybody can see it is finished?",
+      "options": [
+        "Improve the answers about refunds",
+        "Research what passengers ask about",
+        "Work on the search code",
+        "Say how long refunds take"
+      ],
+      "answer": 3,
+      "why": "It names a result: ask the chatbot how long a refund takes and read what it says. Improving, researching and working on something have no end that anybody could check."
+    },
+    {
+      "id": "l2-q2",
+      "prompt": "To save a day, the team drops SF-04, which names the timetable under every answer. What happens to deliverable D1?",
+      "options": [
+        "It no longer keeps its promise",
+        "It is done one ticket sooner",
+        "It moves to the next release",
+        "It becomes one smaller ticket itself"
+      ],
+      "answer": 0,
+      "why": "The sentence says that passengers see which timetable an answer comes from, and no ticket covers that part any more. Either the ticket comes back, or Greta changes the sentence."
+    },
+    {
+      "id": "l2-q3",
+      "prompt": "An agent cuts D1 into three tickets: the data, the search and the screen. What is wrong with that cut?",
+      "options": [
+        "Three tickets are too few here",
+        "No ticket alone helps a passenger",
+        "An agent may not cut work",
+        "The screen should have come first"
+      ],
+      "answer": 1,
+      "why": "Each of the three is a layer. A check can test it, but a passenger can try nothing until all three have landed, so every review before that looks at parts. A thin slice goes through all the layers and shows one thing."
+    },
+    {
+      "id": "l2-q4",
+      "prompt": "Which ticket could a fresh session build with nothing more to ask?",
+      "options": [
+        "One that says as discussed yesterday",
+        "One that leaves the fare open",
+        "One that lists questions and answers",
+        "One that asks for better answers"
+      ],
+      "answer": 2,
+      "why": "It says what to try and what should come back, so nothing is left to guess. A fresh session did not hear yesterday's talk, and it has no right to settle a fare."
+    },
+    {
+      "id": "l2-q5",
+      "prompt": "From lesson 1. An agent built the ticket alone and overnight. Who can be accountable for it?",
+      "options": [
+        "The agent that built it",
+        "The company behind the agent",
+        "Nobody, until it is merged",
+        "One person named on it"
+      ],
+      "answer": 3,
+      "why": "An agent can be responsible, which means doing the work. Answering for the result belongs to a person, and every ticket names exactly one."
+    },
+    {
+      "id": "l2-q6",
+      "prompt": "From lesson 1. An agent's two runs cost 46 cents, and Bashir's two reviews took 90 minutes. What was dear about that ticket?",
+      "options": [
+        "The time spent checking it",
+        "The second run of it",
+        "The tests the agent wrote",
+        "The tokens the agent used"
+      ],
+      "answer": 0,
+      "why": "Both runs together cost less than half a dollar. Ninety minutes is three quarters of the time that Bashir has for reviews in a week."
+    }
+  ]
+}
+    </script>
+    <p class="quiz-fallback">The quiz needs JavaScript. Without it, cover the page and answer from memory: which part of a deliverable's sentence does each of its tickets cover?</p>
+  </section>
+
+  <p class="meta">Sources were read on 29 December 2026. The course's agent skills come in a plugin that updates itself, and the page about them was read that day. Saltmere Ferries, its people, its tickets and its figures are invented and describe no real team.</p>
+
+  <nav class="pager" aria-label="Related pages">
+    <a href="0001-two-kinds-of-worker.html"><span>Lesson 1</span>Two kinds of worker</a>
+    <a class="next" href="0003-route-each-ticket.html"><span>Lesson 3</span>Route each ticket</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Agentic project management: a two-week module for graduate students who build with coding agents. The companies and people in its examples are invented.</p>
+    <p>Sources are linked where they are used, and the annotated list is on the <a href="../resources.html">Resources</a> page.</p>
+  </div>
+</footer>
+</body>
+</html>

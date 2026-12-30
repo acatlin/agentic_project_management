@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure the flow, not the output · Agentic project management</title>
+<meta name="description" content="Lesson 9 of 10. Work out cycle time, review wait, rework and cost per ticket from a board's history, and say what each hides.">
+<link rel="stylesheet" href="../assets/css/course.css">
+<script src="../assets/js/course.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="site-title" href="../index.html">Agentic <span>project management</span></a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#lessons" aria-current="true">Lessons</a></li>
+        <li><a href="../assignments.html">Assignments</a></li>
+        <li><a href="../tutor.html">Tutor</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../reference/glossary.html">Glossary</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+  <ol class="lesson-steps" aria-hidden="true">
+    <li class="past"></li><li class="past"></li><li class="past"></li><li aria-current="step"></li><li></li>
+  </ol>
+  <p class="eyebrow">Lesson 9 of 10 · week 2 · about 10 minutes</p>
+  <h1>Measure the flow, not the output</h1>
+  <p class="lede">Once agents write the code, pull requests and lines pile up whether or not anything more reaches the people it is for. A team that reports them looks fast while its finished work stands in a queue.</p>
+
+  <div class="callout win">
+    <p class="callout-title">By the end you can</p>
+    <p>Work out cycle time, review wait, rework and cost per ticket from a board's history, and say what each hides.</p>
+  </div>
+
+  <h2 id="counts">Why counts mislead</h2>
+  <p>Saltmere Ferries is an invented company whose chatbot answers passengers. Its team finished four <a href="../reference/glossary.html#ticket">tickets</a> in the first week of its board and one in the second. That is its <strong>throughput</strong>, the tickets done in a week. The work had not stopped: three more tickets stood built, waiting for one <a href="../reference/glossary.html#reviewer">reviewer</a>, Bashir, who had been called away.</p>
+  <p>Other counts say even less. Pull requests are <q><a href="https://www.jamesshore.com/v2/blog/2026/are-you-getting-your-moneys-worth-from-ai">100% arbitrary</a></q>, writes James Shore, a consultant: their builder decides how big each one is. Count lines of code, and <q>You’re measuring slop.</q> In the records of more than 500,000 developers, commits had risen by 240 percent by the time agents worked alone, projects by 80 and <q><a href="https://www.nber.org/papers/w35275">actual releases</a></q> by 30. (We read only the abstract; two of its three authors consult for Microsoft.) As for story points, the man who may have invented them is <q><a href="https://ronjeffries.com/articles/019-01ff/story-points/Index.html">probably a little sorry now, but not very sorry</a></q>. This module uses none.</p>
+
+  <h2 id="clock">Start the clock, and stop it</h2>
+  <p>SF-05 gives drivers a check-in time of their own. An <a href="../reference/glossary.html#unattended-agent">unattended agent</a> built it. This is its history, from this module's own tool.</p>
+<pre><code>[cut: the measures, worked out below, and the end of each time]
+2026-12-01T10:00  created
+2026-12-01T10:30  status    greta: backlog to ready
+2026-12-01T11:00  status    agent-unattended: ready to in_progress
+2026-12-01T11:09  work      agent-unattended: 8 minutes, 0.24 dollars
+2026-12-01T11:10  status    agent-unattended: in_progress to in_review
+2026-12-01T16:40  review    bashir: changes_requested, 55 minutes
+[cut: a comment by the reviewer]
+2026-12-01T16:42  status    bashir: in_review to in_progress
+2026-12-01T16:52  work      agent-unattended: 9 minutes, 0.22 dollars
+2026-12-01T16:55  status    agent-unattended: in_progress to in_review
+2026-12-02T11:25  review    bashir: approved, 35 minutes
+2026-12-02T11:30  evidence  bashir: https://saltmere.example/runs/sf-05
+2026-12-02T11:35  status    bashir: in_review to done
+[cut: the time of the export]</code></pre>
+  <p><strong>Cycle time</strong> runs from the first move into In progress to the last move into Done: 11:00 to 11:35 the next day, or 24.58 hours. <strong>Lead time</strong> starts when the ticket is written, at 10:00: 25.58 hours. It comes nearest to the wait of the person who asked, which began earlier and does not end at Done.</p>
+  <p>Say which clock you mean. For the Kanban Guide, cycle time is <q><a href="https://kanbanguides.org/the-kanban-guide/2025.5/">The elapsed time between when a work item started and when a work item finished.</a></q> DORA, Google Cloud's research programme, starts its lead time only when the code is <q><a href="https://dora.dev/guides/dora-metrics/">committed to version control</a></q>.</p>
+
+  <h2 id="waiting">See where the hours went</h2>
+  <figure>
+    <svg class="diagram" viewBox="0 0 520 192" role="img" aria-label="Five bars, one for each finished ticket, from the start of the work to done. SF-06 3.87 hours, of which 3.28 in review; SF-01 4.92 hours, of which 4.67 in review; SF-02 7.25 hours, of which 6.75 in review; SF-05 24.58 hours, of which 24.20 in review; SF-08 71.75 hours, of which 66.75 in review. In SF-08 a Saturday and a Sunday take 48 of the hours in review.">
+      <path class="box" d="M58.0 28V170"/>
+      <text class="t-small" x="58.0" y="186" text-anchor="middle">0</text>
+      <path class="box" d="M190.0 28V170"/>
+      <text class="t-small" x="190.0" y="186" text-anchor="middle">24</text>
+      <path class="box" d="M322.0 28V170"/>
+      <text class="t-small" x="322.0" y="186" text-anchor="middle">48</text>
+      <path class="box" d="M454.0 28V170"/>
+      <text class="t-small" x="454.0" y="186" text-anchor="middle">72 hours</text>
+      <rect class="arrowhead-accent" x="58.0" y="5" width="10" height="10"/>
+      <text x="74.0" y="15">In progress</text>
+      <rect class="m-define" x="160.0" y="5" width="10" height="10"/>
+      <text x="176.0" y="15">In review</text>
+      <text x="0" y="47">SF-06</text>
+      <rect class="m-define" x="61.2" y="34" width="18.1" height="16"><title>SF-06, in review: 3.28 hours</title></rect>
+      <rect class="arrowhead-accent" x="58.0" y="34" width="3.2" height="16"><title>SF-06, in progress: 0.58 hours</title></rect>
+      <text x="87.3" y="47">3.87</text>
+      <text x="0" y="75">SF-01</text>
+      <rect class="m-define" x="59.4" y="62" width="25.7" height="16"><title>SF-01, in review: 4.67 hours</title></rect>
+      <rect class="arrowhead-accent" x="58.0" y="62" width="2.5" height="16"><title>SF-01, in progress: 0.25 hours</title></rect>
+      <text x="93.0" y="75">4.92</text>
+      <text x="0" y="103">SF-02</text>
+      <rect class="m-define" x="60.8" y="90" width="37.1" height="16"><title>SF-02, in review: 6.75 hours</title></rect>
+      <rect class="arrowhead-accent" x="58.0" y="90" width="2.8" height="16"><title>SF-02, in progress: 0.50 hours</title></rect>
+      <text x="105.9" y="103">7.25</text>
+      <text x="0" y="131">SF-05</text>
+      <rect class="m-define" x="58.9" y="118" width="30.4" height="16"><title>SF-05, in review: 5.53 hours</title></rect>
+      <rect class="m-define" x="90.5" y="118" width="102.7" height="16"><title>SF-05, in review: 18.67 hours</title></rect>
+      <rect class="arrowhead-accent" x="58.0" y="118" width="2.5" height="16"><title>SF-05, in progress: 0.17 hours</title></rect>
+      <rect class="arrowhead-accent" x="89.3" y="118" width="2.5" height="16"><title>SF-05, in progress: 0.22 hours</title></rect>
+      <text x="201.2" y="131">24.58</text>
+      <text x="0" y="159">SF-08</text>
+      <rect class="m-define" x="85.5" y="146" width="367.1" height="16"><title>SF-08, in review: 66.75 hours</title></rect>
+      <rect class="box" x="135.0" y="146" width="264.0" height="16"><title>SF-08, in review over a Saturday and a Sunday: 48.00 hours</title></rect>
+      <text class="t-small" x="267.0" y="158" text-anchor="middle">a Saturday and a Sunday</text>
+      <rect class="arrowhead-accent" x="58.0" y="146" width="27.5" height="16"><title>SF-08, in progress: 5.00 hours</title></rect>
+      <text x="460.6" y="159">71.75</text>
+    </svg>
+    <figcaption>Saltmere's five finished tickets, in hours by the clock. The thinnest strips are widened to be seen.</figcaption>
+  </figure>
+  <p>Cut a history by status and you have <strong>time in status</strong>. SF-05 was in progress for 23 minutes. The <strong>review wait</strong> is the time until a reviewer answers: 11:10 to 16:40, then 16:55 to 11:25, together 24.00 hours. A faster agent would save minutes here. What would shorten the other 24 hours?</p>
+  <p><strong>Rework</strong> counts the times a ticket goes back from In review to In progress, or leaves Done. SF-05 has 1, and it was worth having: Bashir tried it by hand and found a wrong answer that every test had passed.</p>
+
+  <h2 id="cost">Keep two kinds of cost apart</h2>
+  <p>The agent worked on SF-05 for 17 minutes, at 46 cents. Bashir reviewed it for 90 minutes, and he has 120 a week. So the <strong>cost of a ticket</strong> is two figures, the agent's dollars and people's minutes. One sum would hide which of them you will run out of. Two authors at DORA sum up 1,110 survey answers by Google's software engineers: <q><a href="https://dora.dev/insights/balancing-ai-tensions/">the time saved in creation is frequently re-allocated to auditing and verification</a></q>.</p>
+
+  <h2 id="hides">What each one hides</h2>
+  <div class="table-wrap">
+    <table>
+      <caption>Four measures, and what Saltmere's figures do not say</caption>
+      <thead><tr><th scope="col">Measure</th><th scope="col">Hides</th><th scope="col">At Saltmere</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Cycle time</th><td>Nights and weekends</td><td>SF-08: 71.75 hours, 48 of them a Saturday and a Sunday</td></tr>
+        <tr><th scope="row">Review wait</th><td>How well anybody read</td><td>SF-06: 3.25 hours, then approved in 2 minutes</td></tr>
+        <tr><th scope="row">Rework</th><td>Faults repaired as another ticket</td><td>SF-06: none, and a passenger read the wrong rule the next day</td></tr>
+        <tr><th scope="row">Cost</th><td>Whose minutes</td><td>SF-05: 46 cents, and 90 of a reviewer's 120 minutes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>SF-06 has the shortest cycle time and the shortest review wait of the five, and no rework. That wrong answer shows in none of them, because the repair became another ticket, SF-08.</p>
+
+  <h2 id="target">When a measure becomes a target</h2>
+  <p>Suppose Greta, who runs operations, asks for every review within four hours. SF-06 shows the cheapest way to obey: hardly read. DORA warns against <q><a href="https://dora.dev/guides/dora-metrics/">Setting metrics as a goal</a></q>, and Shore is blunter: <q><a href="https://www.jamesshore.com/v2/blog/2026/assessing-ai-impact-notes-for-your-cfo">don’t use them to measure the performance of teams or individuals</a></q>. Use a figure to ask what happened to a ticket, and then read the ticket.</p>
+  <p>The honest version: these figures need the time of every move, and Saltmere's invented record is complete. Your own repository can give lead time, review wait and what waits on whom. GitHub also records a card's move, but your kit's tools do not read it. For cycle time and cost, write on the ticket, the same day, when the work began, what each session cost and how long each review took. The <a href="../reference/trackers.html#history">comparison page</a> says which tracker charts what, on which plan.</p>
+
+  <div class="callout ds">
+    <p class="callout-title">In your language</p>
+    <p>An open ticket is a censored observation. SF-03 has waited 101.83 hours and is waiting still. Leave it out, and the average looks best when the queue is worst. The analogy breaks down: the usual methods expect cases that do not affect each other, and here one reviewer's return frees three.</p>
+  </div>
+
+  <div class="reveal" id="l9-exercise" data-min-chars="100">
+    <p class="reveal-title">Your turn: answer Greta</p>
+    <p>Greta reads this table and writes: people take ten times as long as the unattended agent, so from Monday it gets every ticket. What do you answer, and which figure do you show her instead?</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Finished tickets, median hours</caption>
+        <thead><tr><th scope="col">Built by</th><th scope="col">Done</th><th scope="col">Cycle time</th><th scope="col">Review wait</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">People</th><td>1</td><td>71.75</td><td>66.50</td></tr>
+          <tr><th scope="row">Attended agent</th><td>1</td><td>3.87</td><td>3.25</td></tr>
+          <tr><th scope="row">Unattended agent</th><td>3</td><td>7.25</td><td>6.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <label for="l9-answer">Your answer to Greta</label>
+    <textarea id="l9-answer" rows="8"></textarea>
+    <p class="reveal-hint">The button unlocks once you have written a few lines. Writing it first is what makes the worked answer stick.</p>
+    <button type="button" class="button" data-reveal hidden>Compare with a worked answer</button>
+    <div class="reveal-answer">
+      <p>The first row is one ticket, SF-08, and one ticket says nothing about people. It was built in five hours, and nearly all the rest was a wait for Bashir over a weekend. The agents' tickets waited too, for most of their time. So the reviewer is what is scarce, and more tickets for the agent make his queue longer. Show her the review wait, with the minutes asked of Bashir beside the 120 he has. It depends on each ticket's answers to <a href="0003-route-each-ticket.html">four questions</a>: SF-08 went to a person because it changes what passengers are told about money.</p>
+    </div>
+  </div>
+
+  <div class="callout source">
+    <p class="callout-title">Read this next · 5 minutes</p>
+    <p><a href="https://www.jamesshore.com/v2/blog/2026/assessing-ai-impact-notes-for-your-cfo">Assessing AI Impact: Notes for Your CFO</a>, by James Shore, all of it: what to measure when somebody asks whether agents pay, and what those figures cannot show. He is a former vice president of engineering who now sells advice, and he argues from experience, not from a study.</p>
+    <p>This week's technical reading, <a href="https://www.scrum.org/resources/blog/measuring-ai-impact-team-level">Measuring AI Impact at the Team Level</a> by Stefan Wolpers, builds on it. Look there for this rule: <q>First, count everybody’s checking time, not only your own.</q></p>
+  </div>
+
+  <div class="callout ask">
+    <p class="callout-title">Ask the tutor</p>
+    <p>Ask the <a href="../tutor.html">AI tutor</a> to invent the history of one ticket, work out its measures yourself, and let it check your arithmetic. The terms on this page are in the <a href="../reference/glossary.html">glossary</a>.</p>
+  </div>
+
+  <section class="quiz" id="quiz" aria-labelledby="quiz-title">
+    <h2 class="quiz-title" id="quiz-title">Check yourself</h2>
+    <p class="quiz-intro">Six questions; the last two come back from earlier lessons. You see why as soon as you answer.</p>
+    <script type="application/json">
+{
+  "id": "lesson-9",
+  "questions": [
+    {
+      "id": "l9-q1",
+      "prompt": "Your agents opened 40 pull requests this month, four times as many as last month. A sponsor asks whether the team delivers more. What do you show her?",
+      "options": [
+        "Pull requests for each person",
+        "Lines of code each week",
+        "Tickets done, with their evidence",
+        "Hours that the agents ran"
+      ],
+      "answer": 2,
+      "why": "A ticket that a person closed with evidence is a result that somebody accepted. Pull requests, lines and hours all grow when agents produce more, whether or not anybody gets anything from it."
+    },
+    {
+      "id": "l9-q2",
+      "prompt": "A passenger's complaint became a ticket on Monday. An agent started on it on Thursday, and it was done on Friday. Which measure comes nearest to the passenger's wait?",
+      "options": [
+        "Cycle time, from the start",
+        "Review wait, from the request",
+        "Throughput, over the whole week",
+        "Lead time, from the writing"
+      ],
+      "answer": 3,
+      "why": "Lead time begins when the ticket is written, so it holds the three days in which nothing happened. Cycle time begins on Thursday and shows one day. Neither holds what the passenger waited before the ticket was written."
+    },
+    {
+      "id": "l9-q3",
+      "prompt": "A ticket was in progress for 23 minutes and in review for 24 hours. What would shorten the next one like it most?",
+      "options": [
+        "A review that starts sooner",
+        "A faster model for building",
+        "More agents on the board",
+        "Shorter prompts for each session"
+      ],
+      "answer": 0,
+      "why": "Nearly all of the time was a wait for a person. A faster model saves some of the 23 minutes, and more agents make the queue longer."
+    },
+    {
+      "id": "l9-q4",
+      "prompt": "From next month the team is judged on its review wait, which must stay under four hours. What do you expect to see first?",
+      "options": [
+        "Agents that write fewer tickets",
+        "Approvals without any real reading",
+        "Tickets that cost more dollars",
+        "Criteria that are more exact"
+      ],
+      "answer": 1,
+      "why": "The quickest way to a short wait is to approve without reading. The figure then looks best when the review is worst, and the fault comes back later as another ticket."
+    },
+    {
+      "id": "l9-q5",
+      "prompt": "From lesson 4. The tickets that name one reviewer ask for 190 minutes of review this week, and he has 120. What do you do first?",
+      "options": [
+        "Start the next ready ticket",
+        "Add one more unattended agent",
+        "Give some reviews to others",
+        "Ask him to read faster"
+      ],
+      "answer": 2,
+      "why": "The review arithmetic sets the minutes that the tickets ask for against the hours that a reviewer has. Building more makes the sum worse, and faster reading only hides it, so some of the reviews need another person who may approve them."
+    },
+    {
+      "id": "l9-q6",
+      "prompt": "From lesson 2. Every ticket under a deliverable is done and met its criteria, and a part of the deliverable is still missing. Where did it go wrong?",
+      "options": [
+        "The reviewer approved too early",
+        "The agent skipped a test",
+        "The board had no limit",
+        "The breakdown left it out"
+      ],
+      "answer": 3,
+      "why": "By the 100 percent rule the tickets under a deliverable add up to all of it. When each of them met its criteria and a part is missing, no ticket ever asked for that part."
+    }
+  ]
+}
+    </script>
+    <p class="quiz-fallback">The quiz needs JavaScript. Without it, cover the page and answer from memory: when does each of the two clocks start, what does a review wait measure, and which fault did none of Saltmere's figures show?</p>
+  </section>
+
+  <p class="meta">Sources were read on 29 December 2026. Saltmere Ferries, its people, its tickets and its figures are invented and describe no real team.</p>
+
+  <nav class="pager" aria-label="Related pages">
+    <a href="0008-findings-become-tickets.html"><span>Lesson 8</span>Findings become tickets</a>
+    <a class="next" href="0010-people-in-the-loop.html"><span>Lesson 10</span>People in the loop, and on the hook</a>
+  </nav>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>Agentic project management: a two-week module for graduate students who build with coding agents. The companies and people in its examples are invented.</p>
+    <p>Sources are linked where they are used, and the annotated list is on the <a href="../resources.html">Resources</a> page.</p>
+  </div>
+</footer>
+</body>
+</html>
